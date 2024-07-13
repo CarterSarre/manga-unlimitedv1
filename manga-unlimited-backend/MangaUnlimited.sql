@@ -16,7 +16,7 @@ CREATE TABLE volume (
 	author VARCHAR(255) NOT NULL,
 	genre VARCHAR(255) NOT NULL,
 	synopsis TEXT,
-	status VARCHAR(50),
+	status VARCHAR(50) DEFAULT NULL,
 	cover_image VARCHAR(255) NOT NULL,
 	rating DECIMAL(2, 1)
 );
@@ -629,4 +629,1820 @@ When he returned home the following day, Tanjirou was greeted with his worst fea
     '2016-02-14',        
     '',           
     NULL          
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 1: Romance Dawn',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '"As a child, Monkey D. Luffy was inspired to become a pirate by listening to the tales of the buccaneer "Red-Haired" Shanks. But his life changed when Luffy accidentally ate the Gum-Gum Devil Fruit and gained the power to stretch like rubber ... at the cost of never being able to swim again! Years later, still vowing to become the king of the pirates, Luffy sets out on his adventure ... one guy alone in a rowboat, in search of the legendary "One Piece," said to be the greatest treasure in the world ..."',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 2: Buggy the Clown',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a kid, Monkey D. Luffy vowed to become King of the Pirates and find the legendary treasure called the "One Piece." The enchanted Gum-Gum Fruit has given Luffy the power to stretch like rubber--and his new crewmate, the infamous pirate hunter Roronoa Zolo, strikes fear into the hearts of other buccaneers! But what chance does one rubber guy stand against Nami, a thief so tough she specializes in robbing pirates...or Captain Buggy, a fiendish pirate lord whose weird, clownish appearance conceals even weirder powers? Its pirate vs. pirate in the second swashbuckling volume of One Piece!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 3: Volume 3',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Join Monkey D. Luffy and his swashbuckling crew in their search for the ultimate treasure, One Piece!
+	
+	As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the “One Piece,” said to be the greatest treasure in the world...
+	
+	Sure, lots of people say they want to be the King of the Pirates, but how many have the guts to do what it takes? When Monkey D. Luffy first set out to sea in a leaky rowboat, he had no idea what might lie over the horizon. Now he''s got a crew sort ofin the form of swordsman Roronoa Zolo and treasure-hunting thief Nami. If he wants to prove himself on the high seas, L...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 4: The Black Cat Pirates',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Captain Kuro of the Black Cat Pirates was the most feared evil genius on the high seas...until he vanished. Most people believe he''s dead, but only his crew knows the truth: Captain Kuro has been lying low in a small seaside village, posing as a mild-mannered butler until the time for pillage is just right. Now that time has come, and the ruthless Black Cat Pirates are about to attack...
+	
+	Unless, of course, Monkey D.Luffy can stop them! All Luffy has on his side are his sword-wielding first mate, Zolo; his thieving navigator, Nami; Usopp, a local kid with a knack for telling lies; and his own bizarre rubber-limbed powers. If these four amateur pirates want to stop the entire Black Cat crew, they''ll have to come up with a pretty slick plan...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 5: For Whom The Bell Tolls',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Once upon a time, Usopp was just a local boy with a talent for tall tales. Everyone in his little seaside village knew him as the joker who claimed to be a pirate captain and woke people up in the mornings by shouting "Pirates are coming!" But then real pirates landed on the beach...
+
+	Now Usopp''s village is under attack by the Black Cat Pirates, one of the most legendary and feared crews on the high seas. And three young would-be pirates have joined him in defending the village: Nami the thief, Zolo the swordsman, and Luffy, the straw-hatted wannabe pirate with incredible rubber powers. Usopp is about to find out how an imaginary pirate stands up to the real thing... and what it means to be a real pirate. His neighbors would never believe it in a million years...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 6: The Oath',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Luffy''s pirates thought they were just stopping in for a quick bite...but now Luffy''s been made a busboy on Baratie, the oceangoing restaurant, and it turns out some of the worst-mannered pirates on the Grand Line are just dying for a meal.
+
+	Always one to look on the bright side, Luffy sets his sights on Sanji, the smart-talking, skirt-chasing assistant chef on the Baratie, as the Merry Go''s new cook. But it''ll take more than a vicious pirate battle and a little sweet talking from Nami to convince him to leave the Baratie and join Luffy''s team. His oath to feed any and all pirates in need keeps getting in the way. The question is: what do you do when the very same pirates you just fed now want to serve you up for dinner?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 7: The Crap-Geezer',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Don Krieg''s evil pirate armada attempts to hijack the oceangoing restaurant Baratie, but the pirate cooks put up a fierce resistance until Krieg reveals one of the greatest secret weapons in his arsenal Invincible Pearl! When sous chef Sanji steps into the fray, it turns out that he and Chef Zeff have some unfinished business concerning the loss of the latter''s leg! Will their differences come between them or make the Baratie stronger? Either way, unfortunately for Luffy, it turns out that Don Krieg harbors an even deadlier weapon--Gin, the very man whose life Sanji once saved with a square meal!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 8: I Won''t Die',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'If Luffy wants to get out of a year''s worth of chore-boy duty on the oceangoing restaurant Baratie, he''s got to rid the seas of the evil Don Krieg. Unfortunately, Krieg''s armed to the teeth and aided by his "Demon Man," Commander Gin. The battle takes a surprising turn as Krieg reveals his increasingly deadly military might! Meanwhile, Nami has sailed off on the Merry Go with treasure in tow, and she''s headed to Arlong Park, home of creepy Captain Arlong and his Fish-Man Pirates. What business does Nami have at Arlong Park, anyway? Something fishy is going on and Luffy''s crew just may be in over their heads!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 9: Tears',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 10: OK, Let''s Stand Up!',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 11: The Meanest Man in the East',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 12: The Legend Begins',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'When Monkey D. Luffy accidentally gains the power to stretch like rubber at the cost of never being able to swim again, he and his crew of pirate wannabes set off in search of the "One Piece," the greatest treasure in the world.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 13: It''s All Right!',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 14: Instinct',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 15: Straight Ahead!!!',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Nami''s sick! Now the Merry Go is without her navigator! Luffy and crew have but one choice find land and hopefully a doctor. They miraculously stumble upon Drum Island, where it is eternally winter, but upon arriving they find out the island has only one medical professional--and she''s a witch! With Nami''s life on the line, Luffy sets out through the snow-laden fields to find this doctor, witch or not!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 16: Carrying on His Will',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Avalanche! Luffy and Sanji surf a tree down a mountain on a fast-moving wave of snow and just avoid being buried alive. But then the demented King Wapol suddenly appears and orders Luffy''s and Sanji''s deaths. With no time to lose, Luffy evades the attacks. Then, out of the blue, an unlikely friend comes to his rescue! A friend who was trying to kill him only hours before!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 17: Hiriluk''s Cherry Blossoms',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'It''s the final showdown with the metallic King Wapol! He wants his castle back and he''s not taking "no" for an answer. Well, Luffy, Sanji and their newfound friend Tony Tony Chopper aren''t giving up so easily! But our heroes have their hands full--especially with Wapol''s ability to modify his body depending on what he eats! Meanwhile, down the mountain in Big Horn village the people are devastated as their beloved leader lies in the snow, badly injured. But all is not lost when Wapol''s deadly 20 Doctors make an unbelievable announcement!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 18: Ace Arrives',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'The Straw Hats at long last reach Alabasta! But their stay is cut short when Luffy attracts too much attention from the Navy. They''re not the only ones interested in Luffy--someone from his past has been waiting for him too! Meanwhile, the Baroque Works'' agents are summoned together when their leader, the dastardly Mr. Zero, aka Sir Crocodile, learns that Luffy is still alive and orders his immediate extermination!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 19: Rebellion',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Luffy and pals are headed for the fabled Rainbase, the town of dreams. There they accidentally attract the unwanted attention of the Baroque Works security as well as their old "pal" Captain Smoker! While beating a hasty retreat from both, Ms. All Sunday invites the crew to the casino''s VIP room, which turns out to be a trap. To make matters worse, Vivi gets separated from the others and is pursued by the Baroque Works! Will she be able to shake her pursuers and spring her friends?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 20: Showdown at Alubarna',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'When leaving Rainbase to head off the rebels in the capital city of Alubarna, Luffy gets pulled aside by Crocodile for some cozy one-on-one time! With only three minutes to fight, can Luffy take on the sand pirate on his domain?! The rest of the crew must help Vivi stop the rebels, but the formidable Officer Agents have been waiting for them at the city gates! Will Vivi be in time to stop the inevitable clash between the rebels and the Army?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 21: Utopia',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'The Straw Hats are keeping the Officer Agents preoccupied while Vivi makes her way to the palace. Sanji''s got his hands full with Mr. 2 Bon Clay while Zolo battles mano a mano with Mr. 1--or rather sword to sword body in this case! That leaves Nami on her own with Ms. Doublefinger--a prickly predicament with only her wits and Usopp''s special weapon to depend on. Can the Straw Hats prevail against the best of the Baroque Works?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 22: Hope!!',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'When Crocodile''s evildoing is revealed, the rebellion that will destroy Alabasta just might be averted... But the Baroque Works will do everything in their power to make sure that doesn''t happen--even if they have to kill Princess Vivi! The Straw Hats will have the fight of their lives to keep this evil Croc from getting his way!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 23: Vivi''s Adventure',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 24: People''s Dreams',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 25: The 100 Million Berry Man',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 26: Adventure on Kami''s Island',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'The Straw Hats have made it to the ocean in the sky, but not everything is as angelic as they had imagined. Charged with illegal entry, they are being pursued by not only the Skypiea Police, but all the other inhabitants of the sky too! Everyone wants them out, but will these outlaws be allowed to leave in peace?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 27: Overture',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 28: Wyper the Berserker',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'The Straw Hat pirates embark on a plan to become superrich. They just have to find the hidden treasure in El Dorado, the lost city of gold, and then make a getaway on their ship. But unknown terrors lurk around every corner of this island paradise known as Skypiea, including a tyrant named Eneru who enjoys making a game of death!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 29: Oratorio',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 30: Capriccio',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As Kami Eneru plans to obliterate Skypiea with all his unsuspecting followers on it, Nami can only stand by as he wipes out the Straw Hats. Switching allegiances in order to survive, all she can do is hope for a savior. Could the best defense against a deadly lightning bolt from above be a certain rubbery pirate?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 31: We''ll Be Here',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 32: Love Song',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 33: Davy Back Fight!!',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 34: The City of Water, Water Seven',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 35: Captain',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 36: The Ninth Justice',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 37: Tom',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As the true identities of the CP9 assassins are revealed, so is their real motive--to get their hands on the blueprints for the Pluton, the most destructive weapon of the ancient world! With Robin leaving the crew of her own free will, the CP9 won''t let anything stand in the way of their mission... least of all the Straw Hats!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 38: Rocketman!!',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'After finding out the real reason for Robin''s betrayal, the Straw Hats are in a madcap race to rescue her from CP9, the Navy''s elite assassin group. But first they''ll have to find a way to sail through the tidal wave known as Aqua Laguna. Will the Rocketman be seaworthy for the task at hand, or will it be a runaway train to catastrophe?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 39: Scramble',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 40: Gear',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Hankering for a fight, Luffy''s got a jump start on the battle to rescue Robin and Franky before they''re sentenced by the Navy''s court at Enies Lobby. Now that the Straw Hats and the Franky Family have banded together, the World Government is in for an epic battle. But did the Navy deceive Robin into sacrificing herself in order to trap the Straw Hats?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 41: Declaration of War',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Robin and Franky have been captured by CP9 and locked in the courthouse on Enies Lobby. The Straw Hats and Franky''s crew must join forces if they want to save their friends. But before they can rescue them, they must face Spandam''s six deadly assassins. Can the two groups work together, or will CP9 finally win?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 42: Pirates Vs. CP9',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 43: Legend of a Hero',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 44: Let''s Go Back',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'The battle between Luffy and CP9 agent Rob Lucci escalates while the rest of the crew tries to escape to safety through the Gates of Justice. Suddenly, a fleet of warships sent by the Navy Headquarters arrives on the scene and begins bombarding the island. Will the crew get away before the island is blown to smithereens?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 45: You Have My Sympathies',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Without a ship to sail, the Straw Hats are grounded for good. Luckily, the inhabitants of Water Seven rally together to help them out to show their appreciation. But the crew will need to set sail quickly when Vice Admiral Garp comes after them. Luffy knows all too well that he won''t stand a chance if this fearsome Navy officer catches him!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 46: Adventure on Ghost Island',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'When the Straw Hats encounter a mysterious barrel on the open sea, little do they know that it''s a trap. Losing control of their ship, they''re steered toward Thriller Bark. Any rational sailor would think twice before going ashore on an island full of zombies. But with Luffy at the helm, the Straw Hats are in for a scare as they become the targets of the dreaded Gecko Moria!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 47: Cloudy, Partly Bony',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 48: Adventures of Oars',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 49: Nightmare Luffy',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'In their effort to help their new friend Brook regain his shadow from Gecko Moria and his army of zombies, Luffy, Sanji and Zolo lose their shadows too! A human with no shadow will die if sunlight hits them! Can the crew defeat one of the Seven Warlords of the Sea to get their shadows back before the sun rises?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 50: Arriving Again',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 51: The Eleven Supernovas',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Camie the mermaid offers to take Luffy and the crew to Fish-Man Island if they''ll help rescue her boss Hachi from the notorious Flying Fish Riders. Ignoring all of the warning signs (hint: her boss sounds suspiciously like an old enemy!), the crew agrees to help their mermaid friend, only to end up losing Camie to other kidnappers!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 52: Roger and Rayleigh',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'In his effort to save Camie the mermaid from being sold to the highest bidder, Luffy''s attack on an exalted Celestial Dragon has given the Navy the green light to send the Admirals in after him. But the Straw Hats get help from an unexpected source--a mysterious outlaw who knows all about Gold Roger, the original King of the Pirates!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 53: Natural Born King',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'When the Straw Hats come in contact with Bartholomew Kuma''s bare paw, this Warlord of the Sea''s teleportation power sends them flying to an unknown location. Luffy lands on a maiden island where he battles the local Amazons. But with the crew scattered all around the world, will they ever be able to meet up again?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 54: Unstoppable',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'With his brother Ace locked up in the Naval prison Impel Down, Luffy doesn''t have much time to rescue him before his imminent execution. While he may have found a way to sneak into the maximum-security prison, finding Ace isn''t going to be as easy. But a chance reunion with some former enemies just might be a blessing in disguise!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 55: A Ray of Hope',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Luffy''s got some backup in his former enemies Buggy the Clown, Mr. 2 Bon Clay and Mr. 3 as he tries to rescue his brother from Impel Down prison. But now Warden Magellan, with his Venom-Venom powers, is out to stop him! Can Luffy survive such a dangerous attack from a person whose very breath is a deadly weapon, or could his ace in the hole possibly be a "queen"?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 56: Thank You',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'With Ivankov''s help, Luffy now struggles to make his way back out of Impel Down in order to prevent the execution of his brother Ace. All the prisoners will have to work together if they ever hope to get past the dangerous Warden Magellan. But will an earth-shattering proclamation by the World Government turn everything upside down?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 57: Paramount War',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'All-out war has broken out between the Whitebeard Pirates and the Navy. Whitebeard''s crew is said to be the most powerful in the New World, but they''ll have their hands full against the Navy Admirals and the remaining Warlords of the Sea. Meanwhile, can Luffy reach Navy headquarters in time to save his brother Ace?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 58: The Name of This Era Is "Whitebeard"',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 60: My Little Brother',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 61: Romance Dawn for the New World',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 62: Adventure on Fish-Man Island',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 63: Otohime and Tiger',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 64: 100,000 Vs. 10',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 65: To Nothing',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'The Straw Hat crew are the only ones standing in the way of the New Fish-Man pirates taking complete control over Fish-Man Island. And when Hody puts his diabolical plan into action, only Luffy can stop him. Luffy may have become much more powerful thanks to his training, but how can he hope to defeat a Fish-Man at the bottom of the ocean?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 66: The Road Toward The Sun',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 67: Cool Fight',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 68: Pirate Alliance',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 69: S.A.D.',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Things are looking grim on Punk Hazard as deadly gas set off by a mad scientist envelops the island. Luffy and the rest of the Straw Hats are on a mission to both take down Caesar Clown and escape to safety before the gas can get them!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 70: Enter Doflamingo',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As Luffy and his crew attempt to leave the laboratory, Caesar Clown undergoes a dramatic transformation. Can Luffy actually stop his dreadful ambitions?! And when Doflamingo finally makes his appearance, the situation takes a dramatic turn!!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. : ',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    '',
+    NULL,
+    '.jpg',
+    NULL
 );
