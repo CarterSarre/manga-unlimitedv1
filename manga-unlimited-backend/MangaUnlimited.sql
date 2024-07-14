@@ -1,4 +1,4 @@
-USE MangaUnlimitedDB;
+﻿USE MangaUnlimitedDB;
 CREATE TABLE manga (
 	manga_id INT IDENTITY(100, 1) PRIMARY KEY,
 	title VARCHAR(255) NOT NULL,
@@ -379,7 +379,7 @@ VALUES (
     'Makoto Yukimura',          
     'Adventure, Epic, Historical',          
     'Thorfinn has earned a notable reputation as one of the most skilled warriors in the group of mercenaries under the leadership of the cunning Askeladd. Despite being the son of one of the Vikings greatest fighters, Thorfinns motivations for joining the crew are not for the spoils of war, but rather to seek revenge for the great tragedy inflicted upon his family by killing Askeladd in a fair fight. Though he is not yet capable of accomplishing his ultimate goal, Thorfinn continues to hone his skills on the battlefield alongside the warlike Danes who derive pleasure from their killing sprees.
-	In a twist of fate, Askeladd devises a daring plan after learning that the Danish prince, Canute, has been captured. The success of his plan will determine the next King of England and drastically alter the fates of Thorfinn, Canute, and himself. Set in 11th-century Europe, Vinland Saga exposes a world of senseless violence, insanity, and injustice � a dream come true for those who revel in battle but a living nightmare for those who must endure it.',          
+	In a twist of fate, Askeladd devises a daring plan after learning that the Danish prince, Canute, has been captured. The success of his plan will determine the next King of England and drastically alter the fates of Thorfinn, Canute, and himself. Set in 11th-century Europe, Vinland Saga exposes a world of senseless violence, insanity, and injustice – a dream come true for those who revel in battle but a living nightmare for those who must endure it.',          
     '2005-04-13',        
     '',           
     NULL          
@@ -395,7 +395,7 @@ INSERT INTO manga (
     rating
 )
 VALUES (       
-    'Spy � Family',           
+    'Spy × Family',           
     'Tatsuya Endo',          
     'Action, Spy Comedy',          
     'Known as "Twilight," the master spy of Westalis is willing to undertake any mission in the name of peace. His current task is investigating Donovan Desmond, a politician from the neighboring country Ostania, in order to thwart extremist plans to start a war. In order to infiltrate Desmonds sons school, Eden Academy, Twilight faces his toughest challenge yet: creating a fake family.
@@ -421,7 +421,7 @@ VALUES (
     'Adventure, Dark Fantasy, Steampunk',          
     'The practice of alchemy shattered the physical forms of the Elric siblings. However, their unbreakable bond may hold the key to their restoration.
 	In this realm, those who delve into the study and execution of alchemical transmutation are known as alchemists. These individuals abide by the Law of Equivalent Exchange, which mandates that something of equal value must be sacrificed in order to obtain something else.
-	During an alchemical ceremony gone awry, Edward Elric lost both his arm and his leg, while his younger brother Alphonse was reduced to nothing but a sentient suit of armor. With the aid of automail prosthetics, Edward assumes the mantle of a state alchemist in the pursuit of the only means of reclaiming their physical bodies: the elusive Philosopher�s Stone.',          
+	During an alchemical ceremony gone awry, Edward Elric lost both his arm and his leg, while his younger brother Alphonse was reduced to nothing but a sentient suit of armor. With the aid of automail prosthetics, Edward assumes the mantle of a state alchemist in the pursuit of the only means of reclaiming their physical bodies: the elusive Philosopher’s Stone.',          
     '2001-07-12',        
     '',           
     NULL          
@@ -482,9 +482,9 @@ VALUES (
     'Monster',           
     'Naoki Urasawa',          
     'Crime, Mystery, Psychological Thriller',          
-    'Kenzou Tenma, a renowned Japanese neurosurgeon working in post-war Germany, faces a difficult choice: to operate on Johan Liebert, an orphan boy on the verge of death, or on the mayor of D�sseldorf. In the end, Tenma decides to gamble his reputation by saving Johan, effectively leaving the mayor for dead.
-	As a consequence of his actions, hospital director Heinemann strips Tenma of his position, and Heinemanns daughter Eva breaks off their engagement. Disgraced and shunned by his colleagues, Tenma loses all hope of a successful career�that is, until the mysterious killing of Heinemann gives him another chance.
-Nine years later, Tenma is the head of the surgical department and close to becoming the director himself. Although all seems well for him at first, he soon becomes entangled in a chain of gruesome murders that have taken place throughout Germany. The culprit is a monster�the same one that Tenma saved on that fateful day nine years ago.',          
+    'Kenzou Tenma, a renowned Japanese neurosurgeon working in post-war Germany, faces a difficult choice: to operate on Johan Liebert, an orphan boy on the verge of death, or on the mayor of Düsseldorf. In the end, Tenma decides to gamble his reputation by saving Johan, effectively leaving the mayor for dead.
+	As a consequence of his actions, hospital director Heinemann strips Tenma of his position, and Heinemanns daughter Eva breaks off their engagement. Disgraced and shunned by his colleagues, Tenma loses all hope of a successful career—that is, until the mysterious killing of Heinemann gives him another chance.
+Nine years later, Tenma is the head of the surgical department and close to becoming the director himself. Although all seems well for him at first, he soon becomes entangled in a chain of gruesome murders that have taken place throughout Germany. The culprit is a monster—the same one that Tenma saved on that fateful day nine years ago.',          
     '1994-12-05',        
     '',           
     NULL          
@@ -690,7 +690,7 @@ VALUES (
     'Adventure, Fantasy, Action',
     'Join Monkey D. Luffy and his swashbuckling crew in their search for the ultimate treasure, One Piece!
 	
-	As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the �One Piece,� said to be the greatest treasure in the world...
+	As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the “One Piece,” said to be the greatest treasure in the world...
 	
 	Sure, lots of people say they want to be the King of the Pirates, but how many have the guts to do what it takes? When Monkey D. Luffy first set out to sea in a leaky rowboat, he had no idea what might lie over the horizon. Now he''s got a crew sort ofin the form of swordsman Roronoa Zolo and treasure-hunting thief Nami. If he wants to prove himself on the high seas, L...',
     NULL,
@@ -824,7 +824,7 @@ VALUES (
     'One Piece Vol. 9: Tears',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -845,7 +845,7 @@ VALUES (
     'One Piece Vol. 10: OK, Let''s Stand Up!',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -866,7 +866,7 @@ VALUES (
     'One Piece Vol. 11: The Meanest Man in the East',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -908,7 +908,7 @@ VALUES (
     'One Piece Vol. 13: It''s All Right!',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -929,7 +929,7 @@ VALUES (
     'One Piece Vol. 14: Instinct',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1118,7 +1118,7 @@ VALUES (
     'One Piece Vol. 23: Vivi''s Adventure',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1139,7 +1139,7 @@ VALUES (
     'One Piece Vol. 24: People''s Dreams',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1160,7 +1160,7 @@ VALUES (
     'One Piece Vol. 25: The 100 Million Berry Man',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1202,7 +1202,7 @@ VALUES (
     'One Piece Vol. 27: Overture',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1244,7 +1244,7 @@ VALUES (
     'One Piece Vol. 29: Oratorio',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1286,7 +1286,7 @@ VALUES (
     'One Piece Vol. 31: We''ll Be Here',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1307,7 +1307,7 @@ VALUES (
     'One Piece Vol. 32: Love Song',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1328,7 +1328,7 @@ VALUES (
     'One Piece Vol. 33: Davy Back Fight!!',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1349,7 +1349,7 @@ VALUES (
     'One Piece Vol. 34: The City of Water, Water Seven',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1370,7 +1370,7 @@ VALUES (
     'One Piece Vol. 35: Captain',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1454,7 +1454,7 @@ VALUES (
     'One Piece Vol. 39: Scramble',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1517,7 +1517,7 @@ VALUES (
     'One Piece Vol. 42: Pirates Vs. CP9',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1538,7 +1538,7 @@ VALUES (
     'One Piece Vol. 43: Legend of a Hero',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1622,7 +1622,7 @@ VALUES (
     'One Piece Vol. 47: Cloudy, Partly Bony',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1643,7 +1643,7 @@ VALUES (
     'One Piece Vol. 48: Adventures of Oars',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1685,7 +1685,7 @@ VALUES (
     'One Piece Vol. 50: Arriving Again',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1853,7 +1853,7 @@ VALUES (
     'One Piece Vol. 58: The Name of This Era Is "Whitebeard"',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1874,7 +1874,7 @@ VALUES (
     'One Piece Vol. 60: My Little Brother',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1895,7 +1895,7 @@ VALUES (
     'One Piece Vol. 61: Romance Dawn for the New World',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1916,7 +1916,7 @@ VALUES (
     'One Piece Vol. 62: Adventure on Fish-Man Island',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1937,7 +1937,7 @@ VALUES (
     'One Piece Vol. 63: Otohime and Tiger',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -1958,7 +1958,7 @@ VALUES (
     'One Piece Vol. 64: 100,000 Vs. 10',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -2000,7 +2000,7 @@ VALUES (
     'One Piece Vol. 66: The Road Toward The Sun',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -2021,7 +2021,7 @@ VALUES (
     'One Piece Vol. 67: Cool Fight',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -2042,7 +2042,7 @@ VALUES (
     'One Piece Vol. 68: Pirate Alliance',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber�at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
+    'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
     NULL,
     '.jpg',
     NULL
@@ -2102,7 +2102,196 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 71: Coliseum of Scoundrels',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Luffy and his crew have infiltrated the kingdom of Dressrosa in order to destroy Doflamingo’s Smile factory. But Luffy is quickly distracted when a fighting tournament opens with a certain special Devil Fruit as the prize! Can the Straw Hats fend off Doflamingo’s henchmen along with some of the world’s strongest warriors?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 72: Dressrosa''s Forgotten',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Luffy and his crew arrive in the kingdom of Dressrosa where Doflamingo has prepared a clever trap for them. Can Trafalgar Law get them out of trouble? And will Luffy win the fighting tournament and claim the prize, his late brother’s Flame-Flame Fruit?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 73: Operation Dressrosa S.O.P.',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Trouble is everywhere in the mysterious kingdom of Dressrosa. As his crew searches for a way to stop the island’s tyrant, Doflamingo, Luffy continues his quest to win back the Flame-Flame Fruit. But when he learns more about Rebecca and the true history of the kingdom, how will it affect his plans?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 74: Ever at Your Side',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Operation S.O.P. is in full effect! Usopp and the others search for a way to undo the magic that has turned so many of the people of Dressrosa into toys. Meanwhile, Luffy heads toward the palace with the goal of taking down the source of all the trouble, Doflamingo!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 75: Repaying the Debt',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Thanks to Usopp’s accidental heroic feat, Sugar has been knocked out cold! And now with all the toy slaves finally freed, the island of Dressrosa descends into a major panic! As the rage of Doflamingo keeps increasing, he unleashes a most devious plan in retaliation!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 76: Just Keep Going',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As Luffy and the Straw Hats battle it out with the Doflamingo family, we flash back to the childhood of Trafalgar Law. What made him the man he is today, and what is the cause of the grudge he bears against Doflamingo?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 77: Smile',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Thirteen years ago, Trafalgar Law was a young boy with an incurable, deadly illness. He credits his survival to Corazon, but what exactly happened? The secrets of Law''s past are finally revealed. Meanwhile, back in the present, the battle for Dressrosa continues to heat up!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 78: Champion of Evil',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'With the fate of the people of Dressrosa on the line, the Straw Hats and their allies enter the final phase of the battle against the evil Doflamingo family. But when Luffy faces off against the toughest enemy he''s ever met, he''ll have to reveal a brand-new ability!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 79: Lucy!!',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'The battle between Luffy and Doflamingo enters the final round. Luffy remains confident, but he''ll need the aid of the people of Dressrosa if he is to have any hope of toppling this terrible tyrant. Can peace finally arrive for the long-suffering citizens of this island?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 80: Opening Speech',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
     '',
@@ -2123,10 +2312,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 81: Let''s Go See the Cat Viper',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'The Straw Hat crew is reunited again in Zou, but this animal kingdom is already in a state of collapse when Luffy gets there. As the mystery of the events that transpired on Zou is slowly unraveled, new questions arise about Sanji’s background...',
     NULL,
     '.jpg',
     NULL
@@ -2144,10 +2333,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 82: The World Is Restless',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'Luffy and crew are shocked to learn that the Minks were hiding Raizo all along! But just why were the Minks so loyal to this mysterious ninja? When the Straw Hats learn the truth, they''ll need to set their sights on taking down one of the four pirate emperors!',
     NULL,
     '.jpg',
     NULL
@@ -2165,10 +2354,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 83: Emperor of the Sea, Charlotte Linlin',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'Luffy and crew land on Whole Cake Island to take back Sanji! Meanwhile, the preparations continue for Sanji’s wedding—including the arrival of the groom’s family! It’s gonna take more than luck for the Straw Hats to survive against the forces of Big Mom and rescue their crewmate!',
     NULL,
     '.jpg',
     NULL
@@ -2186,10 +2375,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 84: Luffy Vs. Sanji',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'Thanks to some dirty tricks, the Vinsmokes have Sanji trapped. Will he really be doomed to his fate as a pawn in a political marriage?! Meanwhile, what will happen to Luffy and the gang as they fight against some of Big Mom''s strongest officers?',
     NULL,
     '.jpg',
     NULL
@@ -2207,10 +2396,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 85: Liar',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'With Sanji forced into a political marriage by his scheming family, Luffy and members of the Straw Hats enter enemy territory to try to rescue him. But up against Big Mom, an Emperor of the Sea, do they even stand a chance?',
     NULL,
     '.jpg',
     NULL
@@ -2228,10 +2417,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 86: Emperor Assassination Plan',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'The full plan to take down Big Mom is finally revealed, but can Luffy’s team actually pull off this tremendous challenge? The Straw Hats will need to work with some allies they don''t even trust if they hope to suceed. But first things first: how will they crash the biggest wedding in the pirate world?!',
     NULL,
     '.jpg',
     NULL
@@ -2249,10 +2438,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 87: Bittersweet',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'The plan to assassinate Big Mom fails in the most spectacular way! And now Luffy and his co-conspirators are in a major bind. Big Mom is furious and her fearsome pirate crew is out for blood. Can the Straw Hats find a way to escape to safety?!',
     NULL,
     '.jpg',
     NULL
@@ -2270,10 +2459,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 88: Lion',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'Luffy continues his clash with General Katakuri, one of the toughest enemies he''s ever faced. What can Luffy do against a foe who dodges his every move? Meanwhile, the other Straw Hats are on the verge of total destruction as an angry Big Mom bears down on them!',
     NULL,
     '.jpg',
     NULL
@@ -2291,10 +2480,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 89: Bad End Musical',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'Big Mom’s hunger pangs have turned her into an unstoppable force of destruction and she has her eyes on the Thousand Sunny. The only thing that has any chance of stopping her is a giant wedding cake Sani is helping construct, but can they get it to her in time? Meanwhile, Luffy''s battle against Katakuri heads to a climactic finish!',
     NULL,
     '.jpg',
     NULL
@@ -2312,10 +2501,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 90: Sacred Marijoa',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'The Straw Hats'' flag floats on the water... Have they fallen at last to the relentless assault of Big Mom''s deadly pirates?! Or can they escape and finally make their way to the mysterious country of Wano? Meanwhile, the world''s leaders assemble for the Reverie. What is the world government plotting?',
     NULL,
     '.jpg',
     NULL
@@ -2333,10 +2522,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 91: Adventure in the Land of Samurai',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'Luffy has just landed in Wano and he’s already lost his crew! After a chance meeting with a young girl, he begins to learn more about this strange new land. But mysteries still remain. Where are his scattered teammates?! And what’s the shocking truth hiding within this country of samurai?!',
     NULL,
     '.jpg',
     NULL
@@ -2354,10 +2543,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 92: Introducing Komurasaki The Oiran',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'The Straw Hats are just starting to get their bearings in the mysterious samurai kingdom of Wano when Kaido makes his grand appearance as a flying dragon! Kaido is known as the strongest creature alive, so the smart move would be not to antagonize him. But since when does Luffy do the smart thing?!',
     NULL,
     '.jpg',
     NULL
@@ -2375,10 +2564,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 93: The Star Of Ebisu',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'Robin infiltrates the Shogun’s palace in order to collect valuable intelligence, but she’s quickly spotted by Orochi''s henchmen. Can she be ninja-like and make a stealthy escape? Meanwhile, after his painful defeat by Kaido, how will Luffy escape the excavation labor camp?!',
     NULL,
     '.jpg',
     NULL
@@ -2396,10 +2585,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 94: A Soldier''s Dream',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'The Straw Hats’ adventures in the samurai kingdom of Wano keep getting crazier! And when they learn the horrible truth about the Smile fruits, their fury explodes!! Meanwhile, Luffy’s still stuck in the labor camp with a whole army trying to kill him. Can he use this opportunity to get even stronger?',
     NULL,
     '.jpg',
     NULL
@@ -2417,10 +2606,10 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 95: Oden''s Adventure',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'Kaido is already the strongest creature in the world—and he’s about to form an alliance that would make his Animal Kingdom pirates even more powerful!! Meanwhile, Luffy and the Straw Hats continue to recruit members to their side. But unbeknownst to them, the balance of power in the world is beginning to change...',
     NULL,
     '.jpg',
     NULL
@@ -2438,10 +2627,1891 @@ INSERT INTO volume (
 )
 VALUES (
     100,
-    'One Piece Vol. : ',
+    'One Piece Vol. 96: I Am Oden, And I Was Born To Boil',
     'Eiichiro Oda',
     'Adventure, Fantasy, Action',
-    '',
+    'During his journey with Whitebeard’s crew, Oden encounters the legendary future pirate king Gold Roger! What does their meeting mean for the world? And what has Orochi been up to while Oden was gone from Wano?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 97: My Bible',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'With the raid on Onigashima in sight, Kanjuro’s betrayal is revealed. He’s kidnapped Momonosuke! While the samurai are in shock, Luffy, Law and Kid work together to bring a ray of hope. It’s time to take on Kaido and save Wano!!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 98: Vassals Of Glory',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As the battle of Onigashima heats up, Kaido’s daughter Yamato actually wants to join Luffy’s side. Meanwhile, Kaido reveals his grand plans and, together with Big Mom, prepares to plunge the entire world into fear!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 99: Straw Hat Luffy',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As Luffy heads to the top of Onigashima for a direct confrontation with Kaido, the rest of the Straw Hats fight their own battles. The numbers aren’t on their side, but perhaps some surprise allies will help even the odds!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 100: Color Of The Supreme King',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'The big powers converge as Luffy, Law, and Kid face off against Kaido and Big Mom. Is there any hope of victory against this ultimate alliance?! Onigashima quakes with power as some of the fiercest pirates in the world go head-to-head!!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 101: The Stars Take The Stage',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'It’s a family brawl as Kaido faces off against Yamato! But Kaido and his powerful pirates aren’t going to go down easily, even against the Straw Hats’ best fighters. The key to victory may be the peculiar ability of a young girl!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 102: The Pivotal Clash',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Luffy is back to face Kaido once again, but does he stand any more of a chance in this rematch against the strongest man alive? On other parts of the island, Sanji and Zolo go up against Kaido’s strongest warriors. Both will need to raise their fighting skills in order to overcome these adversaries!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 103: Warrior of Liberation',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As Sanji and Zolo defeat the two remaining Lead Performers of the Animal Kingdom pirates, the battle intensifies between Luffy and Kaido! Meanwhile, Kid and Law are locked in a furious melee with Big Mom. Can the upstarts defeat two reigning Emperors of the Sea?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 104: Shogun of Wano Country, Kozuki Momonosuke',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As the battle between Luffy and Kaido enters the final round, everyone in Wano puts their lives on the line to protect their home. But even if Luffy can actually secure victory, will there be anything left for a new shogun to rule?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 105: Luffy''s Dream',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'With Kaido defeated and Wano saved, it’s time for Luffy and his Straw Hat crew to depart for their next adventure. But big changes are happening all around the world, including the promotion of some new Emperors of the Sea!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 106: A Genius'' Dream',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Luffy and crew arrive on the mysterious island of Egghead! There, they find Dr. Vegapunk’s laboratory and all sorts of futuristic wonders. But when CP0 arrives to assassinate Vegapunk, a new adventure is kicked off!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 107: The Hero of Legend',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Having learned too much of the world’s history, Dr. Vegapunk is now the target of the CP0 assassins. Vegapunk’s only hope may be to ask for help from Luffy and the Straw Hat crew, but where are they? Chaos erupts on Egghead Island as the world government sends some powerful reinforcements.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 108: Better Off Dead in This World',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'As Luffy and crew try to escape Egghead, the navy’s armada surrounds the island. Leading the charge is Admiral Kizaru and a member of the mysterious Five Elders. Can the Straw Hats survive as the greatest battle in the world is about to break out?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    100,
+    'One Piece Vol. 109: On Your Side',
+    'Eiichiro Oda',
+    'Adventure, Fantasy, Action',
+    'Saint Saturn, who stole Father Kuma''s memories, appears in front of him! Bonnie, who knows the whole story, thrusts her blade at him in anger! However, the attack does not work, and she falls into a desperate situation, but an unbelievable sight... !? An ocean adventure romance that revolves around “a great hidden treasure”!!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Meet the relentless swordsman, Guts, in this first entry in the New York Times bestselling adult fantasy-horror manga!
+
+	Guts is the Black Swordsman, a feared warrior spoken of only in whispers. Bearer of a gigantic sword, an iron hand, and the scars of countless battles and tortures, his flesh is also indelibly marked with The Brand, an unholy symbol that draws the forces of darkness to him and dooms him as their sacrifice. 
+
+	But Guts won''t take his fate lying down; he''ll cut a crimson swath of carnage through the ranks of the damned—and anyone else foolish enough to oppose him! Accompanied by Puck the Elf, more an annoyance than a companion, Guts relentlessly follows a dark, bloodstained path that leads only to death...or vengeance.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 1',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Meet the relentless swordsman, Guts, in this first entry in the New York Times bestselling adult fantasy-horror manga!
+
+	Guts is the Black Swordsman, a feared warrior spoken of only in whispers. Bearer of a gigantic sword, an iron hand, and the scars of countless battles and tortures, his flesh is also indelibly marked with The Brand, an unholy symbol that draws the forces of darkness to him and dooms him as their sacrifice. 
+
+	But Guts won''t take his fate lying down; he''ll cut a crimson swath of carnage through the ranks of the damned—and anyone else foolish enough to oppose him! Accompanied by Puck the Elf, more an annoyance than a companion, Guts relentlessly follows a dark, bloodstained path that leads only to death...or vengeance.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 2',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'The evil Count uses his dark powers to transform a defeated guard captain into an inhuman horror to combat Guts, the Black Swordsman. Puck, Guts’ pint-sized fairy sidekick, is captured when he attempts to stop an old doctor’s execution, and he is given as a gift to the count’s daughter, a sweet girl in a gilded cage, imprisoned by her father in her own room. Guts, determined to make mincemeat of the Count, assaults the castle and carves a swath of blood-soaked destruction through the Count’s minions. Face-to-face with the Black Swordsman at last, the Count reveals his true form, and even Guts’ super-sized sword may not be big enough to contend with this demonic monstrosity!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 3',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Contains volumes seven, eight, and nine of the manga series "Berserk." First, as the Band of the Hawk continue to aid Midland, warriors Guts and Casca fall from a cliff into a raging river. As Guts tends to Casca''s wounds, Casca reveals how she was inducted into the Band of the Hawk. Then, as the war between Midland and Chuder draws to an end, those who seek to rise to power within Midland see Griffith, the leader of the Band of the Hawk, as an obstacle. Finally, his judgment clouded by the loss of his companion, Griffith finds solace in the arms of the King''s daughter. When the King finds out, he sends Griffith to the dungeon and torture chamber, leaving the Band of the Hawk open to attack from Midland''s army.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 4',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Now that the evil Count has been killed and dragged to Hell by the demon lords of the Godhand, Guts, the Black Swordsman, hooks up with his former benefactor, the mercenary Gambino. But it’s a deadly reunion, one that nearly takes Guts’ life. The following years see Guts wandering from battlefield to battlefield, where his awesome skills as a slayer catch the eye of both warring parties, including the legendary Griffith, warrior leader of the Band of the Hawk, who is eager to test his combat skills against those of the Black Swordsman. As usual, anytime that Guts is involved there will be hell to pay!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 5',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'He is Guts, the Black Swordsman, a warrior of legendary prowess — relentless, fearless, merciless. As cold and brutal as the iron of the massive sword he wields. Bent on revenge against the unholy forces that have branded him for sacrifice, but especially on Griffith, one of the demon lords of the Godhand. But Griffith was once a man, the leader of the Hawks, a renowned cadre of elite fighters with a young Guts as its fiercest champion. Though forged in a crucible of cruelty and violence, nothing could prepare Guts for a confrontation with Nosferatu Zodd, a superhuman beast who slaughters Guts’ comrades as easily as a scythe cuts wheat. Even Guts and Griffith are no match for the abomination’s power...but something Griffith wears around his neck may well be!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 6',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Back in the day, Guts the Black Swordsman was a top slayer for The Band of the Hawk, an elite mercenary unit led by Griffith, whose calm demeanor and callow beauty belied his fighting prowess and steel will. While in a king’s employ, the attraction between the king’s daughter and Griffith and the growing favor of the king towards the Hawk leader raises the hackles of the king’s jealous son, who plots to have Griffith summarily assassinated. But if the plot fails, the king’s son will likely have to deal with Guts and his titanic broadsword, and the results of such confrontations are rarely pretty... or easy to clean up.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 7',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Two feudal kingdoms, Midland and Chuder, battle for supremacy in what will become the final clash in a century-long struggle. Spearheading the Midland forces is the Band of the Hawk, a legendary cadre of elite mercenaries led by the charismatic Griffith and with the fearless Guts as its berserker champion. The Hawks'' ferocity, courage, and fearsome skills - not to mention Guts'' enormous broadsword - are just what Midland needs to turn the bloody tide, but during the fray, Guts and Griffith''s most trusted lieutenant, Casca, fall together from a cliff into a raging river. Miraculously, both barely survive, and Guts tends to Casca''s wounds as she tells of having her life saved by Griffith, her induction into the Band of the Hawk, and her deep feelings toward Griffith. She even seems to finally be warming up to the grim Guts. But this greeting-card moment won''t last long, for Chuder warriors are on the prowl, and the only greetings they carry are on the points of their spears!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 8',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'The century-spanning war between Midland and Chuder continues unabated. The two warring kingdoms, vying for supremacy, launch headfirst into what will become the final battle. Leading the Midland forces are the Band of the Hawk, lead by the charismatic Griffith, with the fearless Guts as his trusted champion. But should the Hawks triumph again on the battlefield, the war with Chuder may end, but the secret war within Midland may begin as those who seek to rise within the court see the ambitious Griffith as an obstacle to obtaining power. And nothing is more formidable than an enemy unseen!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 9',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Griffith, charismatic leader of the elite mercenary Band of the Hawk, has seen better days. His fearless champion, Guts, has left the Band, defeating Griffith in personal combat as his ticket out. With his judgment clouded by this unthinkable humiliation, Griffith eases his pain in the arms of the daughter of Midland’s king. But the King doesn’t take kindly to an employee picking the royal flowers, and the next stop for Griffith is the dungeon and the torture rack! Without Griffith and Guts, the Hawks become easy prey for Midland’s army, and the AWOL Guts may be the only answer to the Hawks'' — and Griffith’s — lethal problems.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 10',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Warrior supreme Guts has returned, and just in time to save the weakened Band of the Hawk from certain destruction… and to form an intimate bond with the beautiful warrior Casca. But job one is to find a way to free Griffith, the Hawks'' leader, from the dank dungeons and round-the-clock tortures of the Hawks'' former benefactor, the King of Midland. But while the flayed and starved Griffith may be in isolation, he is not alone. Horrors beyond imagination await Guts and the Hawks in the catacombs, and those who die may just be the lucky ones!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 11',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'The Band of the Hawk — what''s left of them — are on the run, Guts and Casca having rescued the Hawks'' leader, Griffith, from the horrors of the King of Midland''s dungeons. Starved, tortured mercilessly and imprisoned in an iron mask, Griffith hangs to life and sanity by a thread… and he''ll be no help against the King''s latest charges sent to bring him back to pay for his dalliance with the King''s daughter. Now the depleted Hawks will have to face the Knights of the Black Dog, led by the merciless, bestial Wyald… one bad dog who''s even worse when he unleashes the beast within!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 12',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'The Band of the Hawks’ rescue of their leader, Griffith, has brought them no ease. Broken beyond healing, a frail ghost of his former glory, Griffith is now more an object of pity than a man, and the Hawks, who’ve grimly hung together under duress and death during his absence, are now on the verge of splintering to the winds. But Griffith’s dreams and ambitions, built on the bodies of his troops and the countless enemies they have slain, have not gone unnoticed in the spirit realm, and though Griffith has nowhere to go as a man, he may yet have a future . . . a future borne on jet-black wings in the company of the demon lords of the Godhand!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 13',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'The Band of the Hawk may have been the most formidable band of fighters around, but when matched up against an army of abyssal monstrosities, earthly fighting skills don’t amount to a hill of beans. The Hawks’ tortured and mutilated former leader, Griffith, has used the accursed Crimson Behelit to open the gates to a shadowy realm of unspeakable horrors, the realm of the demon lords of the Godhand, who are willing to transform Griffith into a being of terrible power and majesty as long as Griffith is willing to give up his former command as sacrifices in the Invocation of Doom. But nobody takes down the Hawks without a fight, and their berserker champion, Guts, will take on anything Hell can throw at him in order to save his lover, Casca, from the sordid violations that only Hell can offer.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 14',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'The once unbeatable Band of the Hawk is smashed, and their former leader, Griffith, has made an unholy pact with the demon lords of the Godhand, sacrificing his former troops to resurrect his crippled body and ascend to stand in power beside these profane gods. The Invocation of Doom has unleashed a plague of unspeakable horrors upon the earth, and the first battle not only shatters the Hawks, but the hand of their champion, Guts, and the mind of their captain and Guts’ lover, Casca. And while time may heal some of Guts’ wounds, it will not heal his desire for vengeance. And his discovery of a gigantic, dragon-slaying sword might be just the ticket to deal out some king-sized payback!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 15',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'From his days as a young mercenary to his time as captain of the Band of the Hawks’ Raiders, Guts’s life has been defined by his ability to fight and his will to win. Now cursed with the Brand of Sacrifice — a sigil that will forever mark him as prey for the damned — and with his companions dead, his lover’s mind destroyed and his one-time commander and friend reborn as a malevolent demon lord, it seems that more than ever Guts must rely upon his instinct to survive. But Hell has many faces, and when what appears to be an innocent country village proves to be a den of tragic secrets, the horror of a fairy tale perverted by pain and hate may prove to be more than Guts can handle!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 16',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Warrior supreme Guts has been marked for sacrifice to the armies of the damned, and now he has the blood of a village of possessed children on his hands — a horde of elf-demons straight out of a fairy-tale fever dream. But now Guts must deal with the Queen of the Elves herself, and though she may be cute as a button, she has hideous power and lethal intent, and in her wake, no one lives happily ever after!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 17',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Warrior supreme Guts, the Black Swordsman, has seen better days — and more popular — in the kingdom of Midland, a land he once defended as captain of the Band of the Hawk. But the Hawks were betrayed and slaughtered, and now the hyolier-than-thou Holy Iron Chain Knights have captured Guts and plan to whip some repentance into him — literally. But Guts isn’t so easily held at bay, at when he manages to escape with the Holy Knights’ leader, Farnese, as his hostage, the demons that are drawn to Guts’ Brand of Sacrifice are all too willing to show her the teeming darkness in her own soul!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 18',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Hell has broken loose in the kingdom of Midland. On the death of Midland''s king comes invasion, demonic forces seem to be on the rise, underground pagan cults are running wild, and the church is busily rounding up and teaching heretics the errors of their ways. While, Guts is busy testing out his newly repaired sword on the invaders, his former captain and lover, Casca, her mind wrecked by her unholy tryst with the demon lord, has fallen in with a rough crowd who don''t exactly wish her well. But she, like Guts, is marked with the Brand of Sacrifice, and her abusers may soon find themselves face-to-face with the unholy abominations that are inexorably drawn to the Brand!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 19',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'The bewildered and near-mad Casca, former captain of the Band of the Hawk — and former lover of Guts, the Black Swordsman — has been adopted by Midland’s pagan cults as a witch, due to her demonic Mark of Sacrifice. But the Holy Iron Chain Knights campaign to rid the kingdom of heretics by any means necessary puts Casca in mortal danger, and Guts is having none of it, But all parties involved may end up with more than they bargained for as demonic spirits, drawn to Casca’s brand, begin to possess the heretics and unleash the forces of hell. But hell hath no fury like the Black Swordsman!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 20',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'The Black Swordsman Guts’ former captain and lover, Casca, has been taken by the Holy Iron Chain Knights to the "Tower of Conviction" of the fanatic torturer of the Holy See, Mozgus, who plans to treat the rumored witch to the proper agonies of the damned, but Guts is on his way to rescue Casca and dish out some chastisement of his own on any who get in his way. But forces in the demonic realms are in motion and are being drawn to the torture tower in what may be a prelude to a second Eclipse and an unprecedented release of malign spirits into the world!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 21',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Guts, the feared Black Swordsman, is on the rampage — and it''s personal. Mozgus, the malefic master Inquisitor of the Holy See, in his murderous campaign against heretics, has captured Guts'' former lover Casca and has her at the ready to be burned at the stake in the Tower of Conviction, little knowing that Casca''s demonic Mark of Sacrifice is drawing hideous dark powers to the Tower. It''ll take everything Guts has and more to defeat Mozgus — who is much, much more than a man — and even if he can, will he be able to save Casca from the hordes of Hell amidst the inquisitor''s disintegrating citadel?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 22',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'The world of Guts, the Black Swordsman, is changing in a hurry. Though a demonic maelstrom has leveled the dreaded Tower of Conviction and ended the reign of terror of its grand inquisitor, Mozgus, peace has not returned to Midland. The Tower’s fall has heralded the unexpected return of Griffith, Guts former leader, last seen transformed from a shattered husk into one of the demon lords of the Godhand. but Griffith looks like his old self again — and with his dreams of carving out a kingdom by his own hand still intact. He’s raising a new Band of the Hawk, but this time he’s recruiting from the dark side to fulfill his deadly destiny!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 23',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Desperate as Guts, the Black Swordsman, has been to reunite with his former captain and lover, the now-mad Casca, he’s quickly learning that being together is as dangerous as being apart. What should be a simple journey to the safety of Puck’s homeland proves to be a gauntlet of perils, as the Mark of Sacrifice each bears brings the fury of Hell down upon them, and Guts discovers that in his darkest moments he himself is the greatest danger to the woman he loves.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 24',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Desperate to find a sanctuary where his lover, Casca, will be safe from the demons drawn to her Brand of Sacrifice, Guts the Black Swordsman pushes his motley band of followers onward towards fairy Puck’s homeland, Elfhelm. With new allies who make their home in a mystically guarded woodland paradise, Guts’ goal seems within reach, but danger lurks in the shadows of even the most dazzling utopias, and even fairy witchery may not protect the wondrous kingdom from an army of marauding, murderous trolls!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 25',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Guts the Black Swordsman just can''t seem to find a little peace. On his way to the idyllic tranquility of his miniature pal Puck''s homeland of Elfhelm, Guts and his companions, at the behest of a local witch, assist a village beset by a plague of hideous and deadly trolls. Assisted by the witch''s disciple, Schierke, the warrior band manages to turn the tide against the beasts, but when a monstrous ogre hits town, a tide of another kind is needed, a mystic flood to wash the town clean. But when Casca and Farnese are carried away by the flood, they become prisoners in the troll''s den, where a fate far worse than any imaginable death awaits!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 26',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Guts, the Black Swordsman, goes from the frying pan to the fire as he must enter the mating chamber in the horrifying lair of trolls to rescue his love, Casca, and the Lady Farnese from the loathsome attentions of the hideous beasts. But while even an army of trolls cannot stand against Guts''s boundless fury, the mightiest of warriors is no match for a demon lord. And so when Slan of the Godhand manifests from the entrails of slain trolls and takes Guts into her deadly embrace, Guts discovers he may not only be fighting for his life, but for his very soul!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 27',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Now equipped with the mystical Berserker Armor, Guts fights on against the dragon-form of Grunbeld and his legion of fanatic apostle soldiers. But the very armor that holds Guts together — in a nightmarishly literal sense — might be the last straw that tears his tortured mind apart! While Guts struggles to hold his own against his inner demons, monsters of a very different sort rally in Windham as the Kushan Emperor, Ganishka, and the newly reborn Griffith rally their forces in a head-to-head struggle for control of all of Midland. But when the dust finally settles, there may be little left of the kingdom to claim!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 28',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Guts, the Black Swordsman, and his companions have finally arrived at the sea, where they discover a mysterious child who seems to share a special bond with Guts and his former lover, the now-mad Casca. The troupe''s brief respite at the shore offers moments for quiet introspection and deeper bonding, but such peace is always short lived where Guts is involved, and Guts must once again don the demonic Berserker Armor to take on a force of bloodthirsty beasts emerging from the once-peaceful surf, possessed by the accursed sorcery of a powerful Kushan enchanter! And who knows what will happen when internal strife pushes a member of Guts''s band unknowingly into the comforting companionship of an enemy!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 29',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Guts, the Black Swordsman, and his companions have finally broken free of the monster-infested wilderness and arrived at the port city of Vritannis. But the band finds out all too quickly that humans can be just as monstrous as the nightmarish creatures and apostles they battled in the forest. As Schierke and Isidro face off against pirate slavers, Farnese''s power-hungry family tries to force her once again under the yoke of their political ambitions. The group''s only hope is to find a ship out of the city, but even if they manage to secure a vessel, will everyone be free to leave?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 30',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Thanks to Lady Farnese''s selfless sacrifice, Guts, the Black Swordsman, and the rest of his companions are free to carry on their journey aboard the ship of Farnese''s brother, Magnifico — that is, if they''re willing to leave Farnese behind. But having to choose between their mission and their loyalties might not be a problem for long if the Kushan emperor and his legion of monstrous minions have their way. With a host of Kushan forces descending on Vritannis, there might not be much left of Farnese''s family — or any of the citizenry — to worry about!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 31',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Escaping the port city of Vritannis is no easy task, for even the finest ship is useless if it can''t be reached, and a horde of Kushan monsters stalks the city''s docks. Led by a powerful necromancer who has mastered both the elements and the monsters of the deep, this hideous brigade may be too much for Guts the Black Swordsman and his companions to handle, even if Guts and Schierke are able to join forces and control the awful wrath of the Berserker armor. And will it even matter, if the Kushan emperor makes Guts an offer he can''t refuse?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 32',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Guts, the Black Swordsman, joins forces with a most unlikely ally, the fiendish Nosferatu Zodd, in a desperate attempt to defeat the Kushan emperor''s malevolent astral form. But Griffith, Guts'' former commander and friend reborn as a demonic lord of the Godhand, has plans of his own for the emperor, and for Midland itself. Guts and his companions'' only hope is to reach the promised safety of the elf Puck''s homeland, Elfhelm, but if Griffith and the emperor turn their attention back to this motley band of travelers, there may be nowhere left for Guts and crew to hide!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 33',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Guts the Black Swordsman and his companions brave the open sea, hoping to reach Puck''s homeland, Elfhelm, and its powerful elven king, who might be able to restore the sanity of Guts'' former lover, Casca. But seeking out a sanctuary for Casca means that Guts must postpone his hunt for his ex-friend and leader, Griffith, who has been reborn as a demon lord hell-bent on conquest. The winds of change blow fast and hard across the war-torn lands of the Holy See, and if Guts waits too long to exact his vengeance, Griffith might attain his murderous goals before Guts can return to Midland to stop him!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 34',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Faced with the Kushan emperor''s horrific new form and the bloody swath of destruction and spawning demons he leaves in his wake with every step, the soldiers in Griffith''s new Band of the Hawk must assume their true unholy forms to battle the emperor, revealing their true faces to the citizens of Midland. How will these tormented refugees react when they discover that their would-be rescuers are as monstrous as their enemies? And could this titanic confrontation threaten to unleash even greater horrors upon the human world?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 35',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'After a hellish battle against ravenous sea monsters, Guts the Black Swordsman and his companions are forced to seek refuge on a small island so that their ship can be repaired.
+
+	But this island is not the safe haven they’d hoped for — it’s a sinister place rife with dark energy, watched over by an ancient, vengeful god. And with a full moon on the rise, that god’s power is about to be unleashed...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 36',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'What Guts the Black Swordsman and his companions had seen as an island refuge for monstrous sea creatures and the ghost ship of the demonic Bonebeard is, in fact, the very lair of the malefic sea god that controls them. With no avenue of escape, Guts must once again don the Berserker armor to give his company any chance of survival. But without the protective influence of the sorceress Schierke, Guts risks being forever lost within the cursed armor and becoming an even greater threat to his comrades!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 37',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Guts the Black Swordsman has again donned the accursed Berserker armor, and he’ll need all its unholy power to battle the titanic Sea God — from the inside! As the creature takes on an army of beautiful merrow, Guts plunges deep within the God to find its sole vulnerability and pierce its living heart. But even if he can manage this impossible task deep within the leviathan, how will Guts get back out?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 38',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Guts the Black Swordsman and company reach the isle of Skellig in hopes that Elven magic can cure the afflicted Casca, but the cure could come at a deadly cost. Meanwhile, Guts’ Band of the Hawk comrade Rickert journeys to the city of Falconia, the seat of power for Griffith, the resurrected former Hawks commander. But the glittering towers of Falconia cast the darkest of shadows, and a legion of demonic monstrosities dwell in the darkness!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 39',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'To cure the afflicted Casca, Guts and company battle Elf Island''s magical defenses and finally reach Elfhelm, where the elven ruler opens the Corridor of Dreams, projecting Schierke and Farnese into the forbidding wasteland of Casca''s mind. But horrors lurk there, some more foul than any in the material world!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 40',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Deep within the nightmare realm of Casca''s dreams, Schierke and Farnese battle endless horrors to reach the dark secret that has imprisoned Casca''s mind for so long.
+
+	But the dreamworld dangers are no mere phantasms of the unconscious--they are a lethal reality to the intruders from the material world!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    101,
+    'Berserk: Volume 41',
+    'Kentaro Miura',
+    'Dark Fantasy, Epic Fantasy, Sword and Sorcery',
+    'Though Casca has at last been released from the prison of her own mind, she cannot escape the reminders of the terrors she has experienced. And nothing triggers the return of these harrowing memories than Guts the Black Swordsman, who faced those same horrors in his relentless quest to bring Casca to a place where she might be healed. But the reappearance of a strange, mute boy could well be the key to bringing peace to Casca’s troubled soul.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 1',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'In this post-apocalytpic sci-fi story, humanity has been devastated by the bizarre, giant humanoids known as the Titans. Little is known about where they came from or why they are bent on consuming mankind. Seemingly unintelligent, they have roamed the world for years, killing everyone they see. For the past century, what''s left of man has hidden in a giant, three-walled city. People believe their 100-meter-high walls will protect them from the Titans, but the sudden appearance of an immense Titan is about to change everything.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 2',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'BIRTH OF A MONSTER The Colossal Titan has breached humanity''s first line of defense, Wall Maria. Mikasa, the 104th Training Corps'' ace and Eren''s best friend, may be the only one capable of defeating them, but beneath her calm exterior lurks a dark past. When all looks lost, a new Titan appears and begins to slaughter its fellow Titans. Could this new monster be a blessing in disguise, or is the truth something much more sinister? This volume of Attack on Titan includes special extras after the story!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 3',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'The last thing Eren remembers before blacking out, a Titan had bitten off his arm and leg and was getting ready to eat him alive. Much to his surprise he wakes up without a scratch on him, with a crowd of angry soldiers screaming for his blood. What strange new power has he awakened, and what will happen when the boy devoted to destroying the Titans becomes one himself?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 4',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'HUMANITY PUSHES BACK! The Survey Corps develop a risky gambit have Eren in Titan form attempt to repair Wall Rose, reclaiming human territory from the monsters for the first time in a century. But Titan Eren''s selfcontrol is far from perfect, and when he goes on a rampage, not even Armin can stop him! With the survival of humanity on his massive shoulders, will Eren be able to return to his senses, or will he lose himself forever?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 5',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'CAN YOU GO HOME AGAIN? Thanks to Eren, humanity has taken the town of Trost back from the Titans. Exhausted, Eren falls into a coma for three days – and wakes in shackles, staring at Erwin Smith, leader of the Survey Corps. Certain that Eren’s father’s research holds the key to the mystery of the Titans’ rise, Smith wants an expedition to retrieve it from the house where Eren grew up. But that’s deep in Titan territory, and to get there Eren will need to master a power he still doesn’t fully understand…',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 6',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'TITAN ON THE HUNT! On the way to Eren’s home, deep in Titan territory, the Survey Corps ranks are broken by a charge led by a female Titan! But this Abnormal is different – she kills not to eat but to protect herself, and she seems to be looking for someone. Armin comes to a shocking conclusion: She’s a human in a Titan’s body, just like Eren!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 7',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'TURNING ON THEIR OWN The Survey Corps sets a cunning trap to capture the mysterious Abnormal Titan that broke through their ranks. As Arwin tries to determine the grotesque creature''s identity and purpose, scouts report Titans closing in on all sides! But they don''t seem to be after the humans instead they''re targeting the Titan!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 8',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'BLOOD ON HIS HANDS! The expedition outside the wall was Eren''s chance to prove himself. But it failed, and the female Titan is free once more! With his squad dead, Eren faces a royal summons. Will Mikasa and Armin have to betray their king to save their friend? And can they discover the female Titan''s identity before she kills again?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 9',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'HUMANITY''S WORST NIGHTMARE! Eren is still resting from his brutal fight with the female Titan, when word reaches the interior that the impossible has happened: Wall Rose itself has been breached, and Titans are pouring through the gap! The emergency casts new urgency over Armin and Hange''s questions about how the walls were built, and what humanity can do to restore them... ? ',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 10',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'FORTRESS OF BLOOD! With no combat gear and Wall Rose breached, the 104th scrambles to evacuate the villages in the Titans'' path. On their way to the safety of Wall Sheena, they decide to spend the night in Utgard Castle. But their sanctuary becomes a slaughterhouse when they discover that, for some reason, these Titans attack at night!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 11',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'DO YOU THINK THIS WORLD HAS A FUTURE? Thanks to Eren''s timely arrival, the 104th has managed to turn the tide at Wall Rose. But this momentary victory forces two more traitors into a corner - and the identity of the Titans who have been destroying the walls is revealed! What can Eren do against the two most dangerous monsters humanity has ever faced?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 12',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'THE CHASE IS ON! Erwin and the Survey Corps desperately mount a rescue operation to take Eren back from the Colossus Titan and Armored Titan. But without the numbers to form up properly outside the walls, how can the humans catch up before they''re all slaughtered? Just whose side is Ymir on? And will Eren ever see his friends again?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 13',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'NO SAFE PLACE LEFT! At great cost to the Garrison and the Survey Corps, Commander Erwin has managed to recover Eren from the Titans who tried to carry him off. But during the battle, Eren manifested yet another power he doesn''t understand. As Eren and Krista find new enemies, the Survey Corps faces threats from both inside and outside the walls. And what will happen to Ymir, now that she has decided to make herself the Titans'' prize?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 14',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'ERWIN’S GREATEST GAMBLE! Commander Erwin has finally come to a decision: Putting their own wealth and position ahead of the survival of humanity, the royal government is no longer fit to lead. To execute their leader’s most audacious plan yet, Eren and Krista will have to put themselves in peril yet again, and Armin, Mikasa, and the rest of the Survey Corps will have to turn from humanity’s guardians into traitors. If they fail this time, they’ll face not a Titan’s gaping mouth, but the gallows…',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 15',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'FUGITIVES AND PRISONERS! Hange’s interrogation of a Military Police squad has revealed that Krista (a.k.a. Historia Reiss) is the true heir to the throne. The Corps quickly moves to enthrone her as queen, but a homicidal MP leads a squad that abducts Eren and Krista and throws the Corps into disarray. With Erwin arrested and the Survey Corps on the edge of dissolution, are Levi and Hange finally out of options?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 16',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'WHAT WAS HIS FATHER''S SIN? Captured by Rod Reiss, the rightful king, Krista and Eren finally have their memories back. What exactly happened to Eren, and what was the crime his father committed? Meanwhile, the Survey Corps desperately hunts for Eren, while at the same time seeking to legitimize their military coup. As the situation inside the walls comes to a head, the mysteries of the world of the Titans seem on the cusp of being solved at last!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 17',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'ESCAPE FROM KING TITAN! Thanks to Rod Reiss, Eren finally knows the terrible truth behind how he acquired his Titan powers, and the depth of his father''s crimes. The king orders his daughter Historia to kill Eren and restore the power of the Titans to its rightful place, but she chooses her own selfish path: survival. As the cavern crumbles around the Survey Corps, Eren must make another last-minute decision, with the lives of all his friends in the balance.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 18',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'AVE MARIA! The Survey Corps has overthrown the Royal Government and swept away the tyranny of the king. The next step: Move to retake Wall Maria, with the help of a newly-discovered metallic ore and Eren''s miraculous Titan hardening powers. But as humanity pulls together, its enemies also unite beyond the Walls... now that the Beast Titan has joined Reiner and Bertolt, what havoc will they wreak?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 19',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'CAGE MATCH! The Survey Corps is engaged in a desperate, final battle to retake Wall Maria and defeat the Titans once and for all. Eren must use his new powers to seal the holes created five years ago in the Shiganshina District gates, not to mention to finally reach the basement of his old home and find what secrets lie hidden there. But the most difficult part of the operation will be surviving whatever clever traps the Colossus Titan, Armored Titan, and Beast Titan have prepared for them! Now that Erwin is gambling with every last human life, who will triumph?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 20',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'FACING ANNIHILATION! The Survey Corps''s quest for the truth of the world inside the Walls has brought them back to Titan-infested Shiganshina District, a mere stone''s throw from Eren''s childhood home. They have come to execute Erwin''s final gambit, reclaiming Wall Maria and the secrets of humanity''s past. But the Colossus Titan, the Armored Titan, and the Beast Titan have been waiting for them, and saving humanity will require the most difficult sacrifice the Corps has ever had to make...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 21',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'Locked in desperate battle with the man-eating Titans, the Survey Corps gets closer than ever before to Eren''s basement and unlocking the mysteries of their walled world. But to get there, they will have to make a terrible choice with life-altering consequences for every surviving human soldier...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 22',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'PYRRHIC VICTORY! Despite losing countless lives in the battle against the Titans, what’s left of the Survey Corps arrives at the doorstep of Eren’s family home. There, in the basement, they find three notebooks that explain at last the origins of their walled world. In the notebooks, Eren’s father recounts a strange childhood and an even darker history: 1,800 years ago, one woman obtained the power of the Titans, provoking a racial conflict that ripped humanity apart. The Survey Corps realizes that they have been fumbling around in the dark…but what will they do now that they know the horrific truth?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 23',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'THE DREAM OF FREEDOM DIES! The truth revealed through the memories in Grisha''s journals shakes all of Eren''s deepest beliefs. There is no rugged but free land beyond the Walls--there is a whole other world, equally full of oppression and war. Suddenly, the ambitions that have animated the Survey Corps for generations seem small and naïve. What is there left to fight for?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 24',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'IT CATCHES UP TO YOU! The world outside the Walls is vaster than Eren and his comrades could have ever imagined. Just beyond the shores of Paradis lies the country of Marley, home to Eren''s mortal enemy Reiner. He may have returned home, hoping to consign "the Armor" to his past, but some things can''t be so easily forgotten, and Reiner is about to be confronted by a certain someone he turned his back on...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 25',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'GIRDING FOR BATTLE! Eren and everyone he has ever known have lived on the island of Paradis. For many years, the Marleyans have been threatening Paradis in an attempt to monopolize the power of the Titans and keep the world trembling before their military might. In an effort to prove their worth and cement their truth, the Marleyans prepare for the ultimate declaration of war on Paradis. But when the time for deliverance comes, neither side is equipped for the shocking drama that unfolds.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 26',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'CLASH OF THE ELDIANS! The deadly pageant directed by and starring Willy Tybur clearly illustrates the threat posed by the island of Paradis, as the dangerous rebel Eren Yeager mows down civilians and deals a massive blow to the Marleyan army. Meanwhile, the Eldian soldiers including Mikasa, Connie, and Sasha sow chaos in the city and disrupt military communications. But the battle between Eren and the War Hammer Titan isn''t over, and it''s about to draw in the full might of this land''s warriors...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 27',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'MINUTES TO MIDNIGHT! Eren has infiltrated Marley territory and dealt the empire a devastating blow. But the real goal of the mission was always to get Zeke back to Paradis Island in secrecy. Now that this Titan heir of royal blood is inside the Walls, the island''s military government has its "earth-rumbling" weapon of mass destruction. But has this supposed deterrent actually started a countdown to total world war?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 28',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'RUTHLESS SAVIOR! After years as a lonely double agent, Zeke finally returns to the good graces of his home island of Paradis. Still, the Survey Corps refuses to let him meet Eren--the other ingredient in the earth-shaking weapon-- for fear the explosive duo will be impossible to control. Meanwhile, the public responds badly to the military''s open distrust of their hero Eren, and the detention of the Marleyan volunteers spurs an uprising. Amid the turmoil, Eren takes matters into his own hands...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 29',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'WITHIN THE HOLLOW CROWN! As a Marleyan invasion dangles like a guillotine blade over the island of Paradis, allies have become enemies, and former friends are at each other''s throats. The Yeagerists are in all-out revolt, fighting to dismantle military rule before the potential for world war explodes into certain doom. Meanwhile, deep in the forest, the sides'' most ruthless, fanatical killers are locked in single combat, but triumph is elusive where Titans are involved...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 30',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'ONLY HUMAN! To activate the true power of the Founding Titan that courses through his veins, Eren must make contact with Zeke, a Titan of royal blood. Though Zeke has escaped Levi and the Survey Corps, he''s made little headway before the Marleyan military and its Titan warriors attack. Eren pummels his way through the Marleyan trap and past his former friends, but as the battle rages, he stumbles into a situation far beyond what his brother could have planned.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 31',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'ADVANCE OF THE TITANS! After breaking through a stronghold of old friends and enemies, Zeke hands down his plan for the Eldians to Eren. But what Eren was plotting with his rumbling powers leaves his brother in the dust, betrayed and alone once more. Now, with some help from Ymir, a parade of massive Titans are roused from their centuries-long slumber, breaking free of the Walls to answer their founder''s call. Where the march leads, only Eren knows...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 32',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'THE DAWN OF MAN! Determined to protect his beloved home of Paradis, Eren uses the Founding Titan''s power in an attempt to wipe out the rest of humanity. As the droves of Titans press on, Eren, long unrecognizable as a friend, a brother, a savior, has become indiscernible from a devil... Now, Mikasa, Armin, and the surviving members of the Survey Corps must band together with their sworn enemies--Marleyan soldiers and 104th defectors--to save the world.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 33',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'MARCHING ONWARD! Once hailed as humanity’s greatest hope, Eren has since become unrecognizable. With the Attack Titan now morphed into a grotesque, colossal skeleton of its former self, Eren continues to control the wave of Titans laying waste to the world, extinguishing countless homes, towns, and lives in their wake. In order to salvage what’s left of humanity, Mikasa, Armin, and the Survey Corps decide to confront Eren head-on. But to stop the Rumbling, they’ll have to dedicate much more than their hearts...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    102,
+    'Attack on Titan: Volume 34',
+	'Hajime Isayama',
+	'Action, Dark Fantasy, Science Fiction',
+	'FREEDOM… Eren’s titanic Rumbling claims thousands of lives beyond the walls of Paradis, and the boy who once lived in fear of the Titans becomes the world’s most feared man. Determined to stop the destruction wrought by their childhood friend, Armin, Mikasa, and their surviving comrades reach the Attack Titan and decide to face him head on in an ultimate showdown. Will humanity ﬁnally be set free from the cycle of fear, oppression, and destruction, or will the Titans outlive their victims?',
     NULL,
     '.jpg',
     NULL
