@@ -49,22 +49,22 @@ CREATE TABLE volume_comments (
 	comment_id INT IDENTITY(100, 1) PRIMARY KEY,
 	volume_id INT REFERENCES volume (volume_id),
 	user_id INT REFERENCES users (user_id),
-	comment VARCHAR(255) NOT NULL,
-	date_posted DATE
+	comment TEXT NOT NULL,
+	date_posted DATE DEFAULT GETDATE()
 );
-CREATE TABLE fourm_post (
+CREATE TABLE forum_post  (
 	post_id INT IDENTITY(100, 1) PRIMARY KEY,
 	user_id INT REFERENCES users (user_id),
 	title VARCHAR(50) NOT NULL,
-	description VARCHAR(300) NOT NULL,
-	date_posted DATE
+	description TEXT NOT NULL,
+	date_posted DATE DEFAULT GETDATE()
 );
-CREATE TABLE fourm_comment (
+CREATE TABLE forum_comment  (
 	comment_id INT IDENTITY(100, 1) PRIMARY KEY,
-	post_id INT REFERENCES fourm_post (post_id),
+	post_id INT REFERENCES forum_post (post_id),
 	user_id INT REFERENCES users (user_id),
 	comment VARCHAR(300) NOT NULL,
-	date_posted DATE
+	date_posted DATE DEFAULT GETDATE()
 );
 INSERT INTO manga (
 		title,
@@ -4512,6 +4512,1875 @@ VALUES (
 	'Hajime Isayama',
 	'Action, Dark Fantasy, Science Fiction',
 	'FREEDOM… Eren’s titanic Rumbling claims thousands of lives beyond the walls of Paradis, and the boy who once lived in fear of the Titans becomes the world’s most feared man. Determined to stop the destruction wrought by their childhood friend, Armin, Mikasa, and their surviving comrades reach the Attack Titan and decide to face him head on in an ultimate showdown. Will humanity ﬁnally be set free from the cycle of fear, oppression, and destruction, or will the Titans outlive their victims?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 1',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Every time a promising villain appears, Saitama beats the snot out of ’em with one punch! Can he finally find an opponent who can go toe-to-toe with him and give his life some meaning? Or is he doomed to a life of superpowered boredom?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 2',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Saitama’s easily taken out a number of monsters, including a crabby creature, a malicious mosquito girl and a muscly meathead. But his humdrum life takes a drastic turn when he meets Genos—a cyborg who wants to uncover the secret behind his strength!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 3',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'For three years, Saitama has defeated countless monsters, but no one knows about him... That’s because he isn’t in the Hero Association’s registry! Together with Genos, Saitama decides to take the Hero Association’s test! But can they pass?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 4',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Saitama is now a certified hero! And with that title comes great responsibility—he’s required to perform one heroic deed per week. While Saitama makes the rounds to meet his quota, an incoming threat from outer space is screeching toward Earth...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 5',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'To stop a Demon-level crisis, Saitama and company head toward the action. However, even Class-S heroes prove to be no match for the Deep Sea King! In order to protect the good citizens, our heroes will need to summon all of their courage and confront this threat!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 6',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'An emergency summons gathers Class S heroes at headquarters...and Saitama tags along. There, they learn that the great seer Shibabawa left the following prophecy: “The Earth is in danger!” What in the world is going to happen?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 7',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'When aliens invade Earth, a group of Class-S heroes finally finds a way to fight back and go on the offensive. Inside the enemy mother ship, Saitama fights Boros. Faced with the alien’s frightful power, he decides to get serious! What is the Earth’s fate?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 8',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Class-S hero King is known as the strongest man on earth. Even monsters fear him. But when a mysterious organization sends an assassin after him, the shocking truth about King is revealed!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 9',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Time bomb Garo, a monster admirer, finally explodes, attacking the Hero Association! Meanwhile, Miss Blizzard visits Saitama at his apartment. Because of his lower rank, she plans to make him one of her subordinates, but...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 10',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Hero hunter Gato intensifies his onslaught, so of course Saitama decides now is the perfect time to join a combat tournament. Meanwhile, Class-S hero Metal Bat takes an assignment guarding a Hero Association executive and his son, and before long trouble appears!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 11',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Life gets pretty boring when you beat the snot out of every villain with just one punch. Nothing about Saitama passes the eyeball test when it comes to superheroes, from his lifeless expression to his bald head to his unimpressive physique. However, this average-looking guy has a not-so-average problem#x;he just can''t seem to find an opponent strong enough to take on!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 12',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'At the martial arts tournament, Suiryu of the Dark Body Art shows promise with his outstanding strength. But outside the stadium, a large number of monsters are pushing the heroes, even Genos, to their limits! Inside, unaware, Saitama approaches his match against Bakuzan!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 13',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'The Class-A heroes struggle in their fight against the giant monster Multieyed Octopus. Wait, is that Class-S hero Flashy Flash joining the fight?! Unfazed, the Monster Association continues ramping up its attacks, but its goal remains a mystery. Meanwhile, the martial arts tournament reaches the semifinals!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 14',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'The monster Goketsu appears at the martial arts tournament, and in an attempt to turn its participants into monsters, he gives them monster cells. Tournament champ Suiryu fights the newly monsterized fighters one after another, until a certain hero rushes to his side to help!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 15',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Despite just finishing a martial arts tournament and immediately dealing with the Monster Association invasion, Saitama still proves to be so incredibly strong that he feels empty inside. King lectures him on how to live like a hero, but it doesn’t help. Meanwhile, servants of the Monster Association close in on Speed-o’-Sound Sonic!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 16',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Surrounded by heroes, Garo finds himself in a tight spot. But despite the great numbers, he defeats the heroes one by one with his unmatched strength before Genos comes rushing in! Meanwhile, Saitama is reaching the height of irritation in his own battle...with King?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 17',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'The hero hunter is near death when the Monster Association attempts to steal him away, unleashing Centichoro in the process. Bang and company face it head-on before Genos boldly enters the fray!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 18',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Garo has just left the Monster Association’s hideout when he crosses paths with Saitama, who’s in quite a pickle, but Saitama still doesn''t know Garo is the Hero Hunter. Later, King the Ripper can no longer hold back his murderous urges and confronts Garo himself!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 19',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'The Monster Association has kidnapped Tareo, the boy who admires Garo, and now Garo finds himself plunging headfirst and alone into the heart of the Monster Association’s hideout. Meanwhile, the Hero Association pushes forward with its operation to rescue Waganma, while Genos and the others are living it up enjoying hot pot at Saitama’s place!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 20',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Immediately before the big Monster Association battle, the Class-S heroes hold a strategy meeting. Unfortunately, they just aren’t in sync, and when Amai Mask barges in, the situation only gets worse. Thankfully, King appears just in time to boost their morale—and it’s a good thing, too, because suddenly the big monster battle begins!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 21',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Immediately before the big Monster Association battle, the Class-S heroes hold a strategy meeting. Unfortunately, they just aren’t in sync, and when Amai Mask barges in, the situation only gets worse. Thankfully, King appears just in time to boost their morale—and it’s a good thing, too, because the big monster battle begins!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 22',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Child Emperor uses his trump card, the robotic Brave Giant, to fight against the reincarnated Phoenix Man. However, his enemy easily counters this last-ditch attempt, brushing Brave Giant off as a mere toy. When Phoenix Man then evolves into an even stronger monster, Child Emperor’s conviction is shaken. Does this spell the end for the clever child hero?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 23',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Narinki’s private force is now free from Super S’s control. Bushi Drill, Okama Itachi and Iaian plot their escape, but threat level Demon monster Malong Hair appears before they can flee, and a fierce fight breaks out. Elsewhere, their master Atomic Samurai encounters a creepy opponent!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 24',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'The dangerous monster that can’t be cut, Evil Mineral Water, confronts Bushi Drill, Okama Itachi, and Iaian. Meanwhile, Saitama runs into the giant demonic dog Pochi, and Terrible Tornado launches into an epic supernatural battle against Gyoro-Gyoro!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 25',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'In an underground labyrinth, Puri-Puri Prisoner encounters Garo, who is now stronger than ever! Meanwhile, Saitama teams up with the hero Flash while both are lost underground. On the surface, Nyaan toys with Class-A heroes until Drive Knight appears!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 26',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'As the fight against the Monster Association big shots heats up, Class-S heroes find themselves locked in a desperate struggle, but Tornado is closing in on Gyoro-Gyoro’s main body! Meanwhile, Blackluster confronts Garo, while Saitama wanders the labyrinth where the Monster Association is hiding out.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 27',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Psychos intends to fuse with Orochi, the Monster King, which would give them immense power against Tornado. Superalloy confronts Garo and experiences fear of his opponent’s strength... Meanwhile, Saitama gets caught up in a cave-in in the Monster Association’s underground labyrinth!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 28',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'Psychos and Tornado’s psychic battle rages on! With Genos’s help, Tornado succeeds in rescuing the scattered heroes from their fight against the monsters, allowing her to unleash a devastating attack that warps the city. Although the outlook appears grim, a group of S-class heroes finds the inspiration to turn the tide of battle!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 29',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'S-class hero Blast suddenly appears before Saitama and Flash in search of a mysterious box! But what is it about the box that has the association’s top hero chasing after it? Meanwhile, heroes are in a fierce battle with Monster Association executives when Genos’s power core becomes unstable!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    103,
+    'One-Punch Man, Vol. 30',
+	'ONE',
+	'Action, Comedy, Superhero',
+	'In the deadly battle with the Monster Association, the heroes are all getting seriously injured. And to make matters worse, Garo appears as a monster! However, Bang is there to face him down. Who’ll have the upper hand in this master-pupil showdown?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 1: Dog And Chainsaw',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'Denji’s a poor young man who’ll do anything for money, even hunting down devils with his pet devil Pochita. He’s a simple man with simple dreams, drowning under a mountain of debt. But his sad life gets turned upside down one day when he’s betrayed by someone he trusts. Now with the power of a devil inside him, Denji’s become a whole new man—Chainsaw Man!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 2: CHAINSAW Vs. BAT',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'In order to achieve the greatest goal in human history—to touch a boob—Denji will risk everything in a fight against the dangerous Bat Devil. But will getting what he wants actually make him happy...?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 3: Kill Denji',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'A mysterious devil is demanding Denji’s heart! But will the devil hunters from Division 4 agree to this deal to save themselves? Or will Denji have to do what Denji does best—turn into a chainsaw and carve up everything that gets in his way?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 4: The Gun is Mightier',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'Devil Extermination Special Division 4 is in serious trouble as a devil has sent a whole team of assassins to take Denji’s heart. In order to survive the onslaught, Denji, Power and Aki will have to get stronger. But is Denji smart enough to learn how to control his devil powers? Can you can teach an old chainsaw-dog-devil new tricks?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 5: Minor',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'It’s Chainsaw vs. Sword as the bloody battle for Denji’s heart heats up. Denji is going to have to pull out all the stops against this crafty opponent. And when the dust settles, how will Special Division 4 move on from their losses?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 6: BOOM BOOM BOOM',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'A new girl named Reze has shown up and swept innocent Denji right off his feet. But is Reze exactly what she seems? (Spoiler: Nope!) Is Denji about to find happiness once and for all? (Spoiler: Nope!) Prepare for the storm of all storms when Chainsaw Man looks for true love!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 7: In a Dream',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'Denji’s gotten too famous! After a news program broadcasts Chainsaw Man’s heroics, the whole world now wants in on the action! Can Denji’s new protection detail keep him safe from all the talented assassins that have assembled in Japan to take him down?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 8: Super Mess',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'As Quanxi and the members of the Special Division battle it out over Denji, the mysterious Santa Claus makes his move. But things are not as they appear, and nobody will be prepared for the darkness and despair about to be unleashed!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 9: Bath',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'With the climactic battle against the Gun Devil close, Aki may be wavering. Has he found something more important to him than revenge? And what is the true meaning behind the vision shown to him by the Future Devil?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 10: A Dog''s Feelings',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'Having been forced to kill a friend, Denji finds that his brain has turned to mush from despair. Without the motivation to keep going, he seeks help from Makima. But Makima is not what she appears, and Denji’s pain is only just beginning.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 11: Go Get ''Em, Chainsaw Man',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'Chainsaw Man has escaped Makima’s attempts to control him so far, but she now reveals the full extent of her plans. Denji will need the help of his remaining friends if he is to have any chance of defeating Makima in their final confrontation!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 12: BIRD AND WAR',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'Meet awkward high school student Asa Mitaka. She may have trouble getting along with her fellow students and the class pet devil chicken, but Asa has something special going for her. And it may lead her right to Chainsaw Man!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 13: SPOILER',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'Denji is desperate to tell the world that he’s Chainsaw Man, but is he competent enough to pull off a proper reveal? Meanwhile, Asa has made a friend! But this new friendship may be hiding a dark secret.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 14: I WANNA SEE PENGUINS!',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'Asa and Denji are going on a date to the aquarium! Asa just wants to seduce Denji to turn him into a weapon, but Denji might have other ideas. Will they ruin the date with their extreme social awkwardness, or will a surprise attack by a devil be the culprit?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 15: HORS D''OEUVRE',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'As a primal fear devil makes its appearance, the world may soon be turned upside down. This devil has the power to drive a wedge between Asa and Yoru—can the two of them manage to work together to avoid becoming a meal for the residents of hell?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 16: ORDINARY HAPPINESS',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'To live life as a normal high school student, or to become Chainsaw Man again. Denji is facing the ultimate choice and has no idea what to do. Meanwhile, a mysterious group called the Chainsaw Man Church is gaining power behind the scenes. What exactly are they plotting, and how will Denji fit into their scheme?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    104,
+    'Chainsaw Man, Vol. 17: GUNS, NAILS, KATANA',
+	'Tatsuki Fujimoto',
+	'Action, Comedy Horror, Dark Fantasy',
+	'As Public Safety starts to close in on the leaders of the Chainsaw Man Church, the organization’s terrifying true plan will be revealed. Meanwhile, both Asa and Denji will have to make tough decisions when their own lives are on the line!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 1: The Legendary Hit Man',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'Time has passed peacefully for Sakamoto since he left the underworld. He’s running a neighborhood store with his lovely wife and child and has gotten a bit...out of shape. But one day a figure from his past pays him a visit with an offer he can’t refuse: return to the assassin world or die!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 2: Hard-Boiled',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'Shin faces off with a strange assassin who’s targeting Mr. Sakamoto, but how will he manage against a foe whose thoughts are unreadable? Then, the Sakamoto gang does their best to enjoy a peaceful family outing at the amusement park, only to be rudely interrupted by a pair of menacing assassins. Can Mr. Sakamoto and his buddies take care of them without his family noticing?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 3: Heisuke Mashimo',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'Team Sakamoto enters an airsoft tournament organized by the shopping arcade in the hopes of winning the million-yen prize. However, things don’t go as planned and they find themselves teaming up with a not-so-sharp sniper called Heisuke. Meanwhile, some shady characters connected to the secret organization that raised Shin are on their way to Sakamoto’s...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 4: Quiet on the Train',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'The race to rescue Lu takes Sakamoto and Shin deep into an underground lab. However, they’re not the only ones there on a mission—the legendary members of the Order are there as well to investigate the mysterious X!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 5: Death Row Prisoner',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'The situation is fraught during the casino battle between Sakamoto’s staff and the Chinese triad. Can they protect Lu and get info on the bounty?! To make matters worse, the very worst assassins from overseas are gunning for Sakamoto!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 6: Bad Luck',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'Dangerous serial killers clash with the Order and Sakamoto’s crew clash! As the battles rage on, Sakamoto undergoes an unexpected transformation. Meanwhile, the evil mastermind X reveals his true intent, which sends shock waves through the assassin world!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 7: I Got This',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'Sakamoto and X finally face off! Although Sakamoto has vowed not to kill, X shakes him up by threatening his family. How will Sakamoto fare when confronted with an enemy who has a bloodthirsty grudge against the JAA?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 8: Exam, Stage Three',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'In the third stage of the JCC transfer test, the participants are divided into multiple teams for a deadly game of “tail tag.” Three applicants, who have skipped the opening stages of the exam because of special endorsements from seasoned assassins, cause a stir with their disturbing styles. Meanwhile, Shin is determined to show Mr. Sakamoto—who just so happens to be an opponent in this round—that he’s made progress!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 9: Hard Mode',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'Sakamoto comes running to Shin’s aid and clashes violently with Shinaya, who’s being controlled by Gaku! Our heroes are striving to get information on X, who continues to operate in the shadows, but nothing has gone as planned during the JCC transfer test. How will it all end?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 10: Reunion',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'As Sakamoto and his friends hunt for the database at the JCC, Shin winds up in a serious duel with a teacher who might have information on what they want. Meanwhile, Sakamoto deals with Amane, a boy with a connection to X. Thanks to X’s schemes, the JCC faces an unprecedented crisis!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 11: One Blow',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'When X’s forces attack the JCC, all hell breaks loose! While Satoda Sensei faces off with Kanaguri to protect the students, Sakamoto and Shin rush to secure Amane’s grandfather. But the whole situation gets even more hairy when Club Jam hypnotizes the entire school!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 12: Roll Film',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'It’s an assassin showdown! Shishiba and Osaragi take on Yotsumura and his geisha on the streets of Kyoto. What happened between Shishiba and Yotsumura in the past to sour their mentor-disciple relationship? Meanwhile, chaos engulfs the JCC as the battle between Sakamoto and Kanaguri comes to a head!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 13: Reminiscence',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'In order to avoid expulsion from the JCC, a young Sakamoto, Nagumo, and Akao are assigned a special mission—along with another outcast, Uzuki. The assassins close in on their target at a special department store for hit men, but unbeknownst to them, their actions there will alter the course of their futures forever…',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 14: Bizarre Data',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'A young Sakamoto and gang’s mission to assassinate Kindaka goes sideways, and they find themselves somehow working with their intended target to protect some VIPs from an assassination plot. They later learn that Kindaka is part of a special assassination group known as the Order! Can they survive the onslaught of hit men that lies in wait?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 15: The Assassin Exhibit of the Century',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'It’s the legendary fighter Hyo and sniper Heisuke versus the magnetic Kumanomi! Who will emerge victorious in the fierce battle between three assassins with different styles of killing? Meanwhile, at the abandoned warehouse where Slur is hiding out, Akao confronts the man who murdered her aunt!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 16: Encounter',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'Sakamoto and friends are busy trying to get tickets to the Assassin Exhibition of the Century to stop Slur’s terrorist plot of assassinating the JAA’s chairman. To gain entry, Sakamoto puts his hopes in a black-market auction, but a ticket-buying battle breaks out with a mysterious person who’s trying to obstruct him!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    105,
+    'Sakamoto Days, Vol. 17: Entry',
+	'Yuto Suzuki',
+	'Action, Comedy',
+	'Mafuyu tries to carry out his mission despite knowing that he is being used by X (slur). Shin desperately tries to convince him, but Daibutsu barges in!! Sakamoto and his friends run around in the exhibition hall, which has turned into a battlefield due to the next move of ORDER and X, who have begun to move...!?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 1: Ryomen Sukuna',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Although Yuji Itadori looks like your average teenager, his immense physical strength is something to behold! Every sports club wants him to join, but Itadori would rather hang out with the school outcasts in the Occult Research Club. One day, the club manages to get their hands on a sealed cursed object. Little do they know the terror they’ll unleash when they break the seal...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 2: Fearsome Womb',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'When a cursed womb appears at a detention facility, Jujutsu High dispatches Itadori and the other first-years to handle the situation. However, the curse they encounter is far stronger than they ever expected! Itadori and friends now have two options: run and maybe live, or fight and die. While they are distracted, powerful curses with mysterious designs on Jujutsu High and Satoru Gojo are gathering...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 3: Young Fish And Reverse Punishment',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Tensions are high as the Goodwill Event between the Tokyo and Kyoto campuses of Jujutsu High approaches. But before the competition can even begin, a couple of Kyoto students confront Fushiguro and Kugisaki. Meanwhile, Yuji’s training gets interrupted by a mysterious crime involving grotesque bodily alterations caused by a cursed spirit...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 4: I''m Gonna Kill You!',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'While investigating a strange set of mysterious deaths, Itadori meets Junpei, a troubled kid who is often bullied at school. However, Junpei is also befriended by the culprit behind the bloody incident—Mahito, a mischievous cursed spirit! Mahito sets in motion a devious plan involving Junpei, hoping to ensnare Itadori as well.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 5: Kyoto Sister-School Goodwill Event',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Everyone’s surprised (and not necessarily in a good way) when they find out Itadori is still alive, but there’s no time for a heartwarming reunion when Jujutsu High is in the midst of an intense competition with their rivals from Kyoto! But good sportsmanship doesn’t seem to be in the cards once the authorities decide to eliminate the Sukuna threat once and for all...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 6: Black Flash',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'During the Goodwill Event, the Kyoto School''s authorities order their students to assassinate Itadori. However, Mahito and a horde of special grade curses and curse users complicate matters by attacking the students. The teachers move quickly to counterattack but find themselves cut off by a barrier. Can the students survive this demonic onslaught?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 7: The Origin Of Obedience',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Despite the injuries and losses they suffered in an attack on the Goodwill Event, the students of Jujutsu High have little time rest as people start dying under mysterious circumstances. Could these strange deaths have anything to do with Sukuna''s lost fingers?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 8: Hidden Inventory',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Yuji Itadori and his classmates are fighting two of the three reincarnated Cursed Womb: Death Paintings brothers. Meanwhile, Megumi Fushiguro loses consciousness after finally defeating a special grade curse that possessed a Sukuna finger! Whoever wins the fight between Itadori and the brothers will be the one to secure the prized finger!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 9: Premature Death',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Satoru Gojo and Suguru Geto have been assigned a mission to escort the Star Plasma Vessel to Master Tengen. When they’re ambushed by Toji Fushiguro, a mercenary known as the Sorcerer Killer, will Gojo and Geto survive? And will this be the turning point where Gojo becomes the world''s strongest exorcist while Geto embraces a life of ruin and rebellion?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 10: Evening Festival',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'In a world where cursed spirits feed on unsuspecting humans, fragments of the legendary and feared demon Ryomen Sukuna were lost and scattered about. Should any demon consume Sukuna’s body parts, the power they gain could destroy the world as we know it. Fortunately, there exists a mysterious school of jujutsu sorcerers who exist to protect the precarious existence of the living from the supernatural!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 11: The Shibuya Incident--Gate Open--',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Despite the crowd of civilians and transfigured humans, Satoru Gojo is able to defeat the cursed spirits at Shibuya Station. But it’s a trap! The cursed spirits possess a special item that can even seal the all-powerful Gojo! Meanwhile, an unlikely ally suddenly contacts Yuji Itadori, who is on his way to the station!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 12: The Shibuya Incident-Summon-',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'In a world where cursed spirits feed on unsuspecting humans, fragments of the legendary and feared demon Ryomen Sukuna were lost and scattered about. Should any demon consume Sukuna’s body parts, the power they gain could destroy the world as we know it. Fortunately, there exists a mysterious school of jujutsu sorcerers who exist to protect the precarious existence of the living from the supernatural!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 13: The Shibuya Train Incident--Thunderclap--',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Dagon has evolved into a terrifying curse, releasing a flood of endless cursed energy attacks at Nabito, Maki, and Nanami! At the same time, a group of curse users devoted to Geto attempt to summon the jujutsu world’s most terrifying threat.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 14: The Shibuya Incident--Right And Wrong--',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'In a world where cursed spirits feed on unsuspecting humans, fragments of the legendary and feared demon Ryomen Sukuna were lost and scattered about. Should any demon consume Sukuna’s body parts, the power they gain could destroy the world as we know it. Fortunately, there exists a mysterious school of jujutsu sorcerers who exist to protect the precarious existence of the living from the supernatural!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 15: The Shibuya Incident--Transformation--',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Sukuna is on a murderous rampage. Meanwhile, invaluabe Jujutsu Sorcerers have been taken down, and even Kugisaki falls into Mahito’s trap! Feeling the burden of his sins, Itadori finds it hard to keep going, but he rushes off to help Kugisaki anyway. Can he reach her in time?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 16: The Shibuya Incident--Gate Closed--',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'After he consumes Mahito’s soul, Geto reveals part of his nefarious plan to Itadori and the others. In that moment, Choso recognizes the evil sorcerer possessing Geto''s body and is filled with rage! Who is this evil sorcerer, and what relation do they have to Choso? Now that Gojo is imprisoned and the foundations of jujutsu society are crumbling, what will happen to the world as it devolves into destruction and chaos?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 17: Perfect Preparation',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Hunted down by Okkotsu and on the brink of death, Itadori recalls a troubling family scene from his past. But why is the former form of Noritoshi Kamo there? As the sorcerers begin to take action toward suppressing the lethal culling game, Maki pays the Zen’in clan a visit...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 18: Fever',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'In order to thwart the culling game, Itadori needs the help of Kinji Hakari, a third-year who is currently suspended from Jujutsu High, so he decides to participate in an underground fight club where Hakari works as a bookie. Meanwhile, Fushiguro infiltrates the fight club and heads for Hakari’s base of operations, but another Jujutsu High third-year is using their cursed technique to block his way!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 19: Angry Man',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'In order to add a rule that will serve as a loophole in the Culling Game, Itadori and Fushiguro set their sights on a player named Hiromi Higuruma, who has 100 points. But when they enter Tokyo Colony No. 1, the two get separated. They both find others willing to help them, however…',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 20: Sendai Colony--The Height Of The Feast--',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Fushiguro and Reggie have nearly crushed each other to death. Reggie makes a move to break the stalemate and bring their battle to its climax! Meanwhile, Okkotsu disrupts the four-way standoff between jujutsu fighters in the Sendai colony, leading to a fierce battle involving reincarnated sorcerers and a special grade cursed spirit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 21: Incredible Luck',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Hakari and Panda head for Tokyo No. 2 Colony in search of Kashimo. When they enter, they get separated, and Hakari faces Charles, a culling game player and wannabe manga creator! Meanwhile, Panda encounters Kashimo and finds himself overwhelmed by their difference in strength!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 22: Rebirth',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'A mysterious cursed spirit with a grudge against Maki flies into Sakurajima Colony. It evolves with incredible speed from cursed womb to adult form and threatens to overwhelm Maki and Noritoshi. Just then, two more combatants join the battle...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 23: Stars and Oil',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Sukuna reveals that he is the Disgraced One whom the Angel wants to kill. While Itadori grapples with that realization, Kenjaku sets in motion plans involving various nations, throwing the culling game into further confusion! To make matters worse, Kenjaku then shows up at the Tombs of the Star Corridor where Master Tengen exists in seclusion!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 24: Recurrence',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'Military forces from foreign countries invade the culling game, seeking to harness the unlimited potential of cursed energy. However, the soldiers soon find themselves facing off against a horde of cursed spirits! While the merger with Tengen forges on, Fushiguro tries to help his sister leave the culling game and its endless cycle of killing…',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    106,
+    'Jujutsu Kaisen, Vol. 25: Inhuman Makyo Shinjuku Showdown',
+	'Gege Akutami',
+	'Adventure, Dark Fantasy, Supernatural',
+	'In order to assume complete control over Fushiguro’s body, Sukuna schemes to kill Tsumiki, whose flesh Yorozu has possessed. Meanwhile, Itadori and the others use the power of Kurusu and the Angel, who have barely escaped death, in an attempt to bring back Satoru Gojo! Sukuna is the strongest sorcerer in history, and Gojo is the strongest sorcerer of the present day... These two heavy hitters will finally clash!',
     NULL,
     '.jpg',
     NULL
