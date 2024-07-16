@@ -286,25 +286,6 @@ VALUES (
 );
 
 INSERT INTO manga (
-		title,
-		author,
-		genre,
-		synopsis,
-		publish_Date,
-		cover_image,
-		rating
-)
-VALUES (
-		'Solo Leveling',
-		'Chugong',
-		'Action, Fantasy',
-		'Sung Jinwoo, also known as "the weakest hunter of all mankind," resides in a world full of awakened beings known as "Hunters" whose sole purpose is to protect humanity by battling deadly monsters. Jinwoo struggles to survive in this world, faced with constant threats. However, after a brutal encounter leaves his party and his life in danger, he is chosen by a mysterious System as its only player. This is a rare opportunity for Jinwoo to level up his abilities beyond known limits. Join Jinwoo on his journey as he faces increasingly stronger enemies, both human and monster, to uncover the secrets hidden within the dungeons and push his abilities to the ultimate extent.',
-		'2018-03-03',
-		'.jpg',
-		NULL
-);
-
-INSERT INTO manga (
     title,
     author,
     genre,
@@ -458,7 +439,7 @@ INSERT INTO manga (
     rating
 )
 VALUES (       
-    '20th Centur Boys',           
+    '20th Century Boys',           
     'Naoki Urasawa',          
     'Mystery, Science Fiction, Thriller',          
     'As the 20th century nears its end, a shared concern among people worldwide is that the world is evolving in an unfavorable way.
@@ -6381,6 +6362,4816 @@ VALUES (
 	'Gege Akutami',
 	'Adventure, Dark Fantasy, Supernatural',
 	'In order to assume complete control over Fushiguro’s body, Sukuna schemes to kill Tsumiki, whose flesh Yorozu has possessed. Meanwhile, Itadori and the others use the power of Kurusu and the Angel, who have barely escaped death, in an attempt to bring back Satoru Gojo! Sukuna is the strongest sorcerer in history, and Gojo is the strongest sorcerer of the present day... These two heavy hitters will finally clash!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 1: Izuku Midoriya: Origin',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Middle school student Izuku Midoriya wants to be a hero more than anything, but he hasn’t got an ounce of power in him. With no chance of ever getting into the prestigious U.A. High School for budding heroes, his life is looking more and more like a dead end. Then an encounter with All Might, the greatest hero of them all, gives him a chance to change his destiny...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 2: Rage, You Damned Nerd',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Getting into U.A. High School was difficult enough, but it was only the beginning of Midoriya’s long road toward becoming a superhero. The new students all have amazing powers, and although Midoriya has inherited All Might’s abilities, he can barely control them. What’s more, the first-year students are told they will have to compete just to avoid being expelled!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 3: All Might',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'A sinister group of villains has attacked the first-year U.A. students, but their real target is All Might. It’s all that Midoriya and his classmates can do to hold them off until reinforcements arrive. All Might joins the battle to protect the kids, but as his power runs out, he may be forced into an extremely dangerous bluff!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 4: The Boy Born With Everything',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The U.A. High sports festival is a chance for the budding heroes to show their stuff and find a superhero mentor. The students have already struggled through a grueling preliminary round, but now they have to team up to prove they’re capable of moving on to the next stage. The whole country is watching, and so are the shadowy forces that attacked the academy...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 5: Shoto Todoroki: Origin',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The final stages of the U.A. High sports festival promise to be explosive, as Uraraka takes on Bakugo in a head-to-head match! Bakugo never gives anyone a break, and the crowd holds its breath as the battle begins. The finals will push the students of Class 1-A to their limits and beyond!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 6: Struggling',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'In the aftermath of the sports festival, the Class 1-A students begin their internships. Midoriya goes to study under Gran Torino, who was once All Might’s mentor. Gran Torino appears to be a washed-up nutjob, but the old hero still has more moves than a football team, and Midoriya has a lot to learn! Elsewhere, the League of Villains enacts another sinister plot and unleashes a terrifying new enemy!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 7: Katsuki Bakugo: Origin',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Midoriya has learned a few tricks from Gran Torino, but some things just have to be experienced to be understood. Even though he’s not ready, when the League of Villains attacks in the town of Hosu, Midoriya rushes to help Ida, who is engaged in a life-and-death struggle with Hero Killer Stain. Stain has some very particular ideas about heroes and their place in society—and he means to purge the world of every hero he can find!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 8: Yaoyorozu Rising',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The U.A. students have reached the practical portion of their final exam, but they didn’t expect to have to beat their own teachers in order to pass! Paired with his archrival Bakugo, Midoriya has to try to take on none other than All Might himself. Working with Bakugo is one thing, but is giving everything he’s got to beat All Might more than Midoriya can handle? And in a nearby arena, Yaoyorozu and Todoroki endure a similar struggle. Meanwhile, a sinister new adversary prepares to make a move...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 9: My Hero',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'It’s off to summer camp for Midoriya and the U.A. students! But this is no ordinary vacation—it’s high-impact training where the students are expected to develop their Quirks even further! The teachers have set up some tough challenges, but none will be as difficult and as life changing as the threat a new group of enemies poses. What’s even worse is who the villains’ target is and why...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 10: All for One',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The League of Villains has kidnapped Bakugo, and the resulting negative publicity has thrown U.A. into a huge uproar. With the public’s trust in heroes threatened, the faculty convenes to figure out what to do. But Midoriya and the students of Class 1-A have plans of their own—an operation to rescue Bakugo that could get them thrown out of school!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 11: End of the Beginning, Beginning of the End',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Bakugo’s abduction by the League of Villains was a carefully calculated move designed to draw out the heroes—All Might in particular—and destroy them. Midoriya and his friends set out on a rescue mission that eventually pulls in not only All Might but also several other heroes! The casualties mount, until at last the mastermind of the plot appears—All for One, the only villain powerful enough to take on All Might head-to-head and possibly win!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 12: The Test',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Class 1-A is working on developing their ultimate moves—a process that will test their strength and creativity in all-new ways! To help them out, Mei Hatsume, a student from the Support Course, is brought in to develop improvements to their costumes. The attention from Mei might be more than Midoriya can handle, but he’ll need every edge he can get to pass the next hurdle for the students of U.A.—the Provisional Licensing Exam!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 13: A Talk About Your Quirk',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The students of Class 1-A have reached another milestone—the Provisional Licensing Exam. After making it through the first part of the test, they ready themselves for the next phase, which takes place in a simulated disaster area. Midoriya and his friends have to rescue as many victims as they can, and although the students of rival Shiketsu High are technically supposed to be helping, competition between them is fierce and even dangerous! As the scenario unfolds and villains arrive to shake things up, the U.A. students will have to find new ways to work with each other and make use of their Quirks.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 14: Overhaul',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Summer vacation is over, and it’s back to school for the students of U.A. High! But before classes can get started, Midoriya and Bakugo need to settle a beef between them that’s been a long time coming. Even if they can get past this bump in the road on the way to becoming superheroes, the hurdles will just keep getting higher and higher—the hero work studies in the upcoming year will bring them even closer to their goal...or their destruction!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 15: Fighting Fate',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'A new and sinister enemy appears in the form of Chisaki Kai, the young leader of the Hassaikai yakuza gang. Looking to fill the power vacuum left by All For One, Chisaki makes contact with the League of Villains to gain possible support. When a chance run-in with a scared little girl brings Midoriya and his mentor Mirio face-to-face with Chisaki, none of them have any idea how much their lives are about to change...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 16: Red Riot',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The Hassaikai crime gang, led by the young boss Chisaki, has been working on a plan to distribute a Quirk-destroying drug. The key to this evil scheme is the young girl Eri, held prisoner in Chisaki’s hideout. Nighteye asks other heroes to form a team to launch a rescue attempt—and the students of Class 1-A are going into the lion’s den with them! But Nighteye, who can see the future, refuses to look at the fates of anyone on the mission...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 17: Lemillion',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The raid on the Hassaikai gang is in full swing, and the heroes plunge into the darkness toward their ultimate confrontation. Lemillion engages Overhaul in an attempt to rescue Eri, and the battle reaches a new level of intensity. Midoriya is desperate to help his mentor, but what fate has Nighteye foreseen for them all in this clash? And does the key to Midoriya’s survival lie in Eri herself?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 18: Bright Future',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Midoriya is in the fight of his life—an all-out battle with Overhaul, who has unleashed his terrifying power. Midoriya is matching it with his own power, pushing One For All to 100 percent. Only by relying on Eri’s restoration Quirk can he hope to take down Overhaul. If Midoriya manages to walk away from this fight, his life will never be the same again...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 19: School Festival',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'In the wake of tragedy, Class 1-A prepares for the upcoming culture festival. While the students are busy planning for success, other forces are at work with their own agendas, and Midoriya, amid the preparations, continues to train with All Might. But when he runs into the failed hero Gentle Criminal, what lesson will he learn?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 20: School Festival Start!!',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'With All Might in retirement, Endeavor takes up the mantle of the number one hero, a position he’s coveted for years. But now that he has it, he’s not entirely comfortable with the responsibilities and risks that come with it—both heroes and villains are always gunning for number one. What does the future hold for Midoriya, and what do his dreams about One For All mean?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 21: Why He Gets Back Up',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Endeavor and Dabi’s battle rages across the city as Endeavor fights to solidify his new position as the number one hero. Hawks provides support, but where do his loyalties really lie? Midoriya experiences a cryptic dream about the past—what secrets do the previous wielders of One For All have to show him? Then Class 1-A’s joint battle training with Class B begins.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 22: That Which Is Inherited',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'In the third match of the joint battle training, the students of Class 1-A have their hands full dealing with the unexpected creativity of Class B’s Quirk use. These matches give everyone a chance to reflect on exactly where they all stand in relation to each other, and on the events in their lives that have brought them to this point. Then it’s time for Bakugo to show what he’s learned...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 23: Our Brawl',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The final match of the battle training between Class A and Class B continues. Zapped by Shinso’s mind control, Midoriya enters a fugue state where he meets one of the former users of One For All. What powerful Quirks have yet to be unlocked? Midoriya will surely need the full potential of One For All someday, but in the meantime, a new enemy—the Meta Liberation Army—begins to make its moves.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 24: All It Takes Is One Bad Day',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'A new player emerges in the underground world of villains in the form of the Meta Liberation Army. Led by the CEO of the Detnerat Corporation, the MLA is preparing for a new metahuman revolution. In their eyes, the League of Villains is an obstacle to be removed, but Tomura and his band of miscreants aren’t about to go down quietly. It’s army versus league in all-out war, and dominance must be established.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 25: Tomura Shigaraki: Origin',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Since the terrifying incident when Tomura’s Quirk manifested, only the greatest villain of them all, All For One, has been able to speak to the broken young boy’s heart. The consequences of that fateful meeting play out in the present as Tomura and Re-Destro, the leader of the Meta Liberation Army, battle for supremacy—and if it takes leveling a whole city to sort out who’s on top, so be it!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 26: The High Deep Blue Sky',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'What would the world be like if 80 percent of the population manifested superpowers called ''Quirks''? Heroes and villains would be battling it out everywhere! Being a hero would mean learning to use your power, but where would you go to study? The Hero Academy of course! But what would you do if you were one of the 20 percent who were born Quirkless? Middle school student Izuku Midoriya wants to be a hero more than anything, but he hasn''t got an ounce of power in him. With no chance of ever getting into the prestigious U.A. High School for budding heroes, his life is looking more and more like a dead end. Then an encounter with All Might, the greatest hero of them all, gives him a chance to change his destiny ... While preparing for a big villian attack, Eraser Head and Present Mic pay a visit to Tartarus prison, while Midoriya, Bakugo, and Todoroki begin training under Endeavor in order to become fighters who can stand on their own.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 27: One''s Justice',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The confrontation between the heroes and the villains of the Paranormal Liberation Front is about to kick off! With so much at stake, even the students of U.A. have joined the heroes to help in the coming battles. Within the PLF, Hawks continues to play a dangerous game as a double agent, but the villains have fearsome resources of their own, including whatever lurks in the doctor’s lab. Plus, with every moment that passes, Tomura Shigaraki comes closer to his ultimate form... When it all gets started, there won’t be any going back!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 28: The Thrill of Destruction',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The all-out war against the Paranormal Liberation Front continues at the hospital and the mountain villa! Mirko desperately battles High-Ends in order to reach Tomura’s stasis tank, knowing exactly how much is at stake if she fails. At the PLF hideout, Dabi is determined to roast Hawks, but Tokoyami isn’t about to let his mentor fall. Meanwhile, while helping to evacuate the city, Midoriya senses an ominous presence in the hospital... With things going from bad to worse, and the heroes’ forces battered and stretched thin, Midoriya realizes the time has come for him to join the fight, even if it may be his last.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 29: Katsuki Bakugo Rising',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Tomura Shigaraki has finally awakened, and as he begins to unleash his savage powers, the heroes realize it’s going to take everyone and everything they have to stop him. Several heroes have been lost already, and even as the number one hero, Endeavor, takes on Tomura, Midoriya and Bakugo must put themselves on the line. Meanwhile, the massive villain Gigantomachia rampages toward Jaku City, and it seems nothing can stop him—but the students of U.A. are determined to succeed or die trying...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 30: Dabi''s Dance',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Midoriya and Tomura have finally come to blows and the battle intensifies as Tomura tries to steal One For All. The clash extends into the One For All spirit realm, where the previous users and even All For One join the struggle. While the battle for the ultimate Quirk rages, the other heroes and villains duke it out. Ochaco finds herself taking on Toga, who doesn’t want a fight so much as a heart-to-heart? Then, Dabi finally arrives in Jaku City with a shocking revelation...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 31: Izuku Midoriya and Toshinori Yagi',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'In the aftermath of the battle in Jaku City, the forces of good are reeling. With so many heroes dead, it seems like society itself is on the verge of collapse. Although Midoriya and the others have managed to drive off Tomura, All For One is only just getting started. As the dust settles, the Todoroki family must finally face their troubled past, and Midoriya begins to understand what One For All really is and that reaching his full potential might test his convictions...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 32: Your Turn',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'With society wavering on the verge of collapse in the wake of the recent chaos, Midoriya has left his school and friends behind in order to save whatever lives he can out on the streets and lure All For One into the open. But the mastermind villain has his own plans and sends villains for hire after Midoriya, including one familiar face. Chief among these hired guns is Lady Nagant—a fallen former hero who delivers plenty of bang for her buck.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 33: From Class A to One For All',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Knowing that All For One has put a target on his back, Midoriya has left U.A., hoping to draw the villains away from everyone he cares about. But his friends know the newest bearer of One For All shouldn’t handle this burden alone, so they set out to bring him back. The forces of good need every hero they can find as the unfolding crisis in Japan now has global ramifications, with even foreign heroes itching to join the fight...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 34: United States of America',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'All For One’s will has taken root in Tomura’s mind, and this new entity is now a global threat. Even so, the United Nations is hesitant to dispatch heroes to Japan, but Star and Stripe—the U.S.A.’s number one hero—arrives to tackle this menace head-on. In the skies over the Pacific, the combatants size each other up, trying to gain an advantage, but there’s no telling who’ll be left standing after the dust settles on this epic duel...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 35: Battle Flame',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The ultimate war between heroes and villains looms in the near future as both sides regroup. Japan’s heroes weave their plans in the lead-up, but will spies within U.A. give it all away? The Hero Course students will have their parts to play as well, and Midoriya himself will have a major role. If things work out, the heroes hope to divide and conquer, but even the best-laid plans rarely survive contact with the enemy...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 36: Two Flashfires',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The plan to engage the villains on the heroes’ terms has mostly succeeded. Now in different locations around Japan, the heroes and U.A. students take on the villains in all-out battles! First, Todoroki squares off against Dabi with terrifying intensity. Elsewhere, Endeavor and Hawks hope to turn the tables on All For One, but the villain mastermind has one last trick up his sleeve. Finally, it’s Tomura’s new and improved body versus the crew at the airborne U.A., where the youngest heroes have critical roles to play!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 37: Those Who Defend, Those Who Violate',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'The terrifying fusion of Tomura and All For One now seems unstoppable. Since the villains have the upper hand, even the president of the United States is considering the unthinkable—capitulating to Tomura. But Mirko, Edgeshot, and Jeanist are still on the scene, holding on for dear life. The heroes’ big plan was always to pit Midoriya against Tomura, and when the young hero finally arrives and sees what’s happened, all bets are off—Midoriya’s ready to face his deadly rival!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 38: Hopes',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'In the desperate battle with All For One and his minions, the U.A. students are pushing themselves to their absolute limits. Everywhere, the villains have the upper hand. As the floating U.A. island falls out of the sky, Ochaco and Asui fight Himiko Toga, and Midoriya squares off with Tomura. All For One’s new form appears all but unstoppable, and if he reaches Tomura, all is lost. But one hero stands in his way...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 39: Battle Without A Quirk',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Endeavor and Dabi clash as the villain reaches critical mass, but Endeavor’s path to victory may also lead to his own destruction. Elsewhere, Ochaco tries to talk Himiko Toga down. She’ll have to find something inside Toga to appeal to before it’s too late. Both of these battles circle the main event—All Might versus All For One—in a showdown that’s been a long time coming. But All Might is a shadow of his former self—can he still go the distance?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    107,
+    'My Hero Academia, Vol. 40: The End of an Era, and...',
+	'Kohei Horikoshi',
+	'Adventure, Science Fantasy, Superhero',
+	'Only one man is walking away from the epic rematch between All Might and All For One. All Might’s superpowers may be long gone, but he’s no less of a superhero as he throws everything he’s got at the diabolical mastermind. Meanwhile, All For One wants nothing more than to reach Tomura—his ideal vessel. With the whole world watching and All Might hanging on by his fingernails, one young protégé of his might have to step up to save the day.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 1: The Monkey King',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'Before there was Dragon Ball Z, there was Akira Toriyama''s action epic Dragon Ball, starring the younger version of Son Goku and all the other Dragon Ball Z heroes! Meet a naive young monkey-tailed boy named Goku, whose quiet life changes when he meets Bulma, a girl who is on a quest to collect seven "Dragon Balls." If she gathers them all, an incredibly powerful dragon will appear and grant her one wish. But the precious orbs are scattered all over the world, and Bulma needs Goku''s help (and his super-strength)! With a magic staff for a weapon and a flying cloud for a ride, Goku sets out on the adventure of a lifetime...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 2: Wish Upon a Dragon',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'With the (reluctant) help of the shapeshifting pig Oolong, Goku and Bulma have found almost all the Dragon Balls they need to get their wish! To get the sixth Dragon Ball, the fearsome Ox King sends Goku on a mission: to find Kame-Sen''nin, the Turtle Hermit, whose mighty powers can put out the raging fires of Fry-Pan Mountain! But the sleazy old martial artist might just make it more trouble than it''s worth! Then, with the bandits Yamcha and Pu''ar on their trail, our heroes continue their quest for the seventh and final Dragon Ball. But can they get it from little Emperor Pilaf, who wants to use his wish to rule the world?!!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 3: The Training of Kame-Sen''nin',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'With the Dragon Balls gone and Bulma''s summer vacation over, Goku goes to the remote house of the Turtle Hermit, Kame-Sen''nin, to be trained in the martial arts. There, the girl-ogling old master promises to teach Goku everything he knows...and prepare him for the Tenka''ichi Budôkai, the great tournament to determine the Strongest Fighter in the World! But Goku''s fellow student, the Shaolin monk Kuririn, isn''t above cheating to be the best. Can the two of them get along as they undergo the strangest martial arts training ever?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 4: Strongest Under the Heavens',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'Goku has made it to the Tenka''ichi Budôkai, the world''s #1 martial arts tournament...but even the training of the martial arts master Kame-Sen''nin hasn''t prepared him for this! Only seven finalists remain. Will the champion be Goku? His fellow student Kuririn? Yamcha, master of the "Fist of the Wolf Fang"? Fighting woman Ran Fuan? Giran, a rubbery monster who''s part dinasaur? Namu, an Indian mystic? Or Jackie Chun, the mysterious old man who may be the toughest fighter of all? There can be only one winner in the wildest, craziest battle ever!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 5: The Red Ribbon Army',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'In the final round of the "Strongest under the Heavens" martial arts competition, it''s down to Goku vs. Jackie Chun, the mysterious old man who''s as powerful as Kame-Sen''nin himself! Will the audience survive the confrontation? After the smoke clears, Goku jumps on his flying cloud and returns to his quest to find the seven Dragon Balls, but now he''s not the only one looking for them. The evil Red Ribbon Army wants the Dragon Balls for themselves, and to stop their plans, Goku must go around the world--and survive the six deadly floors of Colonel White''s fortress, Muscle Tower!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 6: Bulma Returns!',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'In the frozen north, Goku''s one-man fight against the Red Ribbon Army continues as he storms the perilous Muscle Tower! Can he defeat General White''s squad of ninjas, cyborgs, and worse, and save the peaceful people of Jingle Village from their oppressors? Then, Gorku travels to the City of the West to visit his old friend Bulma, who joins him on his quest, bringing her latest inventions. Their quest for the next Dragon Ball takes them around the world to a jungle island in the South Seas...but to get THIS Dragon Ball they''ll have to go through General Blue!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 7: General Blue and the Pirate Treasure',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'Only Goku, Bulma and Kuririn stand between the Red Ribbon Army and the seven Dragon Balls which can grant any wish in the world! Using a submarine loaned by Kame-Sen''nin, the heroic trio explores a pirate''s undersea cave in search of the next Dragon Ball, but gun-toting bad guys are on their tail! Now they must face not only perilous pirate traps but the sinister General Blue, a martial artist with powers even Goku doesn''t have! Can they escape the cave alive? As the battle continues, Goku and General Blue go to Penguin Village, the home of the weird scientist Dr. Slump and one of the strangest places on Earth!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 8: Taopaipai and Master Karin',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'Tired of losing their best operatives to Son Goku, the commanders of the Red Ribbon Army hire Taopaipai, the world''s greatest assassin, to "take care" of him permanently! To have a chance of defeating this new opponent, Goku must climb the miles-high Karin Tower, where a mysterious hermit guards a jug of magic water which will grant the one who drinks it super strength. And while Goku struggles to get the magic water, time is running out...because Commander Red only needs two more Dragon Balls to make his deepest, darkest wishes come true!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 9: Test of the All-Seeing Crone',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'Having defeated the Red Ribbon Army single-handedly and taken their Dragon Balls, Goku finds that one is still missing! To locate it, he goes to the palace of the All-Seeing Crone, Baba Uranai, who can find anything in the world...for a price! The crone agrees to find the Dragon Ball for free if Goku and his friends--Yamcha, Pu''ar, Kuririn and Upa--can best her five supernatural champions in one-on-one combat. but even if they can beat Dracula, the Mummy, and the Devil, the final challenger just might give Goku the shock of his life!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 10: Return To The Tournament',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'Goku needs just one more Dragon Ball to wish Upa''s father back to life...but the Ball is in the hands of an old enemy! Then, Goku and his friends part ways, promising to meet again in three years at the Tenka''ichi Budôkai, the "Strongest-Under-the-Heavens" Martial Arts Tournament. But this time the competition is stronger than ever: Tenshinhan and Chaozu, the deadly disciples of Tsuru-Sen''nin, the Crane Hermit! Will Kame-Sen''nin''s turtle-style kung fu beat crane style? Or will their strange new opponents be triumphant?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 11: The Eyes of Tenshinhan',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'The Tenka''ichi Budôkai is heating up, and there can only be one winner! Last tournament''s champion Jackie Chun goes up against three-eyed "Crane School" kung fu master Tenshinhan! Then, it''s the long-awaited match between former classmates Goku and Kuririn--and guess who has some tricks up his sleeve! But Tenshinhan isn''t just fighting to win, he''s carrying out a deadly grudge--to avenge his master, the Crane Hermit, whose brother was killed by Goku. It all comes down to a final round so devastating the battlefield itself might not survive intact--let alone the spectators!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 12: The Demon King Piccolo',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'When Kuririn is killed by a lizard-like monster, Goku goes in search of the culprit and finds his most terrifying enemy yet: the evil Demon King Piccolo! Freed after centuries of imprisonment, Piccolo sends waves of monsters on a mission to find the Dragon Balls and destroy any martial artists who might oppose him. With his flying cloud destroyed, Goku finds himself lost in the jungle where he meets an unlikely new ally. Meanwhile, Kame-Sen''nin prepares a last-ditch plan to defeat Piccolo... but at what cost?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 13: Piccolo Conquers the Earth',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'With a wish on the Dragon Balls, Piccolo restores his youth, becoming more powerful than ever! Flying to the palace of the King of the World, he announces that he is the new King, and broadcasts his reign of terror on international TV!Only Tenshinhan and Goku have a chance to stop Piccolo: Tenshinhan by mastering a martial arts move that can kill the one who uses it, and Goku by drinking a magic potion that might make him stronger--or kill him too! Two heroes risk death to save the planet--and meanwhile, Yajirobe eats too much and gets sick!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 14: Heaven and Earth',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'Goku is the world''s only hope--the only being on Earth capable of fighting Piccolo, the Great Demon King! But the city-demolishing battle ends with Piccolo birthing a younger, even tougher version of himself, who will return in three years time to finish the destruction wrought by his father! In search of a way to defeat the new Piccolo, Goku''s gaze turns skyward--to the heavenly realm of Kami-sama, creator of the Dragon Balls, deity of the Dragon Ball world. But Piccolo and Kami-sama share a shocking secret...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 15: The Titanic Tournament',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'It''s the "Strongest Under the Heavens" martial arts tournament, and the world''s greatest fighters have gathered! But Kuririn, Goku, Tenshinhan and Yamcha face mighty enemies. Taopaipai the assassin has returned as a cyborg--and Goku and Tenshinhan are on his hit list! A mysterious young woman has a grudge against Goku. The only "mystery" about bumbling salaryman Shen is how he made it to the final rounds. And the last contestant is the new and improved Piccolo, for whom the championship is just a stepping stone to take over the world...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    108,
+    'Dragon Ball, Vol. 16: Goku vs. Piccolo',
+	'Akira Toriyama',
+	'Adventure, Fantasy Comedy, Martial Arts',
+	'As the "Strongest Under the Heavens" martial arts tournament draws to a close, only Goku, Piccolo, and Shen--the disguised Kami-sama--remain! But even a god is no match for Piccolo''s new powers, and soon Goku finds himself fighting...alone... in a battle which will decide not just who is strongest, but who or what will rule the world! The audience flees for their lives as the struggle shakes the heavens apart in the gripping conclusion of Akira Toriyama''s Dragon Ball!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 1: Strawberry and the Soul Reapers',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki has always been able to see ghosts, but this ability doesn''t change his life nearly as much as his close encounter with Rukia Kuchiki, a Soul Reaper and member of the mysterious Soul Society. While fighting a Hollow, an evil spirit that preys on humans who display psychic energy, Rukia attempts to lend Ichigo some of her powers so that he can save his family; but much to her surprise, Ichigo absorbs every last drop of her energy. Now a full-fledged Soul Reaper himself, Ichigo quickly learns that the world he inhabits is one full of dangerous spirits and, along with Rukia--who is slowly regaining her powers--it''s Ichigo''s job to protect the innocent from Hollows and help the spirits themselves find peace.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 2: Goodbye Parakeet, Good Night My Sister',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Immediately after checking into the Kurosaki Clinic with a mysterious scar on his back, the muscle-bound Chad goes AWOL. Accompanying Chad is a talking parakeet imbued with the soul of a young boy named Yûichi. It doesn''t take newbie Soul Reaper Ichigo Kurosaki long to surmise that a Hollow must be involved--the strongest spirit he''s faced to date. Ichigo is about to discover that not every soul is bound for the Soul Society, especially if it''s tainted with innocent blood.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 3: Memories in the Rain',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki was a little boy when his mother passed away. One rainy day, Ichigo, whose ability to see the undead is a blessing and a curse, tried to stop a young girl from drowning in a nearby river. His mother, Masaki, ran after them, frantically trying to rescue her only son. Then everything went black, and Ichigo awoke only to discover his mother dead and the little girl gone.
+	It''s the anniversary of Masaki''s death, and the entire Kurosaki clan, along with former Soul Reaper Rukia Kuchiki, head to the cemetery to pay their respects. Sleeping demons rarely ever stay still and pretty soon Ichigo confronts the Grand Fisher, the Hollow that may be responsible for his mother''s demise.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 4: Quincy Archer Hates You',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'A new reality-show craze is sweeping the nation, garnering legions of screaming fans (the majority of them being teenaged girls). But this program comes with a supernatural twist--the host, a media-savvy spiritualist, travels to local hotspots and performs exorcisms, live on national TV! Surly Soul Reaper Ichigo Kurosaki has his doubts about this primetime prima donna, and his assumptions are about to be put to the test--the show is heading straight for his neighborhood! What effect will this unprovoked media presence have on the fragile balance between Earth and the spirit world?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 5: Right Arm of the Giant',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki thought that Soul Reapers were the only ones hunting Hollows, but he was wrong. Enter Uryû Ishida, a Quincy, and possibly the last member of a powerful clan that died out over 200 years ago. Unlike Soul Reapers who strive to cleanse Hollows of their sins and send them to the Soul Society, Quincies adopt a more direct approach--they kill Hollows without hesitation. To demonstrate the supremacy of the Quincies'' ways, Uryû challenges Ichigo to a contest--bait is spread around the city, attracting a large number of unstable Hollows. Whoever defeats the most wins, regardless of the danger. Also, Orihime and Chad, confronted with a host of Hollows terrorizing their friends, awaken to their own psychic abilities. Who is the strongest?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 6: The Death Trilogy Overture',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki may not know this, but the world he lives in is one predicated on balance--between the living and the dead, between everyday life and the Soul Society. Soul Reapers aren''t merely fighting Hollows, they are charged with the grand task of equalizing the balance between this life and the next. Naturally, if too much energy is channeled to one side, really bad things will happen--just as they''re happening now! Ichigo and Uryû''s competition inadvertently results in generating a leviathan of a Hollow whose sheer size is capable of tearing the Soul Reaper''s delicately constructed balance to ribbons.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 7: The Broken Coda',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Rukia Kuchiki, the ex-Soul Reaper responsible for Ichigo''s transformation, is on the lam. Her brethren at the Soul Society are quite displeased with the fact that she transferred the powers of a Soul Reaper to a human and have dispatched two of their strongest agents to neutralize the situation. Their mission is twofold: to return Rukia to the Soul Society so that she may pay for her crime and to deal with Ichigo--permanently. But an unlikely third party is standing in their way: Uryû Ishida, the Quincy!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 8: The Blade and Me',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo knows that to retrieve Rukia from the Soul Society, he''ll have to enter that world himself. But his fight with Rukia''s brother Byakuya showed, in no uncertain terms, that Ichigo still has a great deal of rigorous study and training ahead of him. Deep beneath Kisuke''s Urahara Shoten, Ichigo practices his fighting and hones his spiritual energies, and now he must face the most daunting challenge of all: prevent his Chain of Fate from consuming itself, or be forever transformed into a soul-devouring Hollow!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 9: Fourteen Days for Conspiracy',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'The race to save Rukia from the Soul Society is officially on, and Ichigo and company have come to their first roadblock, a very, very big roadblock. Jindanbô, the monstrous, fez-sporting gatekeeper hasn''t let a single soul enter the Western Gate he guards in over 300 years, and he isn''t about to change his mind about i...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 10: Tattoo on the Sky',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'With the help of Kûkaku--a one-armed explosives expert and old friend of the mysterious talking cat Yoruichi--Ichigo and crew are one step closer to infiltrating the Soul Society and rescuing their friend Rukia before she is executed. For Kûkaku''s plan to work, Ichigo must control his enormous reservoir of spiritual energy--and there''s no telling how much collateral damage this will cause. Meanwhile, the Soul Society hasn''t been twiddling their collective thumbs, and quickly dispatches a delegation of captains to give the unwanted visitors the rudest of welcomings imaginable.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 11: A Star and a Stray Dog',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo successfully defeats Ikkaku of the Eleventh Company and is rewarded with a valuable piece of information--the location of where Rukia is being detained as she awaits execution. However, Ichigo''s companion, the pyrotechnics-wielding Ganju, is having a much harder time with his Soul Reaper opponent. Meanwhile, Orihime and Uryû confront the younger brother of the gargantuan gatekeeper whom Ichigo defeated a little while ago. It''s time for Uryû to put all his training to the test and prove to everyone (and himself) how much more powerful he has become.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 12: Flower on the Precipice',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'With reports of powerful intruders defeating a number of assistant captains, the inner sanctum of the Soul Society--the Seireitei, the home of the Soul Reapers--is put on a state of high alert. Matters are further compounded by the mysterious death of a prominent captain. Is his death a cover-up to prevent a valuable secret from being exposed? Meanwhile, Ichigo confronts Kenpachi Zaraki, captain of the eleventh company, and by far the most brutal fighter in the Seireitei!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 13: The Undead',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Chad has stormed his way into the heart of the Soul Society, only to meet his match in Captain Kyôraku. Meanwhile, Ichigo struggles in his battle against Kenpachi Zaraki, the captain of the 11th company. Although Ichigo succeeds in drawing blood, the secret of Kenpachi''s zanpaku-tô may be his undoing. Before Ichigo realizes it, Kenpachi''s blade has pierced his heart!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 14: White Tower Rocks',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 15: Beginning of the Death of Tomorrow',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 16: Knight of Wijnruit',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 17: Rosa Rubicundior, Lilio Candidior',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 18: The Deathberry Returns',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 19: The Black Moon Rising',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 20: End of Hypnosis',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 21: Be My Family Or Not',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 22: Conquistadores',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 23: IMala Suerte!',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 24: Immanent God Blues',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 25: No Shaking Throne',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 26: The Mascaron Drive',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 27: Goodbye Halcyon Days.',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Orihime''s return from the Soul Society is interrupted by the Arrancar Ulquiorra, who has a different, terrifying path for her. Using duplicitous tactics, Ulquiorra convinces Orihime to accompany him to Hueco Mundo, which brands her as a traitor in the Soul Society''s eyes and therefore unworthy of rescue. Ichigo refuses to abandon his friend, and sets out to storm Hueco Mundo to set her free! But can he win when the entire world is against him?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 28: Baron''s Lecture Full-Course',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 29: The Slashing Opera',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 30: There Is No Heart Without You',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 31: Don''t Kill My Volupture',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 32: Howling',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'After healing Ichigo''s terrible wounds so that he can face the diabolic Grimmjow at full strength, Orihime must watch from the sidelines as the two battle. Orihime tries to convince herself that Ichigo will be all right, but she can''t help but be worried about him. And when Grimmjow taunts Ichigo into releasing his Hollow self, her confidence in her friend begins to waver. Has their time in the realm of the Hollows changed them both too much?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 33: The Bad Joke',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 34: King of the Kill',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 35: Higher Than the Moon',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 36: Turn Back the Pendulum',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 37: Beauty Is So Solitary',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 38: Fear for Fight',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 39: El Verdugo',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 40: The Lust',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 41: Heart',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 42: Shock of the Queen',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 43: Kingdom of Hollows',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 44: Vice It',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 45: The Burnout Inferno',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 46: Back from Blind',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 47: End of the Chrysalis Age',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 48: God is Dead',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 49: The Lost Agent',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 50: The Six Fullbringers',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 51: Love Me Bitterly, Loth Me Sweetly',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 52: End of Bond',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo continues his training to master Fullbring and hopefully regain his lost Soul Reaper powers. But as Ichigo gets closer, Ginjo makes a startling move. Can Ginjo truly be trusted? And what lies ahead for Ichigo when he finally regains his powers...?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 53: The Deathberry Returns 2 ',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 54: Goodbye to Our Xcution',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 55: The Blood Warfare',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 56: March of the Starcross',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 57: Out of Bloom',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 58: The Fire',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 59: The Battle',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Ichigo Kurosaki never asked for the ability to see ghosts--he was born with the gift. When his family is attacked by a Hollow--a malevolent lost soul--Ichigo becomes a Soul Reaper, dedicating his life to protecting the innocent and helping the tortured spirits themselves find peace. Find out why Tite Kubo''s Bleach has become an international manga smash-hit!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 60: Everything But the Rain',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'As the rain falls in Karakura Town, Isshin faces off against a mysterious Black Hollow. But when a familiar face joins the fight, Isshin will need all the help he can get. Ichigo’s dark past is revealed, but can he recover from the shock of finally learning the truth?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 61: The Last 9 Days',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'After finally learning the truth about his mother and his own connection to the Quincies, Ichigo now faces off against his true Zanpakuto. Meanwhile, the Vandenreich prepares its final plans as Uryu’s role becomes clearer. The world’s last nine days now begin...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 62: Heart of Wolf',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Unable to use their Bankai special abilities, the Soul Reaper captains are at a severe disadvantage against the invading Quincy army. Urahara has a plan to turn the tide of battle, but will it be enough as the Quincies continue their onslaught?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 63: Hear, Fear, Here',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Mask De Masculine’s onslaught continues as he takes on multiple Soul Reaper captains at once. However, he may have met his match when Renji makes his appearance. Meanwhile, the secrets behind the Quincy king’s power may finally be revealed.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 64: Death In Vision',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'As the battle between the Soul Reapers and Quincies continues to heat up, both sides start experiencing casualties. Yachiru now joins the battlefield and prepares to show her true powers for the first time. However, standing in her way is an opponent whose abilities may defy imagination...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 65: Marching Out the Zombies',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'The war between the Soul Reapers and the Quincies continues as an injured Kenpachi faces off against more Stern Ritters. Can Ichigo arrive in time to save the day again?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 66: Sorry I Am Strong',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'With Hitsugaya as her own personal zombie, Gigi continues her attack against the other soul reapers. Does Mayuri have a plan to turn the fight around? Meanwhile, Yhwach and his strongest warriors head toward the royal palace to face off against Squad Zero!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 67: Black',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'The Soul Reapers of Squad Zero continue their defense of the royal palace as Yhwach''s strongest Quincies reveal their true powers! But when Hyosube, the leader of Squad Zero, joins the fray, will Yhwach be forced into the fight as well?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 68: The Ordinary Peace',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'With the death of Reio at the hands of the Quincy King Yhwach, the world starts to crumble. Hope seems lost until Ukitake performs a mysterious ceremony to save the Soul Society. Meanwhile, Soul Reaper Captain General Kyoraku has his own plan, but will it mean making a deal with the devil?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 69: Against the Judgement',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'With the death of Reio at the hands of the Quincy King Yhwach, the world starts to crumble. Soul Reaper Captain General Kyoraku enlists Aizen to help in the war against the Quincies, but is relying on a traitor a wise move? And as Ichigo heads toward Yhwach, he runs into an unexpected figure!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 70: Friend',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Jugo and Bazz spent their childhood together, but their paths diverged once they met Yhwach. They now stand against each other as enemies, but what''s truly in their hearts? Meanwhile, Kenpachi and Mayuri face off against the weirdest Quincy yet!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 71: Baby, Hold Your Hand',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'As Mayuri struggles against the monstrosity that is Pernida, his daughter Nemu joins the battle. For the first time, Nemu disobeys Mayuri''s orders and acts on her own. But will it be her final act? Meanwhile, Kyoraku faces his own demons...',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 72: My Last Words',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'With Kyoraku gravely injured, it''ll be up to his adjutant Nanao to protect him. But can she master her newly revealed sword in time to make a difference? Meanwhile, Uryu''s plans will become clear when he comes face-to-face with Ichigo!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 73: Battlefield Burning',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'Facing a powerful opponent, the mysterious Kisuke Urahara is forced to reveal his Bankai for the first time. Meanwhile, Ichigo finally makes it to Yhwach’s throne room, but what can he do against an enemy whose power is omnipotence?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    109,
+    'Bleach, Vol. 74: The Death and the Strawberry',
+	'Tite Kubo',
+	'Adventure, Martial Arts, Supernatural',
+	'The final battle against Yhwach gets under way as Ichigo and his allies reach the Quincy King’s throne room. Can Ichigo put an end to the thousand-year war between the Soul Reapers and Quincies? The emotional conclusion of Bleach is here!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 1: Boredom',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'Light tests the boundaries of the Death Note''s powers as L and the police begin to close in. Luckily Light''s father is the head of the Japanese National Police Agency and leaves vital information about the case lying around the house. With access to his father''s files, Light can keep one step ahead of the authorities. But who is the strange man following him, and how can Light guard against enemies whose names he doesn''t know?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 2: Confluence',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'Light thinks he''s put an end to his troubles with the FBI--by using the Death Note to kill off the FBI agents working the case in Japan! But one of the agents has a fiancée who used to work in the Bureau, and now she''s uncovered information that could lead to Light''s capture. To make matters worse, L has emerged from the shadows to work directly with the task force headed by Light''s father. With people pursuing him from every direction, will Light get caught in the conflux?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 3: Hard Run',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'Light is chafing under L''s extreme surveillance, but even 64 microphones and cameras hidden in his room aren''t enough to stop Light. He steps up the game, but before the battle of wits can really begin, a family emergency distracts him. But even though Light isn''t using the Death Note right now, someone else is! Who''s the new "Kira" in town?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 4: Love',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'With two Kiras on the loose, L asks Light to join the task force and pose as the real Kira in order to catch the copycat. L still suspects Light and figures that this is the perfect excuse to get closer to his quarry. Light agrees to the plan in order to have free access to the task force resources. But when Light manages to contact the new Kira, he discovers that his rival is anything but as expected. Will Light escape from love unscathed?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 5: Whiteout',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'After a week locked up with no one but Ryuk for company, Light is ready to give up his Death Note and all memories of it. Freed from his past actions, Light is convinced he''s innocent. But L is ready to keep Light under lock and key forever, especially since the killings stopped once Light was incarcerated. Then a new wave of Kira crimes hits Japan. Someone else has gotten their hands on a Death Note, and these new deaths aren''t focused on making the world a better place, they''re focused on making money. Big business can be murder, and Kira has gone corporate!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 6: Give-and-Take',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'Although they''ve collected plenty of evidence tying the seven Yotsuba members to the newest Kira, Light, L and the rest of the task force are no closer to discovering which one actually possesses the Death Note. Desperate for some headway, L recruits Misa to infiltrate the group and feed them information calculated to bring Kira into the open. But the Shinigami Rem reveals to Misa who the Kiras really are, and, armed with this knowledge, Misa will do anything to help Light. But what will that mean for L...?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 7: Zero',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'After a high-speed chase, Light and the task force apprehend the newest Kira. Light regains his Death Note and his memories, and the depths of his cunning are revealed as the plans he carefully put in place before going into confinement are slowly unveiled. His masterful manipulation of both humans and Shinigami lead him to the strongest position he''s yet enjoyed. But the glow of his victory is marred when a new threat appears. Can Light withstand a surprise attack on two fronts?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 8: Target',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'Light--working as Kira, the newest member of the NPA intelligence bureau, and L--has nearly succeeded in creating his ideal world. But the years of uncontested victory have made him complacent, and he is unprepared for a new attack close to home. With his younger sister Sayu kidnapped and the NPA''s Death Note demanded as ransom, Light must travel across the world and confront two new adversaries, each with a very different agenda. Will Light''s quick wits be a match for this new challenge, or will he be forced to choose between Kira''s ambitions and his own family''s lives?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 9: Contact',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'Light has always been confident in his ability to outthink everyone, but L''s protégés are proving to be more of a challenge than he anticipated. The more Light mentally maneuvers, the tighter the net around him becomes. And now Near and Mello are working to break the task force apart and expose Kira from within! Light has always held up under pressure in the past, but will the stress of this new line of attack and the strain of maintaining three different personalities be the beginning of his end?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 10: Deletion',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'With Near openly suspecting the new L of being Kira and sowing doubt in the hearts of the task force members, Light is once again forced to pass the Death Note on to another to take the heat off himself. But this time, Kira chooses a disciple from among his true believers. With no way to contact his successor directly, Light must rely on his faithful follower''s adherence to Kira''s goals. Will this newest move bring Light''s ideal world closer to reality? Or will losing control of the Death Note spell Light''s doom?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 11: Kindred Spirits',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'Light''s latest machinations are putting a strain on even his formidable intellect as Near flies to Japan to beard Kira in his den. Near is sure that Light is Kira, but his sense of honor as L''s heir will allow no doubts. He doesn''t want to just stop the Kira murders, he wants to expose Light as the Death Note killer. Light thinks he''s up to the challenge, but will the pressures of his fiancée, his new flame, and his acolyte prove to be fatal distractions?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol 12: Finis',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'The battle ends here!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    110,
+    'Death Note, Vol :',
+	'Tsugumi Ohba',
+	'Mystery, Psychological Thriller, Supernatural Thriller',
+	'',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 1',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'Shy Ken Kaneki is thrilled to go on a date with the beautiful Rize. But it turns out that she’s only interested in his body—eating it, that is. When a morally questionable rescue transforms him into the first half-human half-Ghoul hybrid, Ken is drawn into the dark and violent world of Ghouls, which exists alongside our own.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 2',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'Unable to discard his humanity but equally unable to suppress his Ghoul hunger, Ken finds salvation in the kindness of friendly Ghouls who teach him how to pass as human and eat flesh humanely. But recent upheavals in Ghoul society attract the police like wolves to prey, and they don’t discriminate between conscientious and ravenous Ghouls.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 3',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'Kaneki is still trying to get used to his new life when Commission of Counter Ghoul agents Mado and Amon start sniffing around for Hinami. Kaneki and Touka are going to have to get them off her tail and fast. No easy task now that Kaneki’s got to bring humans and Ghouls to a rapid truce at the same time.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 4',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'Kaneki meets Shu Tsukiyama, known as The Gourmet for his interesting and sadistic tastes. And Kaneki learns more about what happened to Rize and what it means to be a One-Eyed Ghoul.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 5',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'Kaneki, Nishio and Touka struggle to work together to rescue their human friend Kimi while Ghoul Investigator deaths skyrocket in wards 9 through 12. It all leads to an increase in CCG agents and an increased risk for Ghouls. As reinforcements are called in on both sides, the stakes are suddenly higher than ever.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 6',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'Things heat up in the 11th Ward as the CCG investigates the high rate of investigator deaths. Kaneki has an explosive run-in with Aogiri Tree, essentially a Ghoul Gang, run by a Ghoul known only as the One-Eyed King.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 7',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'Kaneki is captured and then tortured by Yamori, one of Aogiri Tree organization''s most sadistic members. To survive the interrogation, Kaneki will have to finally surrender to the Ghoul inside him, but if he does, it will change him permanently and push him even further away from being human.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 8',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'The newly awakened Kaneki unleashes his monstrous strength to protect his friend Touka and finds himself irrevocably changed. Kaneki sets out on his own, determined to find out the truth behind what’s happening to him—and what the Aogiri Tree organization actually is.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 9',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'Six months after their Aogiri Tree Operation, the CCG continues their investigation of the Gourmet and the Binge Eater. Kaneki and his colleagues search for Rize’s true identity brings them face-to-face with the mysterious Madame A.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 10',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'While Kaneki and his friends tangle with the ghouls from the Aogiri Tree organization, the Commission of Counter Ghoul’s ongoing investigations bring them dangerously close to discovering Kaneki’s secret.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 11',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'Amid clashes between Ghouls and the Commission of Counter Ghoul investigators at Doctor Kano’s underground facility, Kaneki finds himself locked in battle with Special Class Ghoul investigator Yukinori Shinohara. When the battle subsides, the CCG discovers shocking evidence that leads them closer to discovering the truth behind Kano’s sinister plans.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 12',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'The 4th Ward falls under attack by Assistant Special Investigator Arima of the Commission of Counter Ghoul. Amon finds a connection between the CCG and an underground lab seemingly designed to research turning humans into Ghouls. And an old partnership re-forms that could spell trouble for the 20th Ward.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 13',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'Investigators from the 20th Ward launch an initiative to take out the Ghoul known as the One-Eyed Owl, who has possible ties to both Akira and Yoshimura. An all-out assault on the Anteiku café, where the Owl is supposedly hiding, results in full-fledged battle.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    111,
+    'Tokyo Ghoul, Vol. 14',
+    'Sui Ishida',
+    'Dark Fantasy, Supernatural Thriller',
+	'As Kaneki and the fiercest fighter in the CCG, Arima, finally face off, several investigators launch an assault on Yoshimura, unaware of the danger that awaits them. The massive battle takes a turn for the worse when the One-Eyed Owl appears, leaving the fate of Kaneki and the CCG hanging in the balance.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 1: Naruto Uzumaki',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Twelve years ago the Village Hidden in the Leaves was attacked by a fearsome threat. A nine-tailed fox spirit claimed the life of the village leader, the Hokage, and many others. Today, the village is at peace and a troublemaking kid named Naruto is struggling to graduate from Ninja Academy. His goal may be to become the next Hokage, but his true destiny will be much more complicated. The adventure begins now!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 2: The Worst Client',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Tired of menial tasks, Naruto, Sasuke and Sakura ask for a tougher assignment. But you should always be careful what you wish for! Along with their teacher, Kakashi, the trio must now guard a cranky old man from the Land of the Waves. But Tazuna the bridgebuilder is in more danger than anyone could have imagined. And now the young ninja are too!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 3: For the Sake of Dreams…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto’s sensei Kakashi believes that the diablolical Zabuza survived their last battle. Now, in anticipation of their enemy’s return, Kakashi puts Naruto, Sasuke and Sakura through rigorous training programs to increase their focus and control. This time, the job of protecting the old bridge builder Tazuna and his family will be a hundred times more difficult!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 4: The Hero''s Bridge!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'In the Land of Waves, Naruto and his teammates Sakura and Sasuke, along with their sensei Kakashi, struggle to protect the bridge builder Tazuna and his family from Gato’s hired thugs. When one of Naruto’s friends falls in battle, Naruto is faced with the most difficult choice of his life. How far will he go to protect his friends? And does he have what it takes to be a hero?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 5: The Challengers!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'They’ve danced along the brink of death during training, but Naruto and friends now face their most terrifying challenge: exams! The ninja-in-training have signed up for the Chûnin Exams, which they must pass to advance to the rank of full-fledged shinobi. Passing or failing as a group, they’re only as strong as their weakest link…Naruto!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 6: Sakura''s Decision!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto, Sasuke and Sakura passed the written portion of the Chûnin Exam, but that was only the beginning! Now in the thick of the exam’s second phase, held in the aptly named Forest of Death, instructor Mitarashi Anko has promised to cut the number of advancing teams by half. And a mysterious predator in their midst is after Sasuke!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 7: The Path That Should Be Followed…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Deep within the Forest of Death, Naruto, Sasuke and Sakura are still reeling from Orochimaru’s attack…and now they must battle his minions, the mysterious Sound Ninja. And as Sasuke struggles with the strange force growing inside him, spreading like an infection from the curse-mark Orochimaru burned into his neck, time is running out for the student ninja to collect the scrolls they need to pass the Chûnin Exams!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 8: Life and Death Battles!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'As the preliminaries to the third phase of the Journeyman Ninja Selection Exams begin, the student ninja face off against each other in no-holds-barred, one-on-one bouts. Deaf to Sakura’s pleas to withdraw from the contest and despite the crippling effects of the curse placed on him by the nefarious Orochimaru, Sasuke enters the first match against one of the vicious Sound Ninja spies. But with his signature fighting techniques suddenly off-limits, how can Sasuke possibly prevail? And even if he manages to survive the violent brawl, Orochimaru’s curse is threatening to change Sasuke forever!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 9: Neji and Hinata',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'The student ninja unleash their signature moves as the preliminaries to the third phase of the Chûnin Exams continue. The heated, one-on-one battles bring out the best and the worst in the young ninja fighting to move on to the finals. When Hyuga clan members Neji and Hinata are pitted against each other, will old family grudges make their duel more vicious than the rest?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 10: A Splendid Ninja…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'With only a few matches left to be fought in the preliminaries to the third portion of the Journeyman Ninja Selection Exams, the highly anticipated bout between mysterious Sand ninja Gaara and intense, earnest Konoha ninja Rock Lee begins. Will Gaara’s bloodlust and his strange powers of sand manipulation be too much for Lee to handle? Or could Lee prove that dedication and an amazing work ethic are enough to make him a splendid ninja?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 11: Desiring Apprenticeship?!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Now preparing for the finals of the Chûnin Selection Exams, Naruto studies with naughty new mentor Jiraiya and struggles to harness the power of the Nine-Tailed Fox chakra locked within him. Meanwhile, other ninja villages are forming secret alliances against Konohagakure…',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 12: The Great Flight!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'At last, the finals of the third phase of the Chûnin Selection Exams begin! In the first battle, Naruto faces off against Neji, widely considered to be the most talented young ninja in Konohagakure. With his newfound ability to access the power of the Nine-Tailed Fox, can Naruto beat his genius opponent? Or will Neji overcome his family''s troubled history to triumph in the match?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 13: The Chūnin Exams, Concluded…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'The final battle of the Chûnin Exam is at hand! Sasuke makes it to the arena in time to compete, but the anticipation has only whetted Gaara’s terrible bloodlust and strained his already fragile sanity. Can Gaara pull himself together in time to face Sasuke’s new-found strength? Or will the demon inside him take complete control and wreak havoc on Konohagakure?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 14: Hokage vs. Hokage!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Their village is under attack, and Naruto, Sakura and Shikamaru can’t stay behind to defend it. They have a top priority mission to track down Sasuke and the Sand genin. But with nine bloodthirsty ninja on their heels, the hunters have quickly become the hunted! Back at the village, the Third Hokage is still trapped in Orochimaru’s impenetrable barrier. Pushed to the breaking point, the Hokage must decide how far he will go to save what is precious to him!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 15: The Naruto Shinobi Handbook!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'The tension between Naruto and Gaara builds, and Naruto finds himself not only understanding his rival but also sympathizing with him. But that doesn’t mean he’s gone soft. As Gaara continues to mutate, Naruto prepares for the fight of his life!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 16: Konoha Crush, Ended!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Death in the village! When the dust settles from Orochimaru’s attack, the shinobi find that not everyone has survived. While the ninja mourn, an unlikely candidate is chosen for greatness, a long-lost ninja returns with a dangerous entourage, and Naruto finds his life in more turmoil than ever before.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 17: Itachi''s Power!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'What does Sasuke’s older brother want with Naruto? As Jiraiya trains Naruto to push beyond his limits, secrets of the past are revealed, and a mysterious shinobi who could change everything begins to take center stage.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 18: Tsunade''s Decision!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto’s training with Jiraiya intensifies, while Orochimaru uses threats to coerce a legendary kunoichi into helping him. But will her tragic past play a part in destroying Naruto’s future?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 19: The Successor',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'It’s all-out shinobi war as Naruto, Tsunade, Jiraiya and Shizune take on Orochimaru and Kabuto in battle…with the final fate of Tsunade hanging on the outcome! Will her darkest fears finally become reality?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 20: Naruto vs. Sasuke!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'It’s ninja vs. ninja! And Sakura is caught in the middle! With the Sound Four looming close and Lee in the hospital, all three friends hurl toward an uncertain future and find that growing up sometimes means growing apart.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 21: Unforgivable!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Tsunade sends a team to hunt down the conflicted Sasuke, who’s made a terrible choice of new teammates. Are Naruto, Neji and the others capable of beating the Sound Four? They have no choice but to find out!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 22: Reincarnation…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'When Naruto and Shikamaru take off to save Sasuke from becoming part of Orochimaru’s ultimate master plan, Neji is left to fend for himself against the sinister Kidomaru! But Sasuke is still trapped in the Darkness. Will Naruto find him in time?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 23: Trouble…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Orochimaru’s nefarious plans for Sasuke are revealed, and Naruto vows to save his friend. But first he must battle the mysterious Kimimaro, who has deadly past ties to the Sound Ninja Four!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 24: Crisis, Crisis, Crisis!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Kankuro, Temari and Gaara unexpectedly aid Konohagakure against the Sound Ninja. Could they have another purpose besides rekindling the old alliance between Leaf and Sand?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 25: Itachi and Sasuke, Brothers',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Sasuke delves deep to remember how his brother Itachi became the feared ninja he is today! In the bloody battle that ensues between Naruto and his best friend, Naruto realizes that being close to an Uchiha brother could mean his downfall.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 26: The Day of Parting…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'The battle between former best friends Sasuke and Naruto grows even more fierce. Will Sasuke risk everything, even Naruto’s life, to obtain the power of the Mangekyo?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 27: The Day of Departure!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Sakura, Sasuke and Naruto part ways to begin training with separate sensei. Plus, take a trip back in time to finally learn the true story of Kakashi’s greatest secret!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 28: Naruto''s Homecoming!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'It’s been two years since Naruto left to train with Jiraiya. Now he reunites with his old friends to find out he’s still not the most accomplished of his former teammates. But when one of them is kidnapped, it’s up to Naruto to prove he’s got the stuff to save them!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 29: Kakashi vs. Itachi!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto''s teacher and Sasuke''s brother finally face each other down. Plus, Gaara and Naruto discover more about their common enemy...the Akatsuki!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 30: Granny Chiyo and Sakuraw',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Sakura takes her place at the front of the fight to save Naruto. With Granny Chiyo at her side, she must battle Sasori, who can create golems from the undead. But Granny Chiyo is a puppet master too--only it could be Sakura's strings she's pulling!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 31: Entrusted Feelings!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto and his fellow ninja engage in deadly conflict with the enemy. If any of them makes the wrong decision, it could be one of Naruto''s closest friends who pays the ultimate price.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 32: The Road to Sasuke!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'A new ninja causes trouble among the ranks of Team Kakashi when they return from the battle against Sasori. The secrets this stranger hides could be disastrous for Naruto. Meanwhile, Naruto''s nemesis Orochimaru has troubles of his own--his stronghold may be infiltrated by a spy!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 33: The Top-Secret Mission…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Morphing out of control, a stronger-than-ever Naruto turns on his own teammates! Orochimaru triggers a frightening change in Naruto as he reveals a sinister plot that''s been the death of far more people than anyone knew.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 34: The Time of Reunion…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto finally finds Sasuke! But Sasuke won''t return to Konoha without a fight. This time it might take all of Team Kakashi to bring him down--and bring him back.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 35: The New Twosome!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto accelerates his training while the Akatsuki systematically continue their assault on those with the Tailed Beasts inside them. First on the list is Yukito, a ninja from the Land of Clouds believed to harbor the Two-Tailed Beast. Will yet another ninja fall to the evils of the Akatsuki?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 36: Team 10',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Asuma''s new team and the former Cell Number 10 battle Hidan of the Akatsuki, who may be the most unstoppable foe the Konoha ninja have encountered--and who could mean the end for one of Naruto''s longest-standing allies. As Naruto prepares for the worst, the Akatsuki reveals its master plan!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 37: Shikamaru''s Battle!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Shikamaru''s team is out for revenge against their mentor''s murderers. Tsunade tries to stop them, but Kakashi wants to help! As the divide among the ninja grows, the mysterious Akatsuki organization continues their brutal attack on the tailed spirits, the Biju, and the young ninja who host them, including Naruto! He''s older and stronger, but has Naruto trained enough?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 38: The Fruits of the Training…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto finds that his new jutsu is harder to handle than he thought. Meanwhile, Sasuke seems to be falling even more under Orochimaru''s spell. Despite all Naruto''s efforts, he may have finally lost his best friend forever. But he''ll use all his skills as a ninja to keep that from happening!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 39: The People Starting to Move',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'It''s shades of the influence of Orochimaru when Sasuke names his new ninja cell The Hebi. While Naruto and the others try to keep tabs on Sasuke, their long-lost pal ends up in fierce battle with an old enemy. The outcome could bring the ninja world as Naruto knows it to an end faster than he ever imagined!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 40: The Ultimate Art!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'It''s Deidara vs. Sasuke! Is even Deidara''s Ultimate Art no match for the all-powerful new Sasuke? Plus, deep inside the Land of Rain lies a secret of the Akatsuki that sheds doubt on the mysterious organization''s true intentions as well as their bizarre leader, Pain.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 41: Jiraiya''s Choice!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'A mystery from Jiraiya''s youth! What did Naruto''s teacher do in his past that could have deadly consequences today? Find out as Jiraiya''s investigation into the secrets of Pain and the Akatsuki reveals shocking news!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 42: The Secret of the Mangekyō…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'To truly end the Akatsuki''s reign of pain, Naruto''s teacher Jiraiya must delve deep into the past to uncover the secret of Pain''s origin. At the same time, Sasuke moves toward the final battle of the Uchiha brothers when he closes in on the elusive Itachi!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 43: The One Who Knows the Truth',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'The time has come for the secrets of the Uchiha to be told. What Sasuke finally finds out about his family''s damaged past will rock Naruto''s former teammate to the core of his existence. Prepare for the ultimate reveal. It''s time to change the world of Naruto forever!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 44: Handing Down Senjutsu…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto must decipher the cryptic last words of his beloved mentor. What did Jiraiya find out about the leader of the Akatsuki that was so important he had to hide it in code? And can Naruto stand a fighting chance against those who managed to take down one of the Three Great Shinobi?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 45: The Battlefield, Konoha!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Sasuke and Naruto find that their powers are ever-increasing. Sasuke can now use the Mangekyo Sharingan in multiple ways, and Naruto may have become even more powerful than his fallen sensei, Jiraiya! But is anyone powerful enough to stop the ultimate attack as the Pains of the Akatsuki launch their deadly strike against Naruto''s home village?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 46: Naruto Returns!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto''s friends are tested as an attempt to overthrow Tsunade begins and they must all fight--or fall. New secrets about Pain are revealed, but they only add to the mystery of his identity. As Pain commences with the final destruction of Konoha, Naruto and the Toads prepare to take him on in battle. Can Naruto save his beloved village?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 47: The Seal Destroyed!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto inches ever closer to discovering the true identity of his nemesis, Pain. But is it worth it as the frustrated ninja begins to morph at last into the dreaded Nine Tails? Plus an unexpected confession reveals incredible secrets about his past as Naruto prepares for the ultimate battle with Pain. Can the chakra-challenged Naruto win when one misstep could spell disaster?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 48: The Joyous Village!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Finally face-to-face with his ultimate nemesis, Naruto finds out there''s way more to the true Pain than he could have ever imagined. As the consequences of the tumultuous politics of the past come to light, an unexpected turn of events puts a new ninja in power in Konoha. And the first act by the new leader will change Naruto''s world forever.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 49: The Five Kage Summit, Commences…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'As the five leaders of the strongest villages in the ninja world meet to discuss the fate of their universe--and how to deal with the ever-looming threat of the rogue organization, the Akatsuki--plans are made that will affect Naruto deeply. The new Hokage, leader of Naruto''s village, is not afraid to make the final end move against Naruto''s old pal, Sasuke!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 50: Battle of the Death inside the Water Prison!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Killer Bee vs. Kisame! Plus, the realization of Naruto''s worst nightmare seems inevitable as the war he''s tried to stop for so long looms on the horizon. And Sakura corners Naruto with a reveal that''s gonna knock him for a serious loop. Then, a truth behind the modern ninja world sheds new light on Naruto''s true role in the fate of his universe.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 51: Sasuke vs. Danzō…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Sasuke finally takes on Danzo, the leader of Konoha, determined to interrogate him about the Uchiha clan and what really happened between the political factions of Konoha and his brother, Itachi.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 52: Everyone of Team 7!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Sasuke, Sakura and Naruto finally meet, as the former classmates'' complicated past gives way to a violent and unsure future. Naruto realizes he must eventually battle Sasuke one-on-one...to the death! But with Sasuke and his dark allies bent on complete destruction, and political intrigue in the villages, will the powerful Allied Shinobi Forces allow the two "friends" to meet in battle?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 53: Naruto''s Birth',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto faces his inner demons at the Waterfall of Truth! Can he tame the darkness inside himself while still retaining his biju''s power? An important figure from his past shows up during the struggle to relate the history of his family and village, revealing astonishing new information about Naruto and Nine Tails!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 54: A Suspension Bridge to Peace',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto and his team engage in an intense battle with the Akatsuki organization as both sides seek the power to determine the future of their land. Internecine fighting weakens the Akatsuki, but will their dark forces sideline Naruto?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 55: The Great War Breaks Out!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Evil masterminds Kabuto and Madara instigate a skirmish with Naruto and friends on Turtle Island. The Allied Shinobi Forces prepare to attack, but are they ready for Kabuto''s horde of reanimated dead ninja?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 56: Reunited, Team Asuma!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto and the Allied Shinobi Forces battle Kabuto’s hordes of reanimated ninja soldiers. In the process, they come face-to-face with old friends brought back from the dead…plus enemies and weapons more fearsome than any they could have imagined!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 57: Naruto towards the Battlefield…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Madara of the Akatsuki joins the fray on the battlefield. His powerful attacks, and a secret plan, take their toll on the Allied Shinobi Forces. Naruto and Bee rush to help their friends, but the leader of the Cloud Village will do anything to stop Naruto from risking his life—even if he has to fight Naruto to do it!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 58: Naruto vs. Itachi!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Kabuto’s hold over his army of undead minions tightens as he senses that he’s losing power over the stronger members of his Immortal Corps, including Nagato Pain. Sasuke’s brother, Itachi, may have the best chance of breaking Kabuto’s hold. But he’s still not completely in control of his actions, which means Naruto may have to take him down once and for all.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 59: The Five Kage Gathered…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'As powerful as they are, Naruto and his friends, including all five village Kage, can’t seem to gain ground over Kabuto’s army of undead ninja. And now, the biggest surprise resurrection of all raises a question they all thought had already been answered: just who is Madara and what does he really want?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 60: Kurama!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Now aligned with the tailed beasts and his fellow jinchûriki hosts more than ever, Naruto impresses the Allied Shinobi Forces with his newfound strength. But his comrades are not going to leave this final battle with the forces of Tobi up to Naruto alone. As they rush to assist their friend, Sasuke returns. And this time, he’s intent on taking out Naruto once and for all.',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 61: Brothers, Fight Together!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'As Madara uses his dominating power to fend off the Five Kage, Sasuke is reunited with his brother Itachi. Can the brothers put aside their differences and help each other out? When they come face to face with Kabuto, the man who revived Itachi from the dead, they’ll have to team up if they have any hope of survival!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 62: Crack',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'With Itachi having stopped Kabuto, it’s time for the Edotensei warriors to finally be returned to the afterlife! This means that Itachi’s time on earth will also be coming to an end. How will Sasuke deal with losing his brother once again? And what dark tricks does Madara have up his sleeve?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 63: Dream World',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'With the help of Kakashi and Guy, Naruto seems to have found a way around Tobi''s invincible abilities. But why do Tobi''s techniques seem to mimic Kakashi''s so closely? And when Tobi''s mask is finally torn off, will the revelation shock the ninja world?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 64: Ten-Tails',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'With the masked man''s identity revealed as Obito, Kakashi''s resolve is severely shaken. It will be up to Naruto to inspire his old master to continue the fight. But when Ten Tails is finally awakened, will the entire ninja world be doomed?',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 65: Hashirama and Madara',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'As the battle against Obito and Madara continues to heat up, Sasuke has Orochimaru revive the previous four Hokage! In order to learn the truth, Sasuke will listen to First Hokage Hashirama''s tale of how the village was founded. But what will Sasuke''s next move be once he gets what he wants?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 66: A New Three-Way Deadlock',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Naruto will have to summon all of his Nine Tails power if he hopes to stand up against the devastating team of Obito and Madara. Luckily for the Allied Shinobi Forces, the greatest help they could ever wish for is on the way. And when Naruto, Sasuke and Sakura are finally reunited, the whole direction of the war may change dramatically!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 67: Breakthrough',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Obito has shocked the ninja world by absorbing Ten Tails into himself and transforming into the ultimate jinchuriki. But what is the extent of Obito’s power, and can he even control it? Naruto and Sasuke will have to team up with the revived Hokage to even stand a chance!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 68: Furrow',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Even as the Shinobi Alliance’s resolve begins to falter in the face of Obito’s overwhelming power, Naruto refuses to give in. But how can he turn the tables with the odds so stacked against him? Can Naruto and Sasuke work together long enough to lead the ninja world to victory?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 69: The Beginning of the Crimson Spring',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'With Obito finally defeated, all attention now turns to the man behind everything bad that has happened, Madara. Naruto and Sasuke will need to work together if they have any chance of stopping this fearsome foe. But what will happen when the Nine Tails fox demon is forcibly removed from Naruto?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 70: Naruto and the Sage of Six Paths…!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'Even as the Shinobi Alliance’s resolve begins to falter in the face of Obito’s overwhelming power, Naruto refuses to give in. But how can he turn the tables with the odds so stacked against him? Can Naruto and Sasuke work together long enough to lead the ninja world to victory?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 71: I Love You',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'With the Infinite Tsukuyomi activated, the entire world is plunged into darkness. And to make matters worse, Black Zetsu has revived Kaguya, the very originator of chakra. Naruto and Sasuke have been given special powers by the Sage of Six Paths, but can they seal away Kaguya before she destroys everything?!',
+    NULL,
+    '.jpg',
+    NULL
+);
+
+INSERT INTO volume (
+    manga_id,
+    title,
+    author,
+    genre,
+    synopsis,
+    status,
+    cover_image,
+    rating
+)
+VALUES (
+    112,
+    'Naruto, Vol. 72: Naruto Uzumaki!!',           
+    'Masashi Kishimoto',           
+    'Adventure, Fantasy Comedy, Martial Arts',
+	'With Naruto and Sasuke working together, Kaguya is finally sealed away for good. But just when it seems that the ninja world can find true peace, one more obstacle appears. Fueled by opposing ideals, Naruto and Sasuke will determine the future of the world in one final fight!',
     NULL,
     '.jpg',
     NULL
