@@ -1,4 +1,6 @@
 ﻿USE MangaUnlimitedDB;
+GO
+
 CREATE TABLE manga (
     manga_id INT IDENTITY(100, 1) PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
@@ -9,6 +11,8 @@ CREATE TABLE manga (
     cover_image VARCHAR(255) NOT NULL,
     rating DECIMAL(2, 1)
 );
+GO
+
 CREATE TABLE volume (
     volume_id INT IDENTITY(100, 1) PRIMARY KEY,
     manga_id INT REFERENCES manga (manga_id),
@@ -16,22 +20,28 @@ CREATE TABLE volume (
     author VARCHAR(255) NOT NULL,
     genre VARCHAR(255) NOT NULL,
     synopsis TEXT,
-    publish_Date VARCHAR,
+    publish_Date DATE,
     status VARCHAR(50) DEFAULT NULL,
     cover_image VARCHAR(255) NOT NULL,
     rating DECIMAL(2, 1)
 );
+GO
+
 CREATE TABLE users (
     user_id INT IDENTITY(100, 1) PRIMARY KEY,
     username VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
-    password VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL
 );
+GO
+
 CREATE TABLE collection (
     user_id INT REFERENCES users (user_id),
     manga_id INT REFERENCES manga (manga_id),
     PRIMARY KEY (user_id, manga_id)
 );
+GO
+
 CREATE TABLE user_ratings_manga (
     rating_id INT IDENTITY(100, 1) PRIMARY KEY,
     user_id INT REFERENCES users (user_id),
@@ -39,6 +49,8 @@ CREATE TABLE user_ratings_manga (
     rating DECIMAL(2, 1),
     UNIQUE (user_id, manga_id)
 );
+GO
+
 CREATE TABLE user_ratings_volume (
     rating_id INT IDENTITY(100, 1) PRIMARY KEY,
     user_id INT REFERENCES users (user_id),
@@ -46,6 +58,8 @@ CREATE TABLE user_ratings_volume (
     rating DECIMAL(2, 1),
     UNIQUE (user_id, volume_id)
 );
+GO
+
 CREATE TABLE volume_comments (
     comment_id INT IDENTITY(100, 1) PRIMARY KEY,
     volume_id INT REFERENCES volume (volume_id),
@@ -53,6 +67,8 @@ CREATE TABLE volume_comments (
     comment TEXT NOT NULL,
     date_posted DATE DEFAULT GETDATE()
 );
+GO
+
 CREATE TABLE forum_post (
     post_id INT IDENTITY(100, 1) PRIMARY KEY,
     user_id INT REFERENCES users (user_id),
@@ -60,6 +76,8 @@ CREATE TABLE forum_post (
     description TEXT NOT NULL,
     date_posted DATE DEFAULT GETDATE()
 );
+GO
+
 CREATE TABLE forum_comment (
     comment_id INT IDENTITY(100, 1) PRIMARY KEY,
     post_id INT REFERENCES forum_post (post_id),
@@ -67,6 +85,92 @@ CREATE TABLE forum_comment (
     comment VARCHAR(300) NOT NULL,
     date_posted DATE DEFAULT GETDATE()
 );
+GO
+
+CREATE VIEW UserTotalMangaCollected AS
+SELECT 
+    u.user_id,
+    u.username,
+    COUNT(c.manga_id) AS total_manga_collected
+FROM 
+    users u
+LEFT JOIN 
+    collection c ON u.user_id = c.user_id
+GROUP BY 
+    u.user_id, u.username;
+GO
+
+CREATE VIEW UserTotalVolumesCollected AS
+SELECT 
+    u.user_id,
+    u.username,
+    COUNT(v.volume_id) AS total_volumes_collected
+FROM 
+    users u
+LEFT JOIN 
+    volume v ON u.user_id = v.manga_id
+LEFT JOIN 
+    collection c ON u.user_id = c.user_id AND c.manga_id = v.manga_id
+GROUP BY 
+    u.user_id, u.username;
+GO
+
+CREATE VIEW UserTopGenre AS
+SELECT 
+    u.user_id,
+    u.username,
+    g.genre,
+    COUNT(g.genre) AS genre_count
+FROM 
+    users u
+LEFT JOIN 
+    collection c ON u.user_id = c.user_id
+LEFT JOIN 
+    manga g ON c.manga_id = g.manga_id
+GROUP BY 
+    u.user_id, u.username, g.genre
+ORDER BY 
+    genre_count DESC;
+GO
+
+CREATE VIEW UserTopAuthor AS
+SELECT 
+    u.user_id,
+    u.username,
+    a.author,
+    COUNT(a.author) AS author_count
+FROM 
+    users u
+LEFT JOIN 
+    collection c ON u.user_id = c.user_id
+LEFT JOIN 
+    manga a ON c.manga_id = a.manga_id
+GROUP BY 
+    u.user_id, u.username, a.author
+ORDER BY 
+    author_count DESC;
+GO
+
+CREATE VIEW UserStats AS
+SELECT 
+    u.user_id,
+    u.username,
+    ISNULL(utmc.total_manga_collected, 0) AS total_manga_collected,
+    ISNULL(utvc.total_volumes_collected, 0) AS total_volumes_collected,
+    COALESCE(utg.genre, 'None') AS top_genre,
+    COALESCE(uta.author, 'None') AS top_author
+FROM 
+    users u
+LEFT JOIN 
+    UserTotalMangaCollected utmc ON u.user_id = utmc.user_id
+LEFT JOIN 
+    UserTotalVolumesCollected utvc ON u.user_id = utvc.user_id
+LEFT JOIN 
+    UserTopGenre utg ON u.user_id = utg.user_id
+LEFT JOIN 
+    UserTopAuthor uta ON u.user_id = uta.user_id;
+GO
+
 INSERT INTO manga (
         title,
         author,
@@ -17355,6 +17459,1217 @@ VALUES (
         'Action, Drama, Sports',
         '',
         '',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        124,
+        'Kagurabachi, Vol. 1: Mission',
+        'Takeru Hokazono',
+        'Action, Drama, Supernatural',
+        'Chihiro Rokuhira''s father, Kunishige, is the most famous swordsmith in the land. Thanks to his six enchanted blades, the war that has been gripping the nation ends and peaceful days follow. After the war, he retrieves all six blades and hides them in the cellar of his workshop—but sorcerers raid his home and leave Kunishige dead in front of Chihiro. Many years later, Chihiro wields Kunishige’s seventh and final enchanted blade on a mission to retrieve the stolen swords!',
+        '2024-11-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 1',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Takehiko Inoue''s legendary beloved basketball manga is finally here and the tale of a lifetime is in your hands.
+		Hanamichi Sakuragi''s got no game with girls--none at all! It doesn''t help that he''s known for throwing down at a moment''s notice and always coming out on top. A hopeless bruiser, he''s been rejected by 50 girls in a row! All that changes when he meets the girl of his dreams, Haruko, and she''s actually not afraid of him! When she introduces him to the game of basketball, his life is changed forever...',
+        '2008-09-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 2',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'He may be a pain in the butt, but Hanamichi''s athletic prowess and monstrous strength have not gone unnoticed by the captain of Shohoku''s judo team. Hoping to take his troupe to a national title, the judo captain is willing to go to great lengths to lure Hanamichi away from the court and get him on the sparring mat. Will out-and-out bribery convince Hanamichi that judo''s the way to go, or will he stay a basketball man to the very end?',
+        '2009-02-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 3',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'For a self-proclaimed genius such as Sakuragi, executing a dazzling slam dunk is no problem at all, but what about some other basketball moves that require a bit more finesse? With the help of Haruka (and some goading from captain Akagi), Sakuragi attempts to put his pride in check and learn how to pull off a basic layup. In theory it should be easy...but sometimes the simplest shots are the toughest to master.',
+        '2009-04-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 4',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Shohoku''s (somewhat) friendly game against Ryonan finally gets underway. Old rivalries reignite with captain Akagi going toe-to-toe with Ryonan''s center, Uozumi. Hanamichi has flat-out declared that he will personally shut down Ryonan''s ace, Sendoh, but will Kaede Rukawa take care of things before Hanamichi even gets a chance to hit the floor? Either way, this is bound to be a game to remember.',
+        '2009-06-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 5',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Hanamichi finally gets some game time as a substitute for the slightly injured captain Akagi and quickly goes about making a spectacle of himself. Not only does he manage to strip the ball from Ryonan''s veteran center, but he also succeeds in making several key passes that result in some much-needed baskets. With Shohoku closing in on their opponents'' lead, is Hanamichi on the verge of proving that he has what it takes to become the next captain?',
+        '2009-08-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 6',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'With just a minute remaining on the game clock, Shohoku still trails Ryonan by four points. Hoping to put this match away for good, Ryonan hands the ball to their ace Sendoh, but they make the fatal error of overlooking the incredibly erratic (and at times phenomenally talented) Hanamichi. With a shot block that sets up a clinching basket for superstar Kaede Rukawa, Shohoku still has a chance for the win, but have they already chewed up too much time in the process?',
+        '2009-10-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 7',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Though they initially got off to a rocky start, Hanamichi and Ryota Miyagi quickly form a bond based on their mutual experiences with heartbreak (and being all-around losers when it comes to the ladies). Their unlikely camaraderie also helps in firing up the rest of the Shohoku team and gives everyone a substantial morale boost. This all comes to an abrupt halt, though, when a group of thugs with a score to settle with Ryota crash a practice session. Explosive personalities collide as everyone in attendance braces themselves for an all-out brawl!',
+        '2009-12-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 8',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'The fists continue to fly as Hanamichi and Ryota refuse to back down from their full-court rumble with a group of angry thugs. Luckily, the fight comes to an abrupt halt when Kogure--one of the more sensible members of the Shohoku squad--begins reminiscing about one of the combatants. He may be a punk now, but a little while ago, Hisashi Mitsui was a star player with almost limitless potential. Though a nasty injury cut his ambitions short, is Mitsui truly ready to give up on basketball forever?',
+        '2010-02-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 9',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'As luck would have it, the basketball team narrowly avoids suspension over the all-out-brawl incident when Yohei and Mitsui''s friends take responsibility. Now, with Mitsui back in the lineup for the first time in two years, Shohoku quickly resumes practice in preparation for their upcoming tournament. As punishment for the lack of discipline they displayed in the fight, though, Coach Anzai decides on a starting lineup for Shohoku''s game without Hanamichi, Rukawa, Ryota and Mitsui. Can Anzai''s squad hold their own when their best players (and perpetual problem children) ride the bench?',
+        '2010-04-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 10',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Shohoku advances to the final four in their prefecture, but the team they will face next, Shoyo, boasts one of the tallest squads around. Hoping to capitalize on his uncanny rebounding skills, Coach Anzai places Sakuragi in the starting five, but the Shohoku boys struggle against their opponents'' marked height advantage. Miyagi''s speed and Rukawa''s finesse help their team chip away at Shoyo''s lead, but with Akagi being outplayed at center, a Shohoku victory is looking less likely by the minute.',
+        '2010-06-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 11',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Shoyo''s ace, Fujima, drops himself into the lineup and quickly helps his team retake the lead from Shohoku, and despite struggling with fatigue, Mitsui stays on the floor as well. Realizing that they are the keys to winning the game, Coach Anzai focuses on both Mitsui''s scoring finesse and Hanamichi''s monstrous rebounding, but with only five minutes left on the game clock, Shohoku will need to deliver, and fast. Which player will ignite the spark that will carry Shohoku on to victory? And does Mitsui have enough stamina left to hit some crucial three-pointers?',
+        '2010-08-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 12',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'The final four teams that will play in the round-robin tournament have been decided, and Shohoku''s one of them. However, Shohoku''s next opponent is Kainan, and they''re known as the "Kings" for good reason--they''ve made it to Nationals sixteen years in a row. Ever since he joined Shohoku, Akagi has dreamed of playing Kainan. His wish is about to come true, but is it one he''ll soon be regretting?',
+        '2010-10-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 13',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Shohoku is down fifteen points against the Kings from Kainan, so whom do they turn to in an effort to get back in the black? Superstar Kaede Rukawa, of course. Rukawa''s natural abilities help put some crucial points on the board, and a comeback seems possible, but when Captain Akagi twists his ankle on an opposing player''s foot, Shohoku quickly finds itself without one of its biggest offensive and defensive forces. Can Sakuragi step into Akagi''s shoes and keep Kainan from running away with the game?',
+        '2010-12-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 14',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Captain Akagi returns to the game as the second half gets underway, and despite playing on a potentially career-ending sprained ankle, he refuses to let Kainan intimidate him. However, the Kings continue to show Shohoku no mercy, with their star rookie Maki relentlessly attacking the basket and drawing fouls and the ever-reliable Jin widening the lead. As the game clock hits the ten-minute mark, Coach Anzai decides to make a drastic move!',
+        '2011-02-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 15',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'The Kings from Kainan hold firm to their four-point lead over the boys from Shohoku, and there are only 30 seconds left on the game clock! Mitsui puts up a desperate prayer of a three-pointer, but it''s the always-unpredictable Sakuragi who succeeds in shrinking the point deficit and drawing a crucial foul. But if Sakuragi wants to keep his team''s hope alive, he needs to nail his next free throw...and he''s absolutely terrible at free throws!',
+        '2011-04-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 16',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Thanks to an impressive showing during a scrimmage between Shohoku''s rookie and veteran players, Coach Anzai decides to give Sakuragi a crack at playing center. And though the game reveals several of Sakuragi''s weaknesses, it also highlights just how far his technique has come in a very short amount of time. With but three days until the game against rival school Takezato, Sakuragi is placed on a new and grueling training regimen: he must make 500 shots each and every day!',
+        '2011-06-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 17',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'As the boys from Shohoku watch from the sidelines, the much-anticipated game between Ryonan High and Kainan High continues to heat up. Kainan superstar Maki''s stellar play helps swing the momentum back in his team''s direction, aided in no small part by a key player from Ryonan getting into foul trouble. However, Captain Akagi and company leave the game early when they receive an alarming bit of news: Coach Anzai has collapsed and is now in the hospital!',
+        '2011-08-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 18',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'In a white-hot competition, you need your confidence to carry you to victory. In the Shohoku vs. Ryonan game, Akagi, still recovering from an ankle injury, has his confidence shaken when Ryonan''s Uozumi knocks him down. Now doubting his effectiveness, Akagi begins deferring opportunities to his teammates. Ryonan seizes the chance to pull away, leaving Shohoku wondering how they''re going to get their mojo back! Sakuragi''s going to have to try something unthinkable to get Akagi back on his feet and his head in the game!',
+        '2011-10-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 19',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Thanks to consecutive three-pointers by Mitsui late in the first half of the game against Ryonan High, Shohoku High ends the half down by only six points. Rukawa''s still got plenty of strength left and he''s going to need it to face Ryonan''s ace, Sendoh. The pressure on Ryonan continues to draw fouls from them--can Shohoku exploit this and pull ahead? Or is Ryonan''s coach Taoka just waiting for Shohoku to trip themselves up?',
+        '2011-12-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 20',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Shohoku steadily increases their lead against Ryonan with less than ten minutes remaining in the game. But the all-out attack wears Shohoku down and fatigue is getting the better of them. Without Coach Anzai''s guidance, Shohoku struggles to hold on against Ryonan as their weaknesses are exposed one by one. Sakuragi''s inexperience is one of their biggest and the margin for error is slim with Sakuragi on the court. Is this game going to push Shohoku to the edge of total collapse?',
+        '2012-02-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 21',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'It’s do or die for the Shohoku High School Basketball Team! If they want a spot in the Nationals, they need to win this game. As the second half winds down, Shohoku hangs on to a one-point lead over Ryonan despite Mitsui’s collapse. Ryonan keeps the pressure on with their best players, Uozumi, Fukuda and Sendoh, giving it all they’ve got. Sakuragi steps up defensively, and now he’s Shohoku’s last hope of staying alive in the tournament, but is he up to the challenge?',
+        '2012-04-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 22',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'For the Shohoku High players, the past echoes in the present as Rukawa learns something about Coach Anzai that leaves him determined to be the best high school player in Japan. With ten days remaining until the start of the national tournament, Coach Anzai sends the Shohoku High team to Shizuoka for a week of practice with another local team. But Sakuragi stays behind for a special practice session that will push him to the limit and improve his individual skills for the crucial games ahead.',
+        '2012-06-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 23',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'Now that they’ve made it to the Nationals, Shohoku learns exactly where they rank in the overall standings compared to some of the other teams, and they don’t like it! Shocked to learn that they’re only a C-ranked team, they’ve got to get their game on to beat their A-ranked first round opponent, Toyotama. Even if they beat Toyotama, Shohoku’s opponent in the second round is last year’s champion, Sanno Kogyo. For Sakuragi, Akagi, Rukawa and the boys of Shohoku High, the real game begins now!',
+        '2012-08-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 24',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'It’s the second half of Shohoku’s debut game in the National Championship. Toyotama boasts the top three scorers from the Osaka regionals, and they’re bent on nothing less than crushing Shohoku! But Coach Anzai’s got a plan: steal the ball, run and score, facing Toyotama’s run-and-gun style head on! If Shohoku can’t beat Toyotama at their best game, what chance do they have of beating last year’s champion Sannoh in the next round?',
+        '2012-10-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 25',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'After watching a video of Sannoh’s semifinal game from the previous year, the Shohoku players, except Sakuragi of course, are feeling nervous—three of Sannoh’s starters this year played on that championship team. To make things worse, the stands are filled with Sannoh supporters eager to see their favorite rack up an easy win against Shohoku. But Coach Anzai’s been here before and he knows his players, instructing them to lead off with a surprise attack that lets Sannoh know that Shohoku’s in the house, and they aren’t going out without a fight!',
+        '2012-12-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 26',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'With a slight lead thanks to Mitsui, Shohoku has their hands full as the game against Sannoh heats up. Sannoh’s coach Domoto sends in Mikio, a player whose strength and size make up for his lack of experience. Coach Anzai counters by telling Shohoku to run their offense through Sakuragi, and the game becomes a battle between the two inexperienced power players. What Sannoh thought would be an easy win for them is turning out to be a lot more than they bargained for—Shohoku’s here and they mean to go all the way to the top!',
+        '2013-02-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 27',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'As the game against Sannoh heads into the second half, Shohoku struggles to keep up. Sannoh’s coach Domoto isn’t about to let Shohoku think they can stage an upset and lets loose his team’s explosive offense. With Shohoku on the ropes and Sakuragi upset by a substitution, the players start feeling completely outmatched, and even Akagi begins having doubts. But Coach Anzai hasn’t given up yet, and he begins priming Sakuragi on the sidelines for a comeback!',
+        '2023-04-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 28',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'With Sannoh pulling away with a big lead on the scoreboard in the second half, Shohoku is looking clearly outmatched. With the team foundering, Sakuragi decides he’s got to get everyone fired up and boldly declares that he’s going to take Sannoh down. Shohoku still has a long way to go, and Akagi himself needs to find a way to overcome Kawata’s strong defense. But if Shohoku can find their rhythm, they just might get back in the game.',
+        '2013-06-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 29',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'With seven minutes left in the second half, Shohoku slowly chips away at Sannoh’ s large lead thanks to Sakuragi’s rebounds. But Sannoh’s star player Sawakita isn’t going to sit still for that! Faced with an apparently unstoppable opponent, Rukawa and Sakuragi both have to dig deep to understand themselves and their own game, and become the basketball players they were meant to be!',
+        '2013-08-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 30',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'The second half is winding down and Shohoku is working harder than they ever have before to close the seemingly impossible lead Sannoh has over them. Rukawa has found something inside him and continues to evolve as a player, and Sakuragi is totally in his own zone. But will pushing themselves beyond their limits lead Shohoku to victory or ruin?',
+        '2013-10-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        125,
+        'Slam Dunk, Vol. 31',
+        'Takehiko Inoue',
+        'Comedy, Coming-of-age, Sports',
+        'With only a minute left in the game, the players of Shohoku High have closed the gap on the scoreboard with a supreme effort that has the crowd on its feet. Sannoh, the reigning champions, are still in the lead, but the game now hangs in the balance, and it isn’t over until the last whistle blows. Both teams know this is it—time to lay everything on the line and no holding back, because only one team will leave the court victorious!',
+        '2013-12-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 1',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'Learning to destroy demons won’t be easy, and Tanjiro barely knows where to start. The surprise appearance of another boy named Giyu, who seems to know what’s going on, might provide some answers—but only if Tanjiro can stop Giyu from killing his sister first!',
+        '2018-07-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 2',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'During final selection for the Demon Slayer Corps, Tanjiro faces a disfigured demon and uses the techniques taught by his master, Urokodaki! As Tanjiro begins to walk the path of the Demon Slayer, his search for the demon who murdered his family leads him to investigate the disappearances of young girls in a nearby town.',
+        '2018-09-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 3',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'Tanjiro and Nezuko cross paths with two powerful demons who fight with magical weapons. Even help from Tamayo and Yushiro may not be enough to defeat these demons who claim to belong to the Twelve Kizuki that directly serve Kibutsuji, the demon responsible for all of Tanjiro’s woes! But if these demons can be defeated, what secrets can they reveal about Kibutsuji?',
+        '2018-11-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 4',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'After a fierce battle with a demon inside a maddening house of ever-changing rooms, Tanjiro has a chance to find out about the fighter in the boar-head mask. Who is this passionate swordsman and what does he want? Later, a new mission has Tanjiro and his compatriots heading for Mt. Natagumo and a confrontation with a mysterious and horrifying threat…',
+        '2019-01-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 5',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'At Mt. Natagumo, Tanjiro, Zenitsu and Inosuke battle a terrible family of spider demons. Taking on such powerful enemies demands all the skill and luck Tanjiro has as he and his companions fight to rescue Nezuko from the spiders’ web. The battle is drawing in other Demon Slayers but not all of them will leave Mt. Natagumo alive—or in one piece!',
+        '2019-03-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 6',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'The members of the Demon Slayer Corps are sworn to destroy demons wherever they find them—but the condition of Tanjiro’s sister, Nezuko, is a problem. What will the Hashira—the leaders of the Demon Slayer Corps—do about Tanjiro protecting his own demonic sister? Meanwhile, Kibutsuji assembles his own minions and intensifies his search for Tanjiro…',
+        '2019-05-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 7',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'While under the care of the Demon Slayer Corps, Hashira, Shinobu, Tanjiro, Zenitsu, Inosuke and Nezuko have recovered. They have even learned a new and powerful technique—Total Concentration! They’ll need this new power and all their skill on their next demon-hunting mission aboard the mysterious Infinity Train as it takes them into the dreams of demons!',
+        '2019-07-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 8',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'After dealing with several demonic enemies aboard the Infinity Train, Tanjiro, Zenitsu and Inosuke must face the demon spirit of the train itself! Even if they can stop the demon train, the minions of Muzan Kibutsuji are still out there and Tanjiro must continue to improve his strength and skills. Learning the secret of the Hikonami Kagura and Flame Breathing will give him a powerful new advantage.',
+        '2019-09-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 9',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'Tanjiro and his friends accompany the Hashira Tengen Uzui to an entertainment district where Tengen’s female ninja agents were gathering information on a demon before they suddenly disappeared. In order to investigate, Tanjiro and the others disguise themselves as women to sneak in! As they close in on their target, the demon reaches out for the courtesans of the district!',
+        '2019-11-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 10',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'Despite some comic misunderstandings that almost blew their cover, Tanjiro, Inosuke and Zenitsu have smoked out Daki, a demon that has been devouring the residents of an entertainment district for years. The Hashira Tengen Uzui and his ninja companions engage Daki, but if they cannot handle her, what chance do Tanjiro and his friends have of taking on one of Kibutsuji’s Upper-Rank demons by themselves?',
+        '2020-01-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 11',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'The battle against the powerful sibling demons Gyutaro and Daki is not going well. Although finally able to fight alongside Tanjiro against the monsters, Zenitsu, Inosuke and even the Hashira Tengen Uzui may all be overwhelmed. Battling even one of Lord Muzan’s Twelve Kizuki is hard enough—can Tanjiro face two of them alone?',
+        '2020-03-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 12',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'For the first time in over 100 years, the upper ranks of Muzan Kibutsuji’s Twelve Kizuki are not full. Angered, Muzan dispatches the survivors on another mission. Elsewhere, Tanjiro journeys to a village of swordsmiths and has to explain how his sword was so badly damaged to Haganezuka, the smith who made it. While Tanjiro waits for his sword to be repaired, enemies close in…',
+        '2020-05-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 13',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'The strange shape-shifting demons Hatengu and Gyokko attack Tanjiro and his friends in the hidden village of swordsmiths. The Mist Hashira, Muichiro Tokito, engages the demons, but he’ll need some help from Tanjiro and another Demon Slayer, Genya. It’s bad enough that they have to fight two upper-rank demons, but can they handle a foe who can split itself into four separate bodies and regenerate almost instantly?',
+        '2020-06-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 14',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'Tanjiro''s sword is still not ready. The swordsmith Haganezuka tries to concentrate on finishing while Tanjiro and his friends engage the two upper-rank demons, Hantengu and Gyokko, in a ferocious battle. Hantengu continues to create different forms to attack the Demon Slayers. Meanwhile, the Mist Hashira Tokito regains his memories of the past and confronts Gyokko, but what will these memories reveal?',
+        '2020-07-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 15',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'Tanjiro finally chases down the main body of the upper-rank demon Hantengu. However, dawn is approaching, and the rising sun is a threat to Nezuko. Tanjiro''s concern for his sister is a distraction from the focus he needs to fight Hantengu, and if he hesitates it could be the last mistake he ever makes! Elsewhere, Tamayo ponders the nature of Nezuko''s curse and how she could be so different from other demons.',
+        '2020-08-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 16',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'Tanjiro goes to see the Stone Hashira, Himejima, who intends to prepare him for the battles to come. The training to become a Hashira—a high-ranking member of the Demon Slayer Corps—is intense and demanding, and earning Himejima’s approval seems impossible, but Tanjiro won’t give up! Meanwhile, the demon lord Muzan continues to search for the location of Nezuko and Ubuyashiki.',
+        '2020-09-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 17',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'The Demon Slayer Corps plunges into Infinity Castle to confront Muzan. Shinobu engages in a fierce fight against Doma, the Upper Rank 2 demon. Poison doesn’t work on him, so she finds herself in an intense struggle. Will she be able to defeat the demon who killed her older sister?! Then another demon appears before Zenitsu and blocks his way…',
+        '2020-10-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 18',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'The battle between Tanjiro, Giyu and Akaza continues. To beat Akaza, Tanjiro must use an advanced technique his father taught him—the Transparent World—which will push him beyond his limitations. Elsewhere in the Infinity Castle, Shinobu, burning with hatred, confronts Doma, the demon who killed her family. Can she take on the powerful demon by herself?',
+        '2020-11-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 19',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'The Demon Slayers fight hard to get their blades closer to Muzan’s neck! To avenge her family, Kanao must continue to battle Doma head-on while Iguro and Kanroji find themselves slashing through the shifting rooms of Infinity Castle. Elsewhere, Tokito, Sanemi and Genya come face-to-face with a villain who recognizes Tokito, but Tokito doesn’t know him. Who is this powerful adversary?',
+        '2020-12-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 20',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'Their initial confrontation with Kokushibo, the most powerful of Muzan’s demons, has left Tokito severely wounded and Genya cut in half—but still alive! Can his regenerative power heal even this fatal wound? The Hashira Himejima and Sanemi square off with Kokushibo and unleash all the skill they have against him. Himejima is blind, but if he can see into the Transparent World he might have a chance. Who will survive this whirlwind of flashing blades?',
+        '2021-02-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 21',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'The Demon Slayers fight hard to get their blades closer to Muzan’s neck! To avenge her family, Kanao must continue to battle Doma head-on while Iguro and Kanroji find themselves slashing through the shifting rooms of Infinity Castle. Elsewhere, Tokito, Sanemi and Genya come face-to-face with a villain who recognizes Tokito, but Tokito doesn’t know him. Who is this powerful adversary?',
+        '2020-12-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 22',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'After centuries of preparation and training, the Demon Slayer Corps has come face-to-face with their nemesis, Muzan Kibutsuji. It is a desperate battle and several Demon Slayers have already been killed. Tanjiro himself has engaged Muzan, and, despite giving it everything he has, is taken out of the fight! Although severely injured and near death, he sees a vision of his ancestor that may hold the key to finally destroying Muzan! Can Tanjiro recover enough strength to fight Muzan to the finish?',
+        '2021-06-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        126,
+        'Demon Slayer, Vol. 23',
+        'Koyoharu Gotouge',
+        'Action, Drama, Fantasy',
+        'In an epic confrontation, Tanjiro and his fellow Demon Slayers have fought on through the night, suffering terrible losses against the King of Demons, Muzan Kibutsuji. Dawn is breaking soon, and if they can keep Muzan at bay just a little longer, it will be the end of the centuries-long struggle. But Muzan, who will stop at nothing to destroy the Demon Slayers, unleashes his most terrible powers. If he can’t defeat the Demon Slayers, he may be able to cause them to destroy themselves from within. All fates and destinies will be decided as the sun begins to rise…',
+        '2021-08-03',
         NULL,
         '.jpg',
         NULL
