@@ -290,7 +290,6 @@ VALUES (
         'Dark Fantasy, Supernatural Thriller',
         'Beneath the shadows of Tokyo lies a horde of terrifying creatures known as "ghouls". These malevolent beings survive by feeding on humans, attacking under the cover of darkness. The Commission of Counter Ghoul (CCG) was established to protect the people and eradicate the ghouls, but identifying them is a challenge, as they blend in with society by pretending to be human. Caught off-guard, Ken Kaneki - a university freshman - unwittingly becomes a part of the world of ghouls and humans when he discovers that his date is, in fact, a ghoul who wants to eat him.
 	Kaneki survives the near-fatal attack and undergoes surgery but finds out that he has become a half-ghoul. As his hunger for human flesh escalates and he struggles to fulfill it by conventional means, he befriends some friendly ghouls who run a coffee shop and help him adjust to his new life. However, his newfound peace is short-lived as Kaneki gets caught in the middle of a war between his friends and the CCGs forces, whilst ghouls from all over Tokyo show interest in him.',
-        -- synopsis
         '2011-09-08',
         '',
         NULL
@@ -310,7 +309,6 @@ VALUES (
         'Adventure, Fantasy Comedy, Martial Arts',
         'Despite Naruto Uzumakis persistent proclamation that he will someday hold the esteemed title of Hokage, bestowed only upon the greatest ninja in the Village Hidden in Leaves, his fellow villagers refuse to take him seriously. Since birth, they have ostracized and mocked him, not because of his playful nature, sharp tongue, or lack of skill in ninja techniques, but due to the presence of a demon living within him. Prior to his birth, a fearsome and lethal Nine-Tailed Fox had wreaked havoc on the village, prompting the Fourth Hokage to sacrifice himself to seal the demon inside the infant Naruto.
 When Naruto is subsequently appointed to Team 7, alongside new comrades Sasuke Uchiha and Sakura Haruno under the tutelage of veteran ninja Kakashi Hatake, he is forced to cooperate with others for the first time. Through rigorous training and taking on tough challenges, Naruto must grasp the value of teamwork and create his own path to be recognized as a full-fledged ninja by his village.',
-        -- synopsis
         '1999-09-21',
         '',
         NULL
@@ -331,7 +329,6 @@ VALUES (
         'A young man named Shinmen Takezou in 16th-century Japan is known for his aggressive nature and rough appearance. He and his friend, Matahachi Honiden, run away from their village seeking a grander life and join the Toyotomi army. However, their dreams of glory are crushed when the Toyotomi suffer a massive defeat at the Battle of Sekigahara, and they barely survive.
 	Separated from his friend, Shinmen returns home to inform the Honiden family of Matahachis survival but is mistaken for a murderer due to his violent past. He is captured, strung up on a tree, and left to die. A traveling monk, Takuan Soho, takes pity on him and gives him a new name, Musashi Miyamoto, to escape capture.
 	Vagabond retells the story of Musashi Miyamoto, a renowned swordsman in Japan who aspires to be "Invincible Under the Heavens." He grows from a swordsman with a one-track mind to a warrior who realizes the significance of close friends, self-reflection, and life itself.',
-        -- synopsis
         '1998-09-03',
         '',
         NULL
@@ -506,7 +503,7 @@ INSERT INTO manga (
     )
 VALUES (
         'Dr. STONE',
-        'Boichi',
+        'Riichiro Inagaki',
         'Action, Comedy, Science Fiction',
         'An enigmatic beam of light left humanity paralyzed and turned them to stone, leaving the planet desolate for centuries. However, greenery now dominates the landscape with sprawling forests and cities. Taiju Ooki is reanimated from stasis and reunites with his friend Senkuu, who seeks to investigate the root cause of the anomaly and restore the planets former splendor. While Taiju wants to save his lover, Senkuu is focused on the bigger picture.
 	They awaken Tsukasa Shishiou, a powerful figure, to help unravel the mysteries surrounding them. But they soon discover Tsukasa has his own motives. He sees the situation as a chance to rid the world of the chaos caused by modern technology and start anew. However, this clashes with Senkuus dedication to science, leading to an irreconcilable conflict between the two.',
@@ -565,7 +562,7 @@ VALUES (
         'Takehiko Inoue',
         'Comedy, Coming-of-age, Sports',
         'Hanamichi Sakuragi, a tall, boisterous teenager with flame-red hair and physical strength beyond his years, is eager to put an end to his rejection streak of 50 and finally score a girlfriend as he begins his first year of Shohoku High. However, his reputation for delinquency and destructiveness precedes him, and most of his fellow students subsequently avoid him like the plague. As his first day of school ends, he is left with two strong thoughts: "I hate basketball" and "I need a girlfriend."
-	Haruko Akagi, ignorant of Hanamichis history of misbehavior, notices his immense height and unwittingly approaches him, asking whether or not he likes basketball. Overcome by the fact that a girl is speaking to him, the red-haired giant blurts out a yes despite his true feelings. At the gym, Haruko asks if he can do a slam dunk. Though a complete novice, Hanamachi palms the ball and makes the leap...but overshoots, slamming his head into the backboard. Amazed by his near-inhuman physical abilities, Haruko quickly notifies the schools basketball captain of his feat. With this, Hanamichi is unexpectedly thrust into a world of competition for a girl he barely knows, but he soon discovers that there is perhaps more to basketball than he once thought.',
+		Haruko Akagi, ignorant of Hanamichis history of misbehavior, notices his immense height and unwittingly approaches him, asking whether or not he likes basketball. Overcome by the fact that a girl is speaking to him, the red-haired giant blurts out a yes despite his true feelings. At the gym, Haruko asks if he can do a slam dunk. Though a complete novice, Hanamachi palms the ball and makes the leap...but overshoots, slamming his head into the backboard. Amazed by his near-inhuman physical abilities, Haruko quickly notifies the schools basketball captain of his feat. With this, Hanamichi is unexpectedly thrust into a world of competition for a girl he barely knows, but he soon discovers that there is perhaps more to basketball than he once thought.',
         '1990-09-18',
         '',
         NULL
@@ -605,7 +602,7 @@ VALUES (
         'One Piece Vol. 1: Romance Dawn',
         'Eiichiro Oda',
         'Adventure, Fantasy, Action',
-        '"As a child, Monkey D. Luffy was inspired to become a pirate by listening to the tales of the buccaneer "Red-Haired" Shanks. But his life changed when Luffy accidentally ate the Gum-Gum Devil Fruit and gained the power to stretch like rubber ... at the cost of never being able to swim again! Years later, still vowing to become the king of the pirates, Luffy sets out on his adventure ... one guy alone in a rowboat, in search of the legendary "One Piece," said to be the greatest treasure in the world ..."',
+        'As a child, Monkey D. Luffy was inspired to become a pirate by listening to the tales of the buccaneer "Red-Haired" Shanks. But his life changed when Luffy accidentally ate the Gum-Gum Devil Fruit and gained the power to stretch like rubber...at the cost of never being able to swim again! Years later, still vowing to become the king of the pirates, Luffy sets out on his adventure...one guy alone in a rowboat, in search of the legendary "One Piece," said to be the greatest treasure in the world...',
         '2003-09-02',
         NULL,
         '.jpg',
@@ -627,7 +624,7 @@ VALUES (
         'One Piece Vol. 2: Buggy the Clown',
         'Eiichiro Oda',
         'Adventure, Fantasy, Action',
-        'As a kid, Monkey D. Luffy vowed to become King of the Pirates and find the legendary treasure called the "One Piece." The enchanted Gum-Gum Fruit has given Luffy the power to stretch like rubber--and his new crewmate, the infamous pirate hunter Roronoa Zolo, strikes fear into the hearts of other buccaneers! But what chance does one rubber guy stand against Nami, a thief so tough she specializes in robbing pirates...or Captain Buggy, a fiendish pirate lord whose weird, clownish appearance conceals even weirder powers? Its pirate vs. pirate in the second swashbuckling volume of One Piece!',
+        'As a kid, Monkey D. Luffy vowed to become King of the Pirates and find the legendary treasure called the "One Piece." The enchanted Gum-Gum Fruit has given Luffy the power to stretch like rubber--and his new crewmate, the infamous pirate hunter Roronoa Zolo, strikes fear into the hearts of other buccaneers! But what chance does one rubber guy stand against Nami, a thief so tough she specializes in robbing pirates...or Captain Buggy, a fiendish pirate lord whose weird, clownish appearance conceals even weirder powers? It''s pirate vs. pirate in the second swashbuckling volume of One Piece!',
         '2003-12-16',
         NULL,
         '.jpg',
@@ -649,11 +646,7 @@ VALUES (
         'One Piece Vol. 3: Volume 3',
         'Eiichiro Oda',
         'Adventure, Fantasy, Action',
-        'Join Monkey D. Luffy and his swashbuckling crew in their search for the ultimate treasure, One Piece!
-	
-	As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the “One Piece,” said to be the greatest treasure in the world...
-	
-	Sure, lots of people say they want to be the King of the Pirates, but how many have the guts to do what it takes? When Monkey D. Luffy first set out to sea in a leaky rowboat, he had no idea what might lie over the horizon. Now he''s got a crew sort ofin the form of swordsman Roronoa Zolo and treasure-hunting thief Nami. If he wants to prove himself on the high seas, L...',
+        'Sure, lots of people say they want to be the King of the Pirates, but how many have the guts to do what it takes? When Monkey D. Luffy first set out to sea in a leaky rowboat, he had no idea what might lie over the horizon. Now he''s got a crew--sort of--in the form of swordsman Roronoa Zolo and treasure-hunting thief Nami. If he wants to prove himself on the high seas, Luffy will have to defeat the weird pirate lord Buggy the Clown. He''ll have to find a map to the Grand Line, the sea route where the toughest pirates sail. And he''ll have to face the Dread Captain Usopp, who claims to be a notorious pirate captain...but frankly, Usopp says a lot of things...',
         '2004-06-08',
         NULL,
         '.jpg',
@@ -676,8 +669,7 @@ VALUES (
         'Eiichiro Oda',
         'Adventure, Fantasy, Action',
         'Captain Kuro of the Black Cat Pirates was the most feared evil genius on the high seas...until he vanished. Most people believe he''s dead, but only his crew knows the truth: Captain Kuro has been lying low in a small seaside village, posing as a mild-mannered butler until the time for pillage is just right. Now that time has come, and the ruthless Black Cat Pirates are about to attack...
-	
-	Unless, of course, Monkey D.Luffy can stop them! All Luffy has on his side are his sword-wielding first mate, Zolo; his thieving navigator, Nami; Usopp, a local kid with a knack for telling lies; and his own bizarre rubber-limbed powers. If these four amateur pirates want to stop the entire Black Cat crew, they''ll have to come up with a pretty slick plan...',
+		Unless, of course, Monkey D.Luffy can stop them! All Luffy has on his side are his sword-wielding first mate, Zolo; his thieving navigator, Nami; Usopp, a local kid with a knack for telling lies; and his own bizarre rubber-limbed powers. If these four amateur pirates want to stop the entire Black Cat crew, they''ll have to come up with a pretty slick plan...',
         '2004-08-17',
         NULL,
         '.jpg',
@@ -700,8 +692,7 @@ VALUES (
         'Eiichiro Oda',
         'Adventure, Fantasy, Action',
         'Once upon a time, Usopp was just a local boy with a talent for tall tales. Everyone in his little seaside village knew him as the joker who claimed to be a pirate captain and woke people up in the mornings by shouting "Pirates are coming!" But then real pirates landed on the beach...
-
-	Now Usopp''s village is under attack by the Black Cat Pirates, one of the most legendary and feared crews on the high seas. And three young would-be pirates have joined him in defending the village: Nami the thief, Zolo the swordsman, and Luffy, the straw-hatted wannabe pirate with incredible rubber powers. Usopp is about to find out how an imaginary pirate stands up to the real thing... and what it means to be a real pirate. His neighbors would never believe it in a million years...',
+		Now Usopp''s village is under attack by the Black Cat Pirates, one of the most legendary and feared crews on the high seas. And three young would-be pirates have joined him in defending the village: Nami the thief, Zolo the swordsman, and Luffy, the straw-hatted wannabe pirate with incredible rubber powers. Usopp is about to find out how an imaginary pirate stands up to the real thing... and what it means to be a real pirate. His neighbors would never believe it in a million years...',
         '2004-11-17',
         NULL,
         '.jpg',
@@ -724,8 +715,7 @@ VALUES (
         'Eiichiro Oda',
         'Adventure, Fantasy, Action',
         'Luffy''s pirates thought they were just stopping in for a quick bite...but now Luffy''s been made a busboy on Baratie, the oceangoing restaurant, and it turns out some of the worst-mannered pirates on the Grand Line are just dying for a meal.
-
-	Always one to look on the bright side, Luffy sets his sights on Sanji, the smart-talking, skirt-chasing assistant chef on the Baratie, as the Merry Go''s new cook. But it''ll take more than a vicious pirate battle and a little sweet talking from Nami to convince him to leave the Baratie and join Luffy''s team. His oath to feed any and all pirates in need keeps getting in the way. The question is: what do you do when the very same pirates you just fed now want to serve you up for dinner?',
+		Always one to look on the bright side, Luffy sets his sights on Sanji, the smart-talking, skirt-chasing assistant chef on the Baratie, as the Merry Go''s new cook. But it''ll take more than a vicious pirate battle and a little sweet talking from Nami to convince him to leave the Baratie and join Luffy''s team. His oath to feed any and all pirates in need keeps getting in the way. The question is: what do you do when the very same pirates you just fed now want to serve you up for dinner?',
         '2005-03-01',
         NULL,
         '.jpg',
@@ -14482,6 +14472,2889 @@ VALUES (
 	How can a real person become nothing more than fiction? By eliminating everyone who has ever known them, everyone who has ever known of their past—by becoming the only one in the world who knows of their existence.
 	One man attempted to do this, trying to commit the perfect suicide. But he failed to wipe out all traces of his former life, and in this failure, he became the nameless Monster.',
         '2016-07-19',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 1: Hinata and Kageyama',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'After losing his first and last volleyball match against Tobio Kageyama, “the King of the Court,” Shoyo Hinata swears to become his rival after graduating middle school. But what happens when the guy he wants to defeat ends up being his teammate?!',
+        '2016-07-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 2: The View from the Top',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'After proving themselves to be the ultimate combination in their practice match against Kei Tsukishima, Kageyama and Hinata are finally allowed to join the club! Hinata’s true power—to perfectly time his spikes with his eyes closed—is awakened, and nothing can seem to stop this crazy setter-spiker duo. Now their skills are about to be put to the test at a practice game against one of Kageyama’s former teammates from middle school, Tohru Oikawa.',
+        '2016-08-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 3: Go, Team Karasuno!',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Karasuno has successfully defeated Tohru Oikawa and Aoba Johsai in their practice match, but the team’s future doesn’t look so bright. The match uncovered serious holes in Karasuno’s defense, which would be fatal in a real game! What they need is a defense expert, a libero, to cover their holes for them. It turns out Karasuno does have a libero named Yu Nishinoya, but he was suspended for one week for violent behavior! And he’s even shorter than Hinata!',
+        '2016-09-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 4: Rivals!',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The training camp kicks off with a bang! Hinata and his teammates train their hearts out in preparation for the practice game against Nekoma, but they’ll need to polish their receiving skills if they want to win. After all their hard work, the moment they’ve all been waiting for finally arrives—the revival of the long-standing rivalry between the Cats and the Crows! And Nekoma’s starting setter looks vaguely familiar…',
+        '2016-10-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 5: Inter-High Begins!',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'After Karasuno loses all of their practice games against Nekoma, the cracks in Karasuno’s teamwork are more apparent than ever! With Inter-High qualifiers looming over them, Hinata, Kageyama and the rest of the team will have to work hard to be able to stand a chance. But with two of the top four schools in their qualifier block, Karasuno’s chances look slim. How will they overcome this challenge when just thinking about their second opponent, Date Tech, makes Karasuno’s ace, Asahi Azumane, tremble in fear?',
+        '2011-11-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 6: Setter Battle!',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'After having overcome the Iron Wall of Date Tech, it’s finally time for Karasuno to have their rematch with Aoba Johsai! Kageyama and Karasuno claimed victory in the practice match, but how will they fare in a real game? Tensions run high when Tohru Oikawa gears up to crush Kageyama once and for all.',
+        '2016-12-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 7: Evolution',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The Inter-High match between Karasuno and Aoba Johsai continues. Star setter Tohru Oikawa has figured out the secret behind Kageyama and Hinata’s quick sets and has them on the ropes! When Kageyama loses his cool, he ends up getting benched and is subbed out by none other than third year Koushi Sugawara! Will Karasuno’s new approach be enough for them to seize control of the game and win?',
+        '2017-01-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 8: Former Lonely Tyrant',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The Inter-High match between Karasuno and Aoba Johsai continues. Karasuno has dragged the game into a third set and is struggling to keep up their momentum. In a desperate move, Coach Ukai decides to bring out Tadashi Yamaguchi as a pinch server! Could this be the push Karasuno needs to keep the team’s hopes alive and beat Aoba Johsai?',
+        '2017-02-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 9: Desire',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Motivated by their heartbreaking loss to Aoba Johsai, Karasuno now works towards a new goal—the Spring Tournament! The team gears up for a trip to Tokyo for a training camp with some of the top teams in Tokyo, including Nekoma, but there’s something they need to do first…pass their finals! Hinata, Kageyama, Nishinoya and Tanaka are all at risk of not being allowed to go. What are they going to do?!',
+        '2017-03-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 10: Moonrise',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Hinata boldly declares that he won’t close his eyes for the freak quick anymore, but Kageyama isn’t having any of it. The two of them fight, setting the entire team back in the practice game. Now, having come face-to-face with how much better all the Tokyo teams are than them, Karasuno will either step up their game and evolve into a new team or crumble under the pressure.',
+        '2017-04-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 11: Above',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The Tokyo training camp is halfway done, and Karasuno is starting to see some results from all their extra practice. The new version of the Freak Quick just isn’t working out, however. Looking for new ways to fight in the air, Hinata goes to Fukurodani’s ace, Kotaro Bokuto, for some help.',
+        '2017-05-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 12: The Tournament Begins!',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Thanks to their practice games with Tokyo’s powerhouse teams, Karasuno now has a whole new arsenal of weapons at their disposal. Hinata and Kageyama’s new quick set is also starting to come together! The Spring Tournament preliminaries are about to begin, and Karasuno starts their first official game with the hopes of turning all their frustrations and losses into victories!',
+        '2017-06-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 13: Playground',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Karasuno fights their way through the preliminaries and wins, earning them a spot in the October qualifier rounds of the Spring Tournament. Their first opponent is a team of partyers from Johzenji whose motto is “Play hard”! They are a highly unorthodox team that improvises crazy attacks on the fly, leaving Karasuno baffled about how to counter them!',
+        '2017-07-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 14: Quitter''s Battle',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'It’s the middle of the quarterfinal round of the Spring Tournament Qualifiers, and Karasuno’s captain, Daichi Sawamura, is injured! With their most reliable player out of the game, the only one who can replace him is…Chikara Ennoshita?! This volume also includes the bonus one-shot chapter “Nisekyu!!”—a collaboration with the author of Nisekoi!',
+        '2017-08-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 15: Destroyer',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Thanks to Ennoshita’s efforts, Karasuno defeats Wakutani Minami and advances to the semifinals of the Miyagi Prefecture qualifier tournament. Their next opponent will be whoever wins the Aoba Johsai vs. Date Tech game! Will it be Bluecastle, led by the prefecture’s number one setter, Tohru Oikawa? Or will it be Date Tech and their newly rebuilt Iron Wall?',
+        '2017-09-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 16: Ex-Quitter''s Battle',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'It’s Karasuno vs. Aoba Johsai for the Spring Tournament qualifier semifinals, and Aoba Johsai has the momentum at the end of the second set. Yamaguchi is sent out as a pinch server to turn the game around. Can he overcome the painful memories of his past failures and close out the set for Karasuno?!',
+        '2017-10-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 17: Talent and Instinct',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'It’s the final set of the Spring Tournament qualifier semifinals, and Aoba Johsai has game point! With their backs against the wall yet again, Karasuno digs deep and throws their greatest efforts into one final rally. Will they be able to take the rally and overcome the Great King?!',
+        '2017-11-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 18: Hope Is a Waxing Moon',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Karasuno finally defeats their archnemesis Aoba Johsai and advances to the finals to face off against the perennial champions Shiratorizawa! The sheer power of super ace Ushijima has them on their heels, but Nishinoya’s determination gives Karasuno a glimmer of hope. Can Kurasano pull it together and put Shiratorizawa on the defensive?',
+        '2017-12-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 19: Moon''s Halo',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The second set of the Miyagi Prefecture qualifier tournament continues as Tsukishima and Nishinoya lead the defense against Shiratorizawa! The game heats up in a tense back-and-forth—both teams refusing to give way to the other. Which team will manage to get a break point and pull away from the stalemate first?!',
+        '2018-01-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 20: Particular',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The fourth set of the Miyagi Prefecture qualifier round finals is quite the nail-biter! Karasuno’s back is against the wall, and there’s no room left for error. Their middle blockers continue to give it all they’ve got as the tense back-and-forth continues, but towards the end of the set, Kageyama starts looking a little off…! With loss looming overhead, can Karasuno pull itself back together and win the game?!',
+        '2018-02-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 21: A Battle of Concepts',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The fifth set of the Miyagi Prefecture qualifier round finals continues. With Tsukishima out of the game, Karasuno’s defense starts to fall apart. However, the team’s determined to keep it together. With both opponents physically and mentally exhausted, which one will prevail and move on to nationals?',
+        '2018-03-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 22: Land vs. Air',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The semifinals of the Tokyo Area Qualifiers for the Spring Tournament have begun! It’s Nekoma vs. Fukurodani in a win-and-you’re-in match! Fukurodani’s ace, Bokuto, is in top form as he goes head-to-head with Nekoma’s defensive master, Yaku. Will the Cats be able to take down the Owls?!',
+        '2009-04-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 23: The Ball''s Path',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Nekoma’s defensive ace, Yaku, is removed from the court with an injury, leaving the whole team grasping at straws! Even with Nohebi stubbornly picking away at the hole Yaku left behind, Nekoma’s captain, Kuroo, continues to insist they have a chance at winning. Who will grab the last slot in the Spring Tournament? Will it be the Cats or the Snakes?!',
+        '2018-05-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 24: First Snow',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Karasuno has qualified for the Spring Tournament! The team buckles down to practice harder than ever, but their adviser, Takeda, immediately rushes in to announce that Kageyama has been invited to participate in the All-Japan Under 19 Youth Training Camp, while Tsukishima has been invited to a prefectural rookie training camp. Overflowing with jealousy at the unparalleled opportunities presented to his peers, Hinata takes it upon himself to get in on the action and crashes Tsukishima’s training camp.',
+        '2018-06-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 25: Return of the King',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Hinata may not have been allowed to participate in the Miyagi Prefecture Rookie Camp, but he’s determined to learn something from watching on the sidelines as a ball boy! Meanwhile, thanks to the other players at the All-Japan Youth Camp, Kageyama is starting to worry about how he’s interacting with his teammates! Then, with the Spring Tournament looming ever closer, Date Tech arrives at Karasuno for a practice game!',
+        '2018-07-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 26: Battle Lines',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The practice game with Date Tech continues, and Karasuno clumsily dances around their new techniques in an attempt to break through the Iron Wall. But will any of these techniques work when even the Freak Quick can’t? Then, time passes, the new year rolls around and the Spring Tournament begins!',
+        '2018-08-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 27: An Opportunity Accepted',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Round one of the Spring Tournament begins! Karasuno faces off against Tsubakihara Academy, a team that’s come to nationals for the second year in a row. Mistakes and problems pile up as the huge gymnasium begins to mess with Karasuno’s ability to navigate the court. Kageyama begins to acclimate to the new environment, but the Tsubakihara players aren’t pushovers…and they have a secret weapon!',
+        '2018-09-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 28: Day 2',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Karasuno wins their first match of the Spring Tournament! Hinata goes to watch Fukurodani and Nekoma play their games and runs into the other Little Giant from the All-Japan Youth Camp—Kamomedai High’s Korai Hoshiumi! Then the second day of the tournament begins, and the seeded teams join the fray!',
+        '2018-10-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 29: Found',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The game with Inarizaki heats up as Saeko Tanaka and her taiko drum crew arrive to cheer on Karasuno! The nation’s best setter, Atsumu Miya, has even Nishinoya wincing when he’s up to serve, and the Miya twins’ version of the Freak Quick puts Hinata and Kageyama’s to shame! Does Karasuno have any hope of beating this powerhouse and tournament favorite?!',
+        '2018-11-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 30: Broken Heart',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The Inarizaki vs. Karasuno game continues! With their own Freak Quick and on-the-fly plays, the Miya twins and Inarizaki make it clear that they are, in fact, the greatest contenders in the tournament. Meanwhile, Nekoma struggles through their own game against Sarukawa Tech. Will Nekoma and Karasuno make it through their games and keep the dream of the dumpster battle alive?',
+        '2019-01-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 31: Hero',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Inarizaki’s Atsumu Miya has found a target to pick on, and he’s racking up service aces off of…Nishinoya?! Even though Karasuno is falling deeper and deeper into a hole during the second set, it’s still slowly chipping away at Inarizaki’s momentum. Will Karasuno manage to turn the tables and keep the dream of the dumpster battle alive?',
+        '2019-03-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 32: Pitons',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Galvanized by Atsumu Miya’s selfless setting, Inarizaki gets back into a groove! But right when the Miya Twins think they’ve got Karasuno dead to rights, their attack is stopped by the last person anyone expected!',
+        '2019-05-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 33: Monsters'' Ball',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The final points between Karasuno and Inarizaki are tossed back and forth as both teams struggle to finish the other off and declare victory. But with time running out, will Karasuno be able to win the final set, or will Inarizaki send them packing?',
+        '2019-07-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 34: Cats'' Claws',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'The long-awaited Dumpster Battle begins! Nekoma, known for its defense, shocks everyone by going with aggressive synchro attacks! Meanwhile, Tsukishima watches blocking master Kuroo effectively curb Karasuno’s assault and declares he can’t outdo him…at least, not on his own!',
+        '2019-09-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 35: Birdcage',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Day 3 of the Spring Tournament gets off to a calamitous start when Karasuno makes a critical mistake and loses the first set to Nekoma! In the second set, Karasuno tenaciously attacks while Nekoma pushes through the long and grueling rallies. Karasuno manages to build a slight lead, but Kenma’s plan slowly takes effect, and Hinata finds that he’s constantly out of position to attack.',
+        '2019-11-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 36: I Win',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Kenma Kozume has tried to keep Kageyama and Hinata contained in a birdcage, but they finally break free with a bold four set! Now that Hinata has added height to his arsenal, Nekoma brings out their own rookie tandem of giants—Lev Haiba and Sou Inuoka—to stop him! The Dumpster Battle dives into the final, climactic set… Who will come out on top, Hinata or Kozume?!',
+        '2020-01-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 37: The Party''s Over',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Kenma Kozume gives his all rally after rally, wishing that the game would go on forever. But unfortunately, the longtime dream of Nekoma and Karasuno’s Dumpster Battle on the national stage must come to an end. Who will win? Meanwhile, Kotaro Bokuto is getting hyped up for his next game against one of the top three aces in the nation, Kiryu!',
+        '2020-03-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 38: Task Focus',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'It’s Bokuto versus Kiryu—two of the top hitters in the nation—in the quarterfinals of the Spring Tournament! Bokuto is playing better than ever, but Akaashi, lured into making a handful of critical mistakes, gets benched. Meanwhile, as Hinata prepares for his next game, he runs into the last person in the world he ever expected to meet!',
+        '2020-05-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 39: Little Giants',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'It’s the Spring Tournament quarterfinals, and the two smallest hitters—Hinata and Hoshiumi—are already making the sparks fly! Kamomedai’s consistent and systematic blocking strategies have Hinata stymied, while Tsukishima’s cold and logical decision-making has Hoshiumi stuffed! It isn’t long before the game turns into a vicious back-and-forth battle between offense and defense!',
+        '2020-07-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 40: Affirmation',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'With the game between Kamomedai and Karasuno seesawing back and forth, Azumane is left feeling guilty and useless with all his blocked shots. How will he get past Hirugami, who has learned how to shrug off the pressure and stay calm no matter what? Karasuno’s ace comes to a quiet realization and finally awakens to his true strength!',
+        '2020-09-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 41: The Little Giant vs....',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'It’s the second game of day 3, the roughest part of the Spring Tournament schedule. Even though Karasuno has run away with set 2, Kamomedai’s focused, disciplined blocking doesn’t budge! Undeterred, Hinata keeps searching for new ways to get over that wall. But after all his efforts, disaster strikes!',
+        '2020-11-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 42: Becoming',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Hinata is removed from the game with a fever, leaving Karasuno to battle it out with Kamomedai in the final set without their biggest scorer! Distraught at not being able to be there for his teammates, Hinata watches the rest of the game via broadcast. What does he see from the outside of the court? The Spring Tournament arc comes to an end!',
+        '2021-01-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 43: The Final Boss',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'After graduating high school, Hinata books it all the way to Brazil to learn how to play beach volleyball and improve his control and strength. While there, his efforts earn him the moniker “Ninja Shoyo,” and one day he’s approached by another player named Heitor, who is desperate to win his next match and keep his sponsors. Will Hinata’s skills be enough to help his new partner?',
+        '2021-03-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 44: The Greatest Opponent',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'Hinata and Kageyama finally meet again, this time in the V.League. Even amid the high-level plays between the top-tier Adlers and Black Jackals, Hinata shows off all that he can do and makes big waves on the court! Once again facing Hinata as an opponent, Kageyama watches him with growing excitement as he navigates the court.',
+        '2021-05-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        120,
+        'Haikyu!!, Vol. 45: Challengers',
+        'Haruichi Furudate',
+        'Comedy, Coming-of-age, Sports',
+        'All the players on the court give everything they’ve got to the game. The Black Jackals vs. Adlers match finally comes to a conclusion! Can Hinata dig one of Ushijima’s nastiest spikes? What of his competition with Kageyama?! This monumental masterpiece of a volleyball manga comes thundering to a close!',
+        '2021-08-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 1: The Boy''s Vow',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'Young Asta was born with no magic ability in a world where magic is everything. In order to prove his strength and keep a promise with his friend, Asta dreams of becoming the greatest mage in the land, the Wizard King!',
+        '2016-06-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 2: Those Who Protect',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'On the orders of the Wizard King, Asta and his allies head to a mysterious dungeon to retrieve a powerful relic. When mages from a rival country show up, however, this mission turns into an all-out battle. Can Asta lead his team to the win?',
+        '2016-08-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 3: Assembly at the Royal Capital',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'Asta and his teammates were ready for trouble when they were sent into a magical dungeon full of traps, but going up against the Diamond Kingdom may be too much for them to handle. Even Yuno couldn’t stand up to Mars and his mineral magic—does Asta have a chance...?!',
+        '2016-10-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 4: The Crimson Lion King',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'Complete chaos has broken out as the Clover Kingdom capital comes under attack by a group of mysterious terrorists. Asta and the other Magic Knights join the fight in order to protect the innocent civilians, but what exactly are the terrorists after?',
+        '2016-12-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 5: Light',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'The mysterious terrorist group calling itself the Eye of the Midnight Sun has been repelled from the Clover Kingdom, but the damage done is great. One of the Magic Knight captains has been gravely injured and Asta''s been kidnapped. How will the Wizard King respond...?',
+        '2017-02-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 6: The Man Who Cuts Death',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'Asta’s vacation is anything but rest and relaxation when children start disappearing all around him. But in order to take down the kidnappers, Asta will have to team up with Gauche, a mage who hates his guts!',
+        '2017-04-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 7: A Meeting of the Magic Knight Captains',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'After the battle with the Eye of the Midnight Sun, the Wizard King suspects that there might be a traitor among the Magic Knights. But who is it, and how can Asta help expose the crooked knight?',
+        '2017-06-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 8: Despair vs. Hope',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'As Asta and the Black Bulls continue their search for the magic stone in the Underwater temple, they are blindsided by Vetto of the Eye of the Midnight Sun. Can the rowdy Black Bulls work together to take down this fearsome foe?',
+        '2017-08-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 9: The Strongest Squad',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'With the battle for the water temple finally over, the Black Bulls return home to the Clover Kingdom as heroes. But more trouble is on the horizon as the Diamond Kingdom launches an invasion! Can Yuno and the Golden Dawn repel the invading mages?',
+        '2017-11-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 10: Battlefield Decision',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'With Asta''s arms damaged beyond repair, the other members of the Black Bulls search for ways to cure him. The powerful magic in the Forest of Witches may offer a ray of hope, but what will Asta have to give up in order to receive the cure...?',
+        '2018-02-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 11: It''s Nothing',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'Asta and friends find themselves facing off against both the Diamond Kingdom and the Eye of the Midnight Sun. Can they defeat both forces and save the Forest of Witches? Perhaps an old enemy will help turn the tide of the battle!',
+        '2018-05-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 12: The Briar Maiden''s Melancholy',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'After a successful trip to the Forest of Witches, Asta and friends receive some well-deserved time off. But when the Magic Knights assemble in the capital for a special festival, a new adventure awaits Asta and Yuno!',
+        '2018-08-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 13: Royal Knights Selection Exam',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'In order to form a new powerful team to take down the nefarious Eye of the Midnight Sun, the Clover Kingdom commences the Royal Knights exam. But mages will need to compete as teams and Asta’s been assigned a teammate who seems impossible to work with!',
+        '2018-11-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 14: Gold and Black Sparks',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'Asta and his teammates move on to the second round of the Royal Knights Selection Test, but have they finally met their match? They''ll have to go all-out if they hope to beat teams made up of some of the strongest Magic Knights in the Clover Kingdom!',
+        '2019-02-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 15: The Victors',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'As the Royal Knights selection test enters its final stage, a surprising team is still in contention! Can Asta or Yuno take the crown? And after the test is over, the real battle begins when the members of the Royal Knights are decided! What will be their first mission…?',
+        '2019-05-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 16: An End and a Beginning',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'Asta and Yuno have been selected as members of the Royal Knights and begin their first mission—to storm the base of the Eye of the Midnight Sun! Meanwhile, the Black Bulls’s base is also under attack. Can the remaining members protect their home? And who''s this brand-new guy who can control the base itself?!',
+        '2019-07-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 17: Fall, or Save the Kingdom',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'With the elves having taken control of many of their allies, Asta and the Royal Knights are in big trouble. Can Mereoleona lead the remaining knights to victory? And where exactly does Yuno stand in this battle?!',
+        '2019-09-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 18: The Black Bulls Charge!!!',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'As Magna and Vanessa struggle against Luck, Asta arrives to help out just in the nick of time. Can the three of them return their friend to his old self? Meanwhile, the Black Bulls base is completely destroyed! Good thing they have a member who excels at putting things back together.',
+        '2019-11-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 19: Siblings',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'With Langris and the other elves from the Golden Dawn assembling in the royal palace, it will be up to Yami and Finral to stop them. And as the battle rages on, Noelle will need to get over her trauma if she hopes to protect those who are precious to her!',
+        '2020-01-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 20: Why I Lived This Long',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'The Black Bulls suddenly find themselves trapped in Dorothy''s magical dream world. With Dorothy having complete control over the space, escape seems impossible! Meanwhile, Asta has his hands full against powerful mirror magic wielded by a former ally!',
+        '2020-03-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 21: The Truth of 500 Years',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'With Asta and Yuno now in the Shadow Palace, the time has finally come to settle the grudge with the elves that has lasted hundreds of years. However, when the true dark force behind everything makes his appearance, the entire direction of the battle will shift dramatically!',
+        '2020-06-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 22: Dawn',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'With the help of the first Wizard King and the leader of the elves, Asta and Yuno now might have a chance against the Devil’s unlimited power. But in order to put an end to this long battle, the two young mages will have to show strength that they’ve never shown before!',
+        '2020-08-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 23: As Pitch Black as It Gets',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'With the devil finally defeated, the Magic Knights are working hard to rebuild the damage done to the Clover Kingdom. Unfortunately for Asta, all the blame is being pinned on him and he’s set to be executed. He’s in the most trouble he’s ever been in, but you never count out a Black Bull!',
+        '2020-11-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 24: The Beginning of Hope and Despair',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'After six months of training in the Heart Kingdom, Asta and his fellow magic knights are ready to show off their improvements. Will Asta’s muscles be enough when the devil-powered Spade Kingdom begins their invasion, or will he need some new tricks?',
+        '2021-01-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 25: Humans and Evil',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'The Spade Kingdom’s Dark Triad has launched an all-out attack on the Heart Kingdom and the Black Bulls. While Asta and company have gotten stronger, can they stand up to these new devil-possessed mages? This might be the perfect time for Yami to save the day!',
+        '2021-05-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 26: Black Oath',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'As Noelle and others are training in the Heart Kingdom, Dark Triad member Vanica launches an attack! The Clover magic knights will need to work as a team if they hope to take down Vanica and her devil, Megicula. Can Noelle protect the Heart Kingdom and take down the devil who killed her mother?!',
+        '2021-08-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 27: The Devil-Binding Ritual',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'Asta will need to get much more powerful if he ever hopes to defeat the demonic leaders of the Spade Kingdom. Things look bleak, but then a mysterious mage named Nacht appears—and he knows a few things about harnessing a devil''s power. Does Asta have what it takes to learn how to control his own devil powers and rescue Captain Yami?',
+        '2021-11-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 28: The Battle Begins',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'It’s the Dark Triad vs. the Resistance as the battle for the Spade Kingdom begins! To win it’s going to take the Clover Kingdom’s best—and for Asta and Yuno to surpass their limits like never before!',
+        '2022-02-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 29: A Night With No Morning',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'Having finally mastered Devil Union, Asta must head to the Spade Kingdom to help his friends. But he’s gonna need some help getting there. And will he be ready for the devilish terrors that await him?',
+        '2022-06-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 30: Glad Tidings',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'The battle against the Dark Triad intensifies as Magna and Noelle join the fray. They’ll need to use their most powerful spells to stand a chance against these vicious devil users. But is this fight just a prelude to even greater horrors…?',
+        '2022-09-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 31: Unyielding Right and Wrong',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'Noelle and her family have finally taken revenge against the devil who killed their mother, but they can’t celebrate just yet. One member of the Dark Triad remains, and it’ll be up to Yuno to put an end to this battle once and for all!',
+        '2022-12-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 32: Excuses',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'To save Yami, the Black Bulls storm their way into enemy territory. And with a powered-up Asta joining the fight, the battle may be going their way. But when the most powerful devil in the underworld finally makes his appeareance, the entire world may be on the verge of destruction!',
+        '2023-03-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 33: Final Declaration',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'In the battle for humanity, Yami, Nacht, and Yuno give it their all against the king of devils, but it may not be enough. It’ll be up to Asta and Leibe to surpass their limits together and finally avenge their mother!',
+        '2023-11-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 34: Watch the Night',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'As the Clover Kingdom reacts to the news of Asta’s apparent death, the young magicless knight awakens in the mysterious Land of the Sun. Can he survive the hard training there and gain a new power that can challenge Lucius?',
+        '2024-03-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        121,
+        'Black Clover, Vol. 35: Well Done',
+        'Yuuki Tabata',
+        'Action, Comedy, Fantasy',
+        'With Ichika and the others in trouble, Asta arrives to save the day. Has he mastered his new Zetten technique, and will it work against Lucius’s Paladins? Meanwhile, Lucius launches his final attack on the Clover Kingdom. Can the Magic Knights prevent the end of the world?',
+        '2024-07-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 1: Stone World',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'One fateful day, all of humanity was petrified by a blinding flash of light. After several millennia, high schooler Taiju awakens and finds himself lost in a world of statues. However, he’s not alone! His science-loving friend Senku’s been up and running for a few months and he''s got a grand plan in mind—to kickstart civilization with the power of science!',
+        '2018-09-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 2: Two Kingdoms of the Stone World',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Senku, Taiju and Yuzuriha are well on their way to crafting gunpowder when they spot smoke far off in the distance. Convinced that it’s a sign of other humans, Senku takes a huge risk by sending up a smoke signal of their own. Meanwhile, Tsukasa is determined to stop their progress on gunpowder, and his arrival on the scene could spell the end for our heroes!',
+        '2018-11-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 3: Where Two Million Years Have Gone',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Upon arriving at a primitive village, science fanatic Senku schemes to recruit the villagers to help him bring about a new civilization based on science! His first target is a young, inquisitive villager named Chrome, whom Senku wins over by defeating him in a battle of wits. Their first big task? To find a cure for Kohaku''s older sister and the village shamaness—Ruri!',
+        '2019-01-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 4: Senku''s Lab',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Senku and friends continue their quest to procure a sulfa drug panacea for Ruri, the village shamaness who is gravely ill! The toughest ingredient to obtain is sulfuric acid, the search for which will lead them on a death-defying journey! Meanwhile, the Grand Bout Martial Arts Tournament approaches, with the chief''s throne offered as a prize to the winner!',
+        '2019-03-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 5: Tale for the Ages',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'The Grand Bout Tournament to decide the village chief has begun! Standing in the way of Senku’s Kingdom of Science is the powerful warrior Magma, who''s facing Kinro in the opening match. Kinro''s bad eyesight gives him a decided disadvantage, but thanks to the power of science, a pair of glasses might just be the thing to tip the scales in his favor!',
+        '2019-05-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 6: Stone Wars',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Senku’s father, the astronaut Byakuya, returned to Earth shortly after humanity turned to stone. What did he leave behind for his son to discover thousands of years later?
+		In the meantime, Senku and the villagers have to contend with attackers from the Tsukasa Empire. The dire situation calls for drastic measures, so they start work on their strongest weapon yet...',
+        '2019-07-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 7: Voices From Here To Eternity',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Senku, Chrome and Magma go spelunking for a rare mineral, but can they survive the dangers of a real-life treasure dungeon and make it back alive? They have no choice if they want to create the greatest “weapon” of modern times—the cell phone!',
+        '2019-09-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 8: Hotline',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'In order to win the coming battle without shedding any blood, Senku and friends decide to infiltrate the Tsukasa Empire and install a secret hotline! But who will answer the first crucial phone call?! Meanwhile, the Kingdom of Science is hard at work on a steam engine for their motor vehicle! It’s time to bring the industrial revolution to the stone world!',
+        '2019-11-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 9: Final Battle',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'It’s the final showdown between the Kingdom of Science and the Tsukasa Empire! Senku and his allies are ready to steal back the miracle cave, but the entire operation hinges on the first 20 seconds of battle! Which will lead humanity into the future—science or strength? The fateful countdown starts now!',
+        '2020-01-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 10: Wings of Humanity',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'In light of Hyoga''s betrayal, Senku and Tsukasa vow to fight together, forming the ultimate tag team! Then, Senku and friends are breezing through more technological advancements in order to solve the mystery behind the petrification, but their impending voyage on the high seas will require a ship and a captain! It''s time to relive the age of exploration!',
+        '2020-03-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 11: First Contact',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'The advent of the hot-air balloon means Senku and friends can start making accurate maps. And with more allies than ever, the Kingdom of Science starts a food revolution to create tasty, long-lasting bread to feed everyone in the kingdom. Then, while testing their new motorboat in nearby waters, they intercept a cryptic message. Could there be others who survived the petrification?!',
+        '2020-05-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 12: The Secret Of Petrification',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'The Kingdom of Science is now in uncharted waters! Motivated to find out the meaning behind the cryptic message they intercepted, Senku and a select few prepare for a long overseas voyage. What they find on the first stop on their journey might provide a clue to the mysterious petrification that ended civilization!',
+        '2020-07-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 13: Science Wars',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Kohaku plans to fool the island''s ruler in order to infiltrate his harem and steal the petrification weapon, but first Senku needs to retrieve the mobile lab to give Kohaku a total scientific makeover. However, the island’s fiercest warriors have taken over their ship, so the Kingdom of Science might need a little help to pull off this heist!',
+        '2020-09-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 14: Medusa''s True Face',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'With a machine capable of producing unlimited revival fluid almost completed, Senku and friends will be ready to strike back against the Petrification Kingdom! But first they have to rescue their petrified friends! A drone would also come in handy, which means reviving the Kingdom of Science’s godly artisan, Kaseki! But before that, they’ll need to bring someone else back…',
+        '2020-11-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 15: The Strongest Weapon is...',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'While the Kingdom of Science is busy reviving people, Senku’s task force is putting together a plan to nab the petrification device. Once the equipment’s ready, it’ll be a three-way showdown between the Kingdom of Science, the Petrification Kingdom and the mighty warrior Moz! But Senku’s enemies are one step ahead with a scheme of their own…',
+        '2021-02-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 16: Medusa vs. Science',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'The battle between the Kingdom of Science and Petrification Kingdom is down to a mano a mano match between Senku and Ibara! With his petrified friends’ spirits supporting him, can Senku finally get his hands on the all-powerful petrification weapon?! Later, a shocking revelation about the mysterious “Why-Man” leads the Kingdom of Science on a new adventure!',
+        '2021-04-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 17: Pioneers of Earth',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'The Kingdom of Science is off on a high-seas voyage to the U.S.A. However, Senku and Ryusui are soon divided on how best to chart their course, leading to all-out war—in the form of a poker game! After the winner is determined, what awaits their crew on the large continent to the east?!',
+        '2021-07-06',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 18: Science is Elegant',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'It’s the Kingdom of Science versus the Kingdom of Science! This showdown between Senku and Dr. Xeno is a race to see which side can take down the enemy’s science leader first! Despite the revelation of Dr. Xeno’s unexpected history and connection with Senku, Stanley’s deadly sniper rifle is already aimed right at the Perseus!',
+        '2021-09-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 19: Corn City: Population One Million',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Hoping to capture Dr. Xeno, the Kingdom Science is hard at work formulating strategies. Meanwhile, the enemy is working on a secret weapon of their own! The impending science battle will be a heart-pounding fight for supremacy on land, sea, and air!',
+        '2021-11-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 20: Medusa Mechanism',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Senku and Dr. Xeno are the Stone World’s top two scientists, and now they’re teaming up in search of the origin of the petri-beam that zapped all of humanity. But the road to where it all started is proving to be a bumpy one! Can the crew traverse nature to make it deep into South America, all while dodging the ferociously dogged Stanley?',
+        '2022-02-01',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 21: Stone Sanctuary',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'The race across South America is on as the team dives into the Amazon rain forest, hoping to reach the source of petrification. When they arrive, Senku and friends discover a scene that’s so full of malice it’s sickening! Deeper into the Amazon—at the so-called Stone Sanctuary—the final battle against Stanley draws near!',
+        '2022-05-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 22: Our Stone World',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'It’s the final showdown against the unrelenting Stanley! The Kingdom of Science is losing the fight, but they do have one desperate strategy left—they plan to activate the Medusa device! As their casualties mount, will Senku and friends entrust their fate to the mechanism’s ominous light?!',
+        '2022-07-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 23: Future Engine',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Senku is back in action, and his revival leads to the Kingdom of Science’s triumphant return. However, the process has revealed a startling secret about the petrification phenomenon—one that represents a forbidden fruit for humanity! Meanwhile, the mission to reach the moon is ramping up into a project of global scale!',
+        '2022-10-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 24: Stone to Space',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Senku and company are determined to reach the moon, but first they face their greatest obstacle yet—building a computer! They need the help of a genius programmer named Sai, who just happens to be Ryusui’s older brother. As progress on the rocket continues, Senku shocks the Kingdom of Science when he reveals a grim truth about their mission…',
+        '2023-01-03',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 25: 0',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Hoping to get a lock on Why-Man’s position, the Kingdom of Science builds an imaging satellite. Despite repeated failures launching their rocket, Senku and Xeno are determined to make it succeed! Meanwhile, Chrome and Suika are hard at work on their secret project to ensure the safe return of everyone on the moon mission.',
+        '2023-04-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        122,
+        'Dr. STONE, Vol. 26: A Future To Get Excited About',
+        'Riichiro Inagaki',
+        'Action, Comedy, Science Fiction',
+        'Senku has reached that final frontier his own father once traversed—outer space! Unfortunately, the moon mission runs into a sudden, unexpected crisis. Who or what is Why-Man’s true identity? And what fate awaits humanity? The science-powered adventure comes to its dramatic conclusion!',
+        '2023-07-04',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 1',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'After a disastrous defeat at the 2018 World Cup, Japan''s team struggles to regroup. But what''s mising? An absolute ace striker. The Football Union is hell-bent on creating a striker who hungers for goals and thirsts for victory, so Blue Lock -- a rigorous training ground for 300 of Japan''s best and brightest youth players -- is created. To survive this battle royale, the last striker standing will have to out-muscle and out-ego everyone who stands in his way!',
+        '2021-03-16',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 2',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'Yoichi Isagi, one of three hundred high school soccer players is in Team Z--the lowest ranked group in the controversial training facility, Blue Lock, where the aim is to create Japan''s best striker. To survive their first round-robin tournament, Isagi''s Team Z will need to find a way to use their unique "weapons," while struggling through a clash of egos. But Isagi grapples to understand what his strength is as a striker...',
+        '2021-04-20',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 3',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'Savoring the sweet taste of victory against Team Y, Team Z is pumped to face their next opponent in the first selection round-robin tournament--Team W! But cracks begin to show within the shaky bonds of Team Z, and internal fears freeze players in their tracks on the field. In the face of Team W''s powerful aces, the Wanima twins, will Team Z be able to come together in time to escape defeat?',
+        '2021-05-18',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 4',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'It''s the final round of the first selection and Team Z needs to win against Team V--the undefeated team of Wing 5--to survive! A triple threat awaits Isagi, including prodigy Seishiro Nagi, who only started playing soccer six months ago. Moreover, Team Z is still one man down after Kuon''s brutal betrayal in the previous game. The odds are stacked against them as they enter the pitch, and Isagi and his teammates are becoming painfully aware of how weak they really are. In this end, is it all pointless? Or will desperation triumph over talent?',
+        '2021-06-15',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 5',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'In the face of Team V, Team Z has managed to catch up 3-3 with fifteen minutes remaining. Amid this tense environment, all the players seek their "awakening" that will take their skills to the next level... Will they manage to beat Team V and qualify for the next selection--or will they be stuck on the playing field with nowhere to go?',
+        '2021-07-20',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 6',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'After Isagi and the rest of Team Z clear the first selection round, they split up to face the second selection individually. Waiting beyond the first door is Blue Lock Man, a cutting-edge goalkeeping AI system. A new group of incredible strikers and shocking rules await Isagi in the second selection round...!!',
+        '2021-08-17',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 7',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'In the second selection''s rival battles -- where the winners can choose one player from the losing team -- Isagi and Nagi have just lost Bachira to Rin Itoshi and the other top strikers. Now they must prove the strength of their individual abilities in a fight against Shouei Barou, the top scoring player in Wing 5. If they lose, they''ll be at risk of disqualification... As Isagi takes the fight to King Barou, he''s aiming to end up on the side of the prodigies!',
+        '2021-09-21',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 8',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'The newly formed team of Isagi, Nagi, and Barou head to their next rival battle, where they face Kunigami, Chigiri, and Reo. Isagi knows their victory will depend on the team''s ability to form a "chemical reaction" with their play styles. Isagi and Nagi have a fluid synergy, but Barou seems to be chafing against his new teammates... Who will emerge victorious from the battle of egos?!',
+        '2021-10-19',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 9',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'Thanks to Barou''s awakening, Isagi''s team manages to defeat the trio of Kunigami, Chigiri, and Reo. And the one that Isagi chooses to steal is... The new four-man team sets out for a rematch against the Top Three and Bachira. Will the "monster" that fuels Isagi''s ego be enough to take down the prodigy striker Rin Itoshi?!',
+        '2021-11-16',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 10',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'The rematch against the Top Three requires all the players to use their "weapons" to the fullest. Isagi has made it his goal to defeat Rin Itoshi and steal back Bachira, but he once again finds himself outclassed by Rin in every area. Can Isagi find a way to devour Rin? And what does Bachira''s "monster" have to say about all this?!',
+        '2021-12-21',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 11',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'With seconds left on the clock, Isagi manages to weave a masterful play—until Rin Itoshi and what seems like a stroke of bad luck deal the definitive blow. But what role does luck really play in a soccer match? Ego is eager to impart his wisdom on the advancing players, with the unknowns of the Third Selection looming just ahead…',
+        '2022-01-18',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 12',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'After making it through the grueling Second Selection, Isagi and the remaining thirty-four strikers prepare for their next challenge, a match against the current U-20 Japan team. At stake: a chance to represent Japan on the world stage as part of the U-20 team. However, with only eleven spots available on the Blue Lock team, Isagi must first clear tryouts if he is to keep his dreams alive. Can he assert his place among the best of the best?!',
+        '2022-03-15',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 13',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'Thanks to a last-minute goal, Isagi manages to prove his worth and earn his teammates’ respect in the first match of tryouts. But more matches remain, and Isagi will need to master his new “reflexive thinking” ability to earn a place on the Blue Lock Eleven. The board is almost set... Prepare for the ultimate contest between the Blue Lock strikers’ “egoism” and the U-20 Japan team’s legendary defense!',
+        '2022-05-17',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 14',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'The curtain finally rises on the Blue Lock Eleven versus U-20 Japan game. Deprived of their wild-card striker, Shidou, the Blue Lock Eleven must find a way to break through the ironclad defense of the so-called "diamond generation." Individual battles play out across the field as the Itoshi brothers revisit old rivalries and Isagi goes head-to-head with a fellow "reflexive thinker" on the opposing team...',
+        '2022-07-19',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 15',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'Thanks to Rin Itoshi’s screamer and some solid defending in the dying minutes of the first half, the Blue Lock Eleven are up 2-1 against the U-20 Japan team. Morale is running low in the U-20 locker room, and things only get worse when Sae Itoshi threatens to leave. Just then, an ominous figure emerges from the wings... The demon striker Ryusei Shidou is finally loose and ready to run rampant!',
+        '2022-09-20',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 16',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'Thanks to Ryusei Shidou’s explosive entrance, the U-20 Japan team has seized the initiative in the second half. Just when things are looking dire for the Blue Lock Eleven, Ego produces his trump card, Shouei Barou. “King Barou” proceeds to rampage across the field, consuming friend and foe alike, but Rin and Isagi won’t settle for supporting roles. Let the clash of leading actors begin!',
+        '2022-11-15',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 17',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'The unbelievable match between Blue Lock and Japan''s U-20 team has astonished the audience as the players continue to exceed their own limits. As the rivalry between the Itoshi brothers grows ever deeper, Isagi, Nagi, Bachira, and the rest of the team continue to go after their own goals.',
+        '2023-01-17',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 18',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'After a disastrous defeat at the 2018 World Cup, Japan''s team struggles to regroup. But what''s missing? An absolute Ace Striker, who can guide them to the win. The Japan Football Union is hell-bent on creating a striker who hungers for goals and thirsts for victory, and who can be the decisive instrument in turning around a losing match...and to do so, they''ve gathered 300 of Japan''s best and brightest youth players. Who will emerge to lead the team...and will they be able to out-muscle and out-ego everyone who stands in their way?',
+        '2023-01-17',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 19',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'After a disastrous defeat at the 2018 World Cup, Japan’s team struggles to regroup. But what’s missing? An absolute Ace Striker, who can guide them to the win. The Japan Football Union is hell-bent on creating a striker who hungers for goals and thirsts for victory, and who can be the decisive instrument in turning around a losing match…and to do so, they’ve gathered 300 of Japan’s best and brightest youth players. Who will emerge to lead the team…and will they be able to out-muscle and out-ego everyone who stands in their way?',
+        '2023-05-16',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 20',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'After a disastrous defeat at the 2018 World Cup, Japan’s team struggles to regroup. But what’s missing? An absolute Ace Striker, who can guide them to the win. The Japan Football Union is hell-bent on creating a striker who hungers for goals and thirsts for victory, and who can be the decisive instrument in turning around a losing match…and to do so, they’ve gathered 300 of Japan’s best and brightest youth players. Who will emerge to lead the team…and will they be able to out-muscle and out-ego everyone who stands in their way?',
+        '2023-07-18',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 21',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'After a disastrous defeat at the 2018 World Cup, Japan’s team struggles to regroup. But what’s missing? An absolute Ace Striker, who can guide them to the win. The Japan Football Union is hell-bent on creating a striker who hungers for goals and thirsts for victory, and who can be the decisive instrument in turning around a losing match...and to do so, they’ve gathered 300 of Japan’s best and brightest youth players. Who will emerge to lead the team...and will they be able to out-muscle and out-ego everyone who stands in their way?',
+        '2023-09-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 22',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'After a disastrous defeat at the 2018 World Cup, Japan’s team struggles to regroup. But what’s missing? An absolute Ace Striker, who can guide them to the win. The Japan Football Union is hell-bent on creating a striker who hungers for goals and thirsts for victory, and who can be the decisive instrument in turning around a losing match…and to do so, they’ve gathered 300 of Japan’s best and brightest youth players. Who will emerge to lead the team…and will they be able to out-muscle and out-ego everyone who stands in their way?',
+        '2023-11-07',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 23',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'With a tied score, the third match of the Neo Egotist League, Germany vs. England, enters its endgame! Isagi sees through Chris’s decisive play and manages to set up a counterattack. But Yukimiya, determined not to lose to his fate, swoops in to steal the spotlight! As logic and idealism face off, Isagi tries to find a new way of thinking to defeat Kaiser… Can he awaken in a way nobody else could predict? And when the dust settles, who will emerge as the hero?!',
+        '2024-01-02',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 24',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        'Germany has defeated England thanks to Isagi and Yukimiya’s coordinated goal. Determined to score his own goal next time and defeat Kaiser, Isagi throws himself into special training to find a “100%” certain scoring method. Meanwhile, Hiori is lamenting the fact that he’s yet to make an appearance on the field. What’s the past he’s concealed in his heart, and how does he really feel about soccer…? As Germany prepares to face Shouei Barou and the Italian team, which eleven players will stand on the field?!',
+        '2024-03-05',
+        NULL,
+        '.jpg',
+        NULL
+    );
+INSERT INTO volume (
+        manga_id,
+        title,
+        author,
+        genre,
+        synopsis,
+        publish_Date,
+        status,
+        cover_image,
+        rating
+    )
+VALUES (
+        123,
+        'Blue Lock, Vol. 25',
+        'Muneyuki Kaneshiro',
+        'Action, Drama, Sports',
+        '',
+        '',
         NULL,
         '.jpg',
         NULL
