@@ -1,6 +1,62 @@
 ﻿USE MangaUnlimitedDB;
 GO
 
+-- Drop foreign key constraints first
+ALTER TABLE collection DROP CONSTRAINT IF EXISTS FK_collection_users;
+ALTER TABLE collection DROP CONSTRAINT IF EXISTS FK_collection_manga;
+
+ALTER TABLE volume_comments DROP CONSTRAINT IF EXISTS FK_volume_comments_volume;
+ALTER TABLE volume_comments DROP CONSTRAINT IF EXISTS FK_volume_comments_users;
+
+ALTER TABLE user_ratings_manga DROP CONSTRAINT IF EXISTS FK_user_ratings_manga_users;
+ALTER TABLE user_ratings_manga DROP CONSTRAINT IF EXISTS FK_user_ratings_manga_manga;
+
+ALTER TABLE user_ratings_volume DROP CONSTRAINT IF EXISTS FK_user_ratings_volume_users;
+ALTER TABLE user_ratings_volume DROP CONSTRAINT IF EXISTS FK_user_ratings_volume_volume;
+
+ALTER TABLE forum_post DROP CONSTRAINT IF EXISTS FK_forum_post_users;
+ALTER TABLE forum_comment DROP CONSTRAINT IF EXISTS FK_forum_comment_forum_post;
+ALTER TABLE forum_comment DROP CONSTRAINT IF EXISTS FK_forum_comment_users;
+GO
+
+-- Drop tables if they exist
+IF OBJECT_ID('forum_comment', 'U') IS NOT NULL
+    DROP TABLE forum_comment;
+GO
+
+IF OBJECT_ID('forum_post', 'U') IS NOT NULL
+    DROP TABLE forum_post;
+GO
+
+IF OBJECT_ID('volume_comments', 'U') IS NOT NULL
+    DROP TABLE volume_comments;
+GO
+
+IF OBJECT_ID('user_ratings_volume', 'U') IS NOT NULL
+    DROP TABLE user_ratings_volume;
+GO
+
+IF OBJECT_ID('user_ratings_manga', 'U') IS NOT NULL
+    DROP TABLE user_ratings_manga;
+GO
+
+IF OBJECT_ID('collection', 'U') IS NOT NULL
+    DROP TABLE collection;
+GO
+
+IF OBJECT_ID('users', 'U') IS NOT NULL
+    DROP TABLE users;
+GO
+
+IF OBJECT_ID('volume', 'U') IS NOT NULL
+    DROP TABLE volume;
+GO
+
+IF OBJECT_ID('manga', 'U') IS NOT NULL
+    DROP TABLE manga;
+GO
+
+-- Recreate tables
 CREATE TABLE manga (
     manga_id INT IDENTITY(100, 1) PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
@@ -87,6 +143,28 @@ CREATE TABLE forum_comment (
 );
 GO
 
+-- Drop existing views if they exist
+IF OBJECT_ID('UserTotalMangaCollected', 'V') IS NOT NULL
+    DROP VIEW UserTotalMangaCollected;
+GO
+
+IF OBJECT_ID('UserTotalVolumesCollected', 'V') IS NOT NULL
+    DROP VIEW UserTotalVolumesCollected;
+GO
+
+IF OBJECT_ID('UserTopGenre', 'V') IS NOT NULL
+    DROP VIEW UserTopGenre;
+GO
+
+IF OBJECT_ID('UserTopAuthor', 'V') IS NOT NULL
+    DROP VIEW UserTopAuthor;
+GO
+
+IF OBJECT_ID('UserStats', 'V') IS NOT NULL
+    DROP VIEW UserStats;
+GO
+
+-- Recreate views
 CREATE VIEW UserTotalMangaCollected AS
 SELECT 
     u.user_id,
@@ -108,47 +186,67 @@ SELECT
 FROM 
     users u
 LEFT JOIN 
-    volume v ON u.user_id = v.manga_id
+    collection c ON u.user_id = c.user_id
 LEFT JOIN 
-    collection c ON u.user_id = c.user_id AND c.manga_id = v.manga_id
+    volume v ON c.manga_id = v.manga_id
 GROUP BY 
     u.user_id, u.username;
 GO
 
 CREATE VIEW UserTopGenre AS
+WITH RankedGenres AS (
+    SELECT 
+        u.user_id,
+        u.username,
+        g.genre,
+        COUNT(g.genre) AS genre_count,
+        ROW_NUMBER() OVER (PARTITION BY u.user_id ORDER BY COUNT(g.genre) DESC) AS rn
+    FROM 
+        users u
+    LEFT JOIN 
+        collection c ON u.user_id = c.user_id
+    LEFT JOIN 
+        manga g ON c.manga_id = g.manga_id
+    GROUP BY 
+        u.user_id, u.username, g.genre
+)
 SELECT 
-    u.user_id,
-    u.username,
-    g.genre,
-    COUNT(g.genre) AS genre_count
+    user_id,
+    username,
+    genre,
+    genre_count
 FROM 
-    users u
-LEFT JOIN 
-    collection c ON u.user_id = c.user_id
-LEFT JOIN 
-    manga g ON c.manga_id = g.manga_id
-GROUP BY 
-    u.user_id, u.username, g.genre
-ORDER BY 
-    genre_count DESC;
+    RankedGenres
+WHERE 
+    rn = 1;
 GO
 
 CREATE VIEW UserTopAuthor AS
+WITH RankedAuthors AS (
+    SELECT 
+        u.user_id,
+        u.username,
+        a.author,
+        COUNT(a.author) AS author_count,
+        ROW_NUMBER() OVER (PARTITION BY u.user_id ORDER BY COUNT(a.author) DESC) AS rn
+    FROM 
+        users u
+    LEFT JOIN 
+        collection c ON u.user_id = c.user_id
+    LEFT JOIN 
+        manga a ON c.manga_id = a.manga_id
+    GROUP BY 
+        u.user_id, u.username, a.author
+)
 SELECT 
-    u.user_id,
-    u.username,
-    a.author,
-    COUNT(a.author) AS author_count
+    user_id,
+    username,
+    author,
+    author_count
 FROM 
-    users u
-LEFT JOIN 
-    collection c ON u.user_id = c.user_id
-LEFT JOIN 
-    manga a ON c.manga_id = a.manga_id
-GROUP BY 
-    u.user_id, u.username, a.author
-ORDER BY 
-    author_count DESC;
+    RankedAuthors
+WHERE 
+    rn = 1;
 GO
 
 CREATE VIEW UserStats AS
@@ -171,6 +269,8 @@ LEFT JOIN
     UserTopAuthor uta ON u.user_id = uta.user_id;
 GO
 
+
+
 INSERT INTO manga (
         title,
         author,
@@ -187,7 +287,7 @@ VALUES (
         'Gol D. Roger, a man referred to as the "Pirate King," is set to be executed by the World Government. But just before his demise, he confirms the existence of a great treasure, One Piece, located somewhere within the vast ocean known as the Grand Line. Announcing that One Piece can be claimed by anyone worthy enough to reach it, the Pirate King is executed and the Great Age of Pirates begins.
 		Twenty-two years later, a young man by the name of Monkey D. Luffy is ready to embark on his own adventure, searching for One Piece and striving to become the new Pirate King. Armed with just a straw hat, a small boat, and an elastic body, he sets out on a fantastic journey to gather his own crew and a worthy ship that will take them across the Grand Line to claim the greatest status on the high seas.',
         '1997-07-22',
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-covers/5265-SeriesHeaders_OP_2000x800_wm.jpg',
         NULL
     );
 INSERT INTO manga (
@@ -709,7 +809,7 @@ VALUES (
         'As a child, Monkey D. Luffy was inspired to become a pirate by listening to the tales of the buccaneer "Red-Haired" Shanks. But his life changed when Luffy accidentally ate the Gum-Gum Devil Fruit and gained the power to stretch like rubber...at the cost of never being able to swim again! Years later, still vowing to become the king of the pirates, Luffy sets out on his adventure...one guy alone in a rowboat, in search of the legendary "One Piece," said to be the greatest treasure in the world...',
         '2003-09-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_1.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -731,7 +831,7 @@ VALUES (
         'As a kid, Monkey D. Luffy vowed to become King of the Pirates and find the legendary treasure called the "One Piece." The enchanted Gum-Gum Fruit has given Luffy the power to stretch like rubber--and his new crewmate, the infamous pirate hunter Roronoa Zolo, strikes fear into the hearts of other buccaneers! But what chance does one rubber guy stand against Nami, a thief so tough she specializes in robbing pirates...or Captain Buggy, a fiendish pirate lord whose weird, clownish appearance conceals even weirder powers? It''s pirate vs. pirate in the second swashbuckling volume of One Piece!',
         '2003-12-16',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_2.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -747,13 +847,13 @@ INSERT INTO volume (
     )
 VALUES (
         100,
-        'One Piece Vol. 3: Volume 3',
+        'One Piece Vol. 3: Things That Can''t Be Faked',
         'Eiichiro Oda',
         'Adventure, Fantasy, Action',
         'Sure, lots of people say they want to be the King of the Pirates, but how many have the guts to do what it takes? When Monkey D. Luffy first set out to sea in a leaky rowboat, he had no idea what might lie over the horizon. Now he''s got a crew--sort of--in the form of swordsman Roronoa Zolo and treasure-hunting thief Nami. If he wants to prove himself on the high seas, Luffy will have to defeat the weird pirate lord Buggy the Clown. He''ll have to find a map to the Grand Line, the sea route where the toughest pirates sail. And he''ll have to face the Dread Captain Usopp, who claims to be a notorious pirate captain...but frankly, Usopp says a lot of things...',
         '2004-06-08',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_3.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -776,7 +876,7 @@ VALUES (
 		Unless, of course, Monkey D.Luffy can stop them! All Luffy has on his side are his sword-wielding first mate, Zolo; his thieving navigator, Nami; Usopp, a local kid with a knack for telling lies; and his own bizarre rubber-limbed powers. If these four amateur pirates want to stop the entire Black Cat crew, they''ll have to come up with a pretty slick plan...',
         '2004-08-17',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_4.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -799,7 +899,7 @@ VALUES (
 		Now Usopp''s village is under attack by the Black Cat Pirates, one of the most legendary and feared crews on the high seas. And three young would-be pirates have joined him in defending the village: Nami the thief, Zolo the swordsman, and Luffy, the straw-hatted wannabe pirate with incredible rubber powers. Usopp is about to find out how an imaginary pirate stands up to the real thing... and what it means to be a real pirate. His neighbors would never believe it in a million years...',
         '2004-11-17',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_5.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -822,7 +922,7 @@ VALUES (
 		Always one to look on the bright side, Luffy sets his sights on Sanji, the smart-talking, skirt-chasing assistant chef on the Baratie, as the Merry Go''s new cook. But it''ll take more than a vicious pirate battle and a little sweet talking from Nami to convince him to leave the Baratie and join Luffy''s team. His oath to feed any and all pirates in need keeps getting in the way. The question is: what do you do when the very same pirates you just fed now want to serve you up for dinner?',
         '2005-03-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_6.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -844,7 +944,7 @@ VALUES (
         'Don Krieg''s evil pirate armada attempts to hijack the oceangoing restaurant Baratie, but the pirate cooks put up a fierce resistance until Krieg reveals one of the greatest secret weapons in his arsenal Invincible Pearl! When sous chef Sanji steps into the fray, it turns out that he and Chef Zeff have some unfinished business concerning the loss of the latter''s leg! Will their differences come between them or make the Baratie stronger? Either way, unfortunately for Luffy, it turns out that Don Krieg harbors an even deadlier weapon--Gin, the very man whose life Sanji once saved with a square meal!',
         '2005-07-05',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_7.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -866,7 +966,7 @@ VALUES (
         'If Luffy wants to get out of a year''s worth of chore-boy duty on the oceangoing restaurant Baratie, he''s got to rid the seas of the evil Don Krieg. Unfortunately, Krieg''s armed to the teeth and aided by his "Demon Man," Commander Gin. The battle takes a surprising turn as Krieg reveals his increasingly deadly military might! Meanwhile, Nami has sailed off on the Merry Go with treasure in tow, and she''s headed to Arlong Park, home of creepy Captain Arlong and his Fish-Man Pirates. What business does Nami have at Arlong Park, anyway? Something fishy is going on and Luffy''s crew just may be in over their heads!',
         '2005-10-10',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_8.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -888,7 +988,7 @@ VALUES (
         'Luffy and crew must contend with "Saw-Tooth" Arlong and his nasty Fish-Man pirates, who specialize in using mafia tactics to squeeze the lifeblood from innocent villagers. Needless to say, it comes as a big surprise to everyone that pirate-hating Nami is actually a member of Arlong''s crew!',
         '2006-01-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_9.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -910,7 +1010,7 @@ VALUES (
         'Luffy''s navigator, Nami, has been working all along for "Saw-Tooth" Arlong to steal enough treasure to buy back her village. In return, the pirate has handed over her fortune to the Navy! Now Luffy and his crew prepare to risk their lives for Nami''s sake against their most ruthless opponent yet.',
         '2006-04-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_10.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -932,7 +1032,7 @@ VALUES (
         'After almost drowning at the hands of "Saw-Tooth" Arlong, captain of the nasty Fish-Man pirates, Luffy bounces back with a few tricks up his sleeve. The fate of Coco Village, if not the rest of the East Blue, rests on the outcome of their final battle!',
         '2006-07-05',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_11.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -954,7 +1054,7 @@ VALUES (
         'Luffy narrowly escapes being executed by his old nemeses Lady Alvida and Buggy the Clown, but now he has the Navy hot on his trail. Leading the hunt is the relentless Captain Smoker, a man who has never let a pirate escape from his jurisdiction!',
         '3006-10-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_12.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -976,7 +1076,7 @@ VALUES (
         'No sooner have Luffy and crew escaped the bounty hunters of Whisky Peak than they become the target of a sinister criminal outfit known as Baroque Works. But the Straw Hat pirates have bigger worries, now that they''ve agreed to protect a very important person in return for untold riches.',
         '2007-01-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_13.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -998,7 +1098,7 @@ VALUES (
         'Someone has given Dorry the Giant exploding ale and he''s not happy! Assuming it was Luffy and crew, he launches an all-out attack and is soundly defeated by the rubbery power of the Gum-Gum Rocket! But mystery is afoot--if Luffy didn''t slip the giant the exploding brew, just who did?',
         '2007-04-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_14.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1020,7 +1120,7 @@ VALUES (
         'Nami''s sick! Now the Merry Go is without her navigator! Luffy and crew have but one choice find land and hopefully a doctor. They miraculously stumble upon Drum Island, where it is eternally winter, but upon arriving they find out the island has only one medical professional--and she''s a witch! With Nami''s life on the line, Luffy sets out through the snow-laden fields to find this doctor, witch or not!',
         '2007-08-07',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_15.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1042,7 +1142,7 @@ VALUES (
         'Avalanche! Luffy and Sanji surf a tree down a mountain on a fast-moving wave of snow and just avoid being buried alive. But then the demented King Wapol suddenly appears and orders Luffy''s and Sanji''s deaths. With no time to lose, Luffy evades the attacks. Then, out of the blue, an unlikely friend comes to his rescue! A friend who was trying to kill him only hours before!',
         '2007-11-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_16.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1064,7 +1164,7 @@ VALUES (
         'It''s the final showdown with the metallic King Wapol! He wants his castle back and he''s not taking "no" for an answer. Well, Luffy, Sanji and their newfound friend Tony Tony Chopper aren''t giving up so easily! But our heroes have their hands full--especially with Wapol''s ability to modify his body depending on what he eats! Meanwhile, down the mountain in Big Horn village the people are devastated as their beloved leader lies in the snow, badly injured. But all is not lost when Wapol''s deadly 20 Doctors make an unbelievable announcement!',
         '2008-03-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_17.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1086,7 +1186,7 @@ VALUES (
         'The Straw Hats at long last reach Alabasta! But their stay is cut short when Luffy attracts too much attention from the Navy. They''re not the only ones interested in Luffy--someone from his past has been waiting for him too! Meanwhile, the Baroque Works'' agents are summoned together when their leader, the dastardly Mr. Zero, aka Sir Crocodile, learns that Luffy is still alive and orders his immediate extermination!',
         '2008-06-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_18.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1108,7 +1208,7 @@ VALUES (
         'Luffy and pals are headed for the fabled Rainbase, the town of dreams. There they accidentally attract the unwanted attention of the Baroque Works security as well as their old "pal" Captain Smoker! While beating a hasty retreat from both, Ms. All Sunday invites the crew to the casino''s VIP room, which turns out to be a trap. To make matters worse, Vivi gets separated from the others and is pursued by the Baroque Works! Will she be able to shake her pursuers and spring her friends?!',
         '2008-10-07',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_19.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1130,7 +1230,7 @@ VALUES (
         'When leaving Rainbase to head off the rebels in the capital city of Alubarna, Luffy gets pulled aside by Crocodile for some cozy one-on-one time! With only three minutes to fight, can Luffy take on the sand pirate on his domain?! The rest of the crew must help Vivi stop the rebels, but the formidable Officer Agents have been waiting for them at the city gates! Will Vivi be in time to stop the inevitable clash between the rebels and the Army?!',
         '2009-02-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_20.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1152,7 +1252,7 @@ VALUES (
         'The Straw Hats are keeping the Officer Agents preoccupied while Vivi makes her way to the palace. Sanji''s got his hands full with Mr. 2 Bon Clay while Zolo battles mano a mano with Mr. 1--or rather sword to sword body in this case! That leaves Nami on her own with Ms. Doublefinger--a prickly predicament with only her wits and Usopp''s special weapon to depend on. Can the Straw Hats prevail against the best of the Baroque Works?!',
         '2009-06-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_21.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1174,7 +1274,7 @@ VALUES (
         'When Crocodile''s evildoing is revealed, the rebellion that will destroy Alabasta just might be averted... But the Baroque Works will do everything in their power to make sure that doesn''t happen--even if they have to kill Princess Vivi! The Straw Hats will have the fight of their lives to keep this evil Croc from getting his way!',
         '2009-10-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_22.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1196,7 +1296,7 @@ VALUES (
         'With all the Officer Agents defeated, only Crocodile and his final plan to destroy the palace stands in the way of peace. While Luffy battles it out with the evil Croc in the royal tombs, Vivi and the rest of the Straw Hats have to find the bomb before it blows up the capital--with everyone in it!',
         '2009-12-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_23.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1218,7 +1318,7 @@ VALUES (
         'As the Straw Hats leave Vivi and Alabasta behind, they discover a stowaway on board who wants to become a crew member! But can they trust this former Baroque Works agent?! Whether friend or foe, they''ll be needing all the help they can get when their Log Pose suddenly points to the sky!',
         '2010-01-05',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_24.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1240,7 +1340,7 @@ VALUES (
         'Talk about impossible! Luffy and the Straw Hats have to find a way to sail to an island in the sky, and the only one who can show them the way is known to be a greater liar than Usopp! It won''t be easy, but can they trust their lives to someone nobody believes in?!',
         '2010-01-05',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_25.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1262,7 +1362,7 @@ VALUES (
         'The Straw Hats have made it to the ocean in the sky, but not everything is as angelic as they had imagined. Charged with illegal entry, they are being pursued by not only the Skypiea Police, but all the other inhabitants of the sky too! Everyone wants them out, but will these outlaws be allowed to leave in peace?!',
         '2010-01-05',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_26.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1284,7 +1384,7 @@ VALUES (
         'The Straw Hats have been branded criminals for entering Skypiea without paying the toll! Their only chance for a way out is a series of challenges given to them by Kami''s vassals. Meanwhile, Nico Robin makes an important discovery about the island. Is there a city of gold hidden on Skypiea?',
         '2010-01-05',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_27.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1306,7 +1406,7 @@ VALUES (
         'The Straw Hat pirates embark on a plan to become superrich. They just have to find the hidden treasure in El Dorado, the lost city of gold, and then make a getaway on their ship. But unknown terrors lurk around every corner of this island paradise known as Skypiea, including a tyrant named Eneru who enjoys making a game of death!',
         '2010-01-05',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_28.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1328,7 +1428,7 @@ VALUES (
         'The Straw Hats have been stuck in a struggle for survival ever since Eneru made the ominous prediction that "in three hours, only five humans will be left standing on the island." Separated from each other, the crew eventually cross paths on the battlefield where the war for Skypiea is being waged!',
         '2010-02-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_29.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1350,7 +1450,7 @@ VALUES (
         'As Kami Eneru plans to obliterate Skypiea with all his unsuspecting followers on it, Nami can only stand by as he wipes out the Straw Hats. Switching allegiances in order to survive, all she can do is hope for a savior. Could the best defense against a deadly lightning bolt from above be a certain rubbery pirate?!',
         '2010-02-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_30.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1372,7 +1472,7 @@ VALUES (
         'When Mont Blanc Noland reached the shores of ancient Jaya, his teachings of modern science only fueled the distrust the Shandians had toward outsiders. But if they follow his advice in order to save their dying tribe, they''ll have to sacrifice everything they hold sacred!',
         '2010-02-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_31.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1394,7 +1494,7 @@ VALUES (
         'As the epic battle between the Straw Hats and almighty Eneru moves toward a dramatic finish, the crew must work together if they can ever hope to defeat this powerful enemy. Will they be able to ring the Golden Bell and save Skypiea? Or will this be a foe that even the Straw Hats cannot defeat?',
         '2010-02-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_32.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1416,7 +1516,7 @@ VALUES (
         'After exploring the newest island, Long Ring Long Land, the Straw Hats meet the Foxy Pirates. Led by Foxy the Silver Fox, these new foes waste no time in challenging Luffy to a high stakes Davy Back Fight. Will Luffy accept the challenge of these dangerous new enemies?',
         '2010-02-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_33.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1438,7 +1538,7 @@ VALUES (
         'Before the Straw Hats can get the Merry Go fixed, they must face the Foxy Pirates in a game called a Davy Back Fight. Will the Straw Hats find a way to win the three challenges, or will they lose their crew? And what''s in store when Admiral Aokiji, who knows of Nico Robin''s mysterious past, finds them?',
         '2010-03-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_34.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1460,7 +1560,7 @@ VALUES (
         'Luffy and crewmate Usopp try hard to find a way to repair the Merry Go, but after Usopp is attacked and the money they had saved to repair the ship is stolen, Luffy must make the most difficult decision as a captain yet. What will become of their beloved ship? And where did Robin disappear to...?',
         '2010-03-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_35.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1482,7 +1582,7 @@ VALUES (
         'Someone has tried to take the life of Iceberg, mayor of Water Seven, and he''s blaming Robin for the deed. But Robin has disappeared and left the Straw Hats under a cloud of suspicion! Now the crew members are on the run, looking for a way to clear their names. Could a mysterious group known as CP9 be to blame? Or is Robin really guilty?',
         '2010-03-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_36.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1504,7 +1604,7 @@ VALUES (
         'As the true identities of the CP9 assassins are revealed, so is their real motive--to get their hands on the blueprints for the Pluton, the most destructive weapon of the ancient world! With Robin leaving the crew of her own free will, the CP9 won''t let anything stand in the way of their mission... least of all the Straw Hats!',
         '2010-03-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_37.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1526,7 +1626,7 @@ VALUES (
         'After finding out the real reason for Robin''s betrayal, the Straw Hats are in a madcap race to rescue her from CP9, the Navy''s elite assassin group. But first they''ll have to find a way to sail through the tidal wave known as Aqua Laguna. Will the Rocketman be seaworthy for the task at hand, or will it be a runaway train to catastrophe?!',
         '2010-03-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_38.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1548,7 +1648,7 @@ VALUES (
         'Sanji, Usopp and Franky are on their own against the Navy as the rest of the Straw Hats hurry to catch up to the speeding Sea Train. But freeing Robin from the clutches of CP9 won''t be an easy task with a train full of enemies. And even if they do reach her, does she even want to be rescued?!',
         '2010-04-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_39.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1570,7 +1670,7 @@ VALUES (
         'Hankering for a fight, Luffy''s got a jump start on the battle to rescue Robin and Franky before they''re sentenced by the Navy''s court at Enies Lobby. Now that the Straw Hats and the Franky Family have banded together, the World Government is in for an epic battle. But did the Navy deceive Robin into sacrificing herself in order to trap the Straw Hats?!',
         '2010-04-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_40.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1592,7 +1692,7 @@ VALUES (
         'Robin and Franky have been captured by CP9 and locked in the courthouse on Enies Lobby. The Straw Hats and Franky''s crew must join forces if they want to save their friends. But before they can rescue them, they must face Spandam''s six deadly assassins. Can the two groups work together, or will CP9 finally win?',
         '2010-04-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_41.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1614,7 +1714,7 @@ VALUES (
         'The Straw Hats have infiltrated the Tower of Law to save Robin, but they still need a special key to release her. One of the CP9 assassins holds the right key, but Luffy and his crew may have to defeat them all. Can the Straw Hats thwart CP9 and rescue Robin?',
         '2010-04-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_42.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1636,7 +1736,7 @@ VALUES (
         'Luffy has made it to the tower where Robin is being held captive, but in order to save her, he must first get past the deadly assassin Rob Lucci. The rest of the Straw Hats are busy fighting their own battles to find the key that will free Robin. Can the crew find the right key in time?!',
         '2010-04-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_43.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1658,7 +1758,7 @@ VALUES (
         'The battle between Luffy and CP9 agent Rob Lucci escalates while the rest of the crew tries to escape to safety through the Gates of Justice. Suddenly, a fleet of warships sent by the Navy Headquarters arrives on the scene and begins bombarding the island. Will the crew get away before the island is blown to smithereens?!',
         '2010-05-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_44.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1680,7 +1780,7 @@ VALUES (
         'Without a ship to sail, the Straw Hats are grounded for good. Luckily, the inhabitants of Water Seven rally together to help them out to show their appreciation. But the crew will need to set sail quickly when Vice Admiral Garp comes after them. Luffy knows all too well that he won''t stand a chance if this fearsome Navy officer catches him!',
         '2010-05-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_45.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1702,7 +1802,7 @@ VALUES (
         'When the Straw Hats encounter a mysterious barrel on the open sea, little do they know that it''s a trap. Losing control of their ship, they''re steered toward Thriller Bark. Any rational sailor would think twice before going ashore on an island full of zombies. But with Luffy at the helm, the Straw Hats are in for a scare as they become the targets of the dreaded Gecko Moria!',
         '2010-05-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_46.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1724,7 +1824,7 @@ VALUES (
         'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
         '2010-05-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_47.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1746,7 +1846,7 @@ VALUES (
         'The Straw Hats rush back into Thriller Bark in an all-out battle with Gecko Moria''s Zombie Generals. But Moria has a secret weapon: Oars, a massive zombie warrior who''s got all of Luffy''s fighting skills! Have the Straw Hats finally met an opponent too powerful to beat?',
         '2010-05-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_48.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1768,7 +1868,7 @@ VALUES (
         'In their effort to help their new friend Brook regain his shadow from Gecko Moria and his army of zombies, Luffy, Sanji and Zolo lose their shadows too! A human with no shadow will die if sunlight hits them! Can the crew defeat one of the Seven Warlords of the Sea to get their shadows back before the sun rises?',
         '2010-06-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_49.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1790,7 +1890,7 @@ VALUES (
         'The Straw Hats are in a desperate battle against time and Gecko Moria to get their shadows back before dawn. Gecko Moria unleashes his devastating power of a thousand shadows, but Luffy counters back with his "Gear" powers. To save his crew, will Luffy have to make the ultimate sacrifice?',
         '2010-06-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_50.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1812,7 +1912,7 @@ VALUES (
         'Camie the mermaid offers to take Luffy and the crew to Fish-Man Island if they''ll help rescue her boss Hachi from the notorious Flying Fish Riders. Ignoring all of the warning signs (hint: her boss sounds suspiciously like an old enemy!), the crew agrees to help their mermaid friend, only to end up losing Camie to other kidnappers!',
         '2010-06-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_51.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1834,7 +1934,7 @@ VALUES (
         'In his effort to save Camie the mermaid from being sold to the highest bidder, Luffy''s attack on an exalted Celestial Dragon has given the Navy the green light to send the Admirals in after him. But the Straw Hats get help from an unexpected source--a mysterious outlaw who knows all about Gold Roger, the original King of the Pirates!',
         '2010-06-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_52.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1856,7 +1956,7 @@ VALUES (
         'When the Straw Hats come in contact with Bartholomew Kuma''s bare paw, this Warlord of the Sea''s teleportation power sends them flying to an unknown location. Luffy lands on a maiden island where he battles the local Amazons. But with the crew scattered all around the world, will they ever be able to meet up again?!',
         '2010-06-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_53.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1878,7 +1978,7 @@ VALUES (
         'With his brother Ace locked up in the Naval prison Impel Down, Luffy doesn''t have much time to rescue him before his imminent execution. While he may have found a way to sneak into the maximum-security prison, finding Ace isn''t going to be as easy. But a chance reunion with some former enemies just might be a blessing in disguise!',
         '2010-07-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_54.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1900,7 +2000,7 @@ VALUES (
         'Luffy''s got some backup in his former enemies Buggy the Clown, Mr. 2 Bon Clay and Mr. 3 as he tries to rescue his brother from Impel Down prison. But now Warden Magellan, with his Venom-Venom powers, is out to stop him! Can Luffy survive such a dangerous attack from a person whose very breath is a deadly weapon, or could his ace in the hole possibly be a "queen"?',
         '2010-10-05',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_55.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1922,7 +2022,7 @@ VALUES (
         'With Ivankov''s help, Luffy now struggles to make his way back out of Impel Down in order to prevent the execution of his brother Ace. All the prisoners will have to work together if they ever hope to get past the dangerous Warden Magellan. But will an earth-shattering proclamation by the World Government turn everything upside down?',
         '2011-02-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_56.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1944,7 +2044,7 @@ VALUES (
         'All-out war has broken out between the Whitebeard Pirates and the Navy. Whitebeard''s crew is said to be the most powerful in the New World, but they''ll have their hands full against the Navy Admirals and the remaining Warlords of the Sea. Meanwhile, can Luffy reach Navy headquarters in time to save his brother Ace?',
         '2011-06-07',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_57.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1966,7 +2066,7 @@ VALUES (
         'With Whitebeard injured, the Navy launches a counterstrike to finish the pirate rebellion once and for all. And as the three Navy Admirals stand in his way, Luffy will need one last trick if he hopes to save his brother Ace from being executed.',
         '2011-09-13',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_58.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -1988,7 +2088,7 @@ VALUES (
         'As a child, Monkey D. Luffy dreamed of becoming King of the Pirates. But his life changed when he accidentally gained the power to stretch like rubber…at the cost of never being able to swim again! Years, later, Luffy sets off in search of the "One Piece," said to be the greatest treasure in the world...',
         '2011-12-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_59.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2010,7 +2110,7 @@ VALUES (
         'With the epic Paramount War now over, the scene shifts back to when a young Luffy first met Ace. Luffy, Ace and their friend Sabo get into all types of trouble as they grow up in a tumultuous time. Then, back in the present, Luffy will need to find the strength to recover from the loss of his brother.',
         '2012-01-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_60.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2032,7 +2132,7 @@ VALUES (
         'Determined to become stronger and challenge the toughest seas in the world, Luffy and his crew decide to go into training. When they finally reunite years later, they will meet brand new enemies and adventures!',
         '2012-03-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_61.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2054,7 +2154,7 @@ VALUES (
         'Luffy and the Straw Hat crew board their trusted ship and head under the sea towards Fish-Man Island. However, getting in their way will be fierce pirates, underwater volcanoes, and a humongous sea creature!',
         '2012-05-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_62.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2076,7 +2176,7 @@ VALUES (
         'Luffy and the princess of Fish-Man Island escape the castle and head to the mysterious Forest of the Sea. Meanwhile, the kingdom is under attack by dark forces. What is the source of the hatred between humans and the merfolk?!',
         '2012-07-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_63.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2098,7 +2198,7 @@ VALUES (
         'With their queen dead, the people of Fish-Man Island carry on her will and hope to one day achieve her dream. But Hody Jones and the New Fish-Man pirates have other ideas, including ruling the kingdom themselves. The fate of Fish-Man Island will rest on Luffy’s shoulders, but will he destroy it instead?',
         '2012-09-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_64.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2120,7 +2220,7 @@ VALUES (
         'The Straw Hat crew are the only ones standing in the way of the New Fish-Man pirates taking complete control over Fish-Man Island. And when Hody puts his diabolical plan into action, only Luffy can stop him. Luffy may have become much more powerful thanks to his training, but how can he hope to defeat a Fish-Man at the bottom of the ocean?!',
         '2012-11-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_65.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2142,7 +2242,7 @@ VALUES (
         'The battle for Fish-Man island continues as a giant ship threatens to collide with the island and destroy everything. Can the Straw Hat pirates defeat Hody Jones and create a new bond between humans and Fish-Men? And what strange new adventures await the crew and they finally step into the New World!',
         '2013-03-05',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_66.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2164,7 +2264,7 @@ VALUES (
         'Now that they’ve reached the New World, the Straw Hat pirates are up against things they’ve never seen before! Dragons, centaurs and deadly samurai are just the tip of the iceberg compared to the true dangers of Punk Hazard! Can Luffy and his mates uncover the dark secrets of this mysterious island?!',
         '2013-06-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_67.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2186,7 +2286,7 @@ VALUES (
         'As the adventures continue on Punk Hazard, Luffy decides to strike up an alliance with Trafalgar Law. But can he convince the rest of the Straw Hats to go along with it? And will this new team be formidable enough to take down Caesar Clown?',
         '2013-09-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_68.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2208,7 +2308,7 @@ VALUES (
         'Things are looking grim on Punk Hazard as deadly gas set off by a mad scientist envelops the island. Luffy and the rest of the Straw Hats are on a mission to both take down Caesar Clown and escape to safety before the gas can get them!',
         '2013-12-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_69.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2230,7 +2330,7 @@ VALUES (
         'As Luffy and his crew attempt to leave the laboratory, Caesar Clown undergoes a dramatic transformation. Can Luffy actually stop his dreadful ambitions?! And when Doflamingo finally makes his appearance, the situation takes a dramatic turn!!',
         '2014-03-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_70.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2252,7 +2352,7 @@ VALUES (
         'Luffy and his crew have infiltrated the kingdom of Dressrosa in order to destroy Doflamingo’s Smile factory. But Luffy is quickly distracted when a fighting tournament opens with a certain special Devil Fruit as the prize! Can the Straw Hats fend off Doflamingo’s henchmen along with some of the world’s strongest warriors?!',
         '2014-06-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_71.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2274,7 +2374,7 @@ VALUES (
         'Luffy and his crew arrive in the kingdom of Dressrosa where Doflamingo has prepared a clever trap for them. Can Trafalgar Law get them out of trouble? And will Luffy win the fighting tournament and claim the prize, his late brother’s Flame-Flame Fruit?',
         '2014-09-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_72.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2296,7 +2396,7 @@ VALUES (
         'Trouble is everywhere in the mysterious kingdom of Dressrosa. As his crew searches for a way to stop the island’s tyrant, Doflamingo, Luffy continues his quest to win back the Flame-Flame Fruit. But when he learns more about Rebecca and the true history of the kingdom, how will it affect his plans?',
         '2015-01-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_73.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2318,7 +2418,7 @@ VALUES (
         'Operation S.O.P. is in full effect! Usopp and the others search for a way to undo the magic that has turned so many of the people of Dressrosa into toys. Meanwhile, Luffy heads toward the palace with the goal of taking down the source of all the trouble, Doflamingo!',
         '2015-04-07',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_74.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2340,7 +2440,7 @@ VALUES (
         'Thanks to Usopp’s accidental heroic feat, Sugar has been knocked out cold! And now with all the toy slaves finally freed, the island of Dressrosa descends into a major panic! As the rage of Doflamingo keeps increasing, he unleashes a most devious plan in retaliation!',
         '2015-08-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_75.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2362,7 +2462,7 @@ VALUES (
         'As Luffy and the Straw Hats battle it out with the Doflamingo family, we flash back to the childhood of Trafalgar Law. What made him the man he is today, and what is the cause of the grudge he bears against Doflamingo?',
         '2015-11-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_76.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2384,7 +2484,7 @@ VALUES (
         'Thirteen years ago, Trafalgar Law was a young boy with an incurable, deadly illness. He credits his survival to Corazon, but what exactly happened? The secrets of Law''s past are finally revealed. Meanwhile, back in the present, the battle for Dressrosa continues to heat up!',
         '2016-02-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_77.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2406,7 +2506,7 @@ VALUES (
         'With the fate of the people of Dressrosa on the line, the Straw Hats and their allies enter the final phase of the battle against the evil Doflamingo family. But when Luffy faces off against the toughest enemy he''s ever met, he''ll have to reveal a brand-new ability!',
         '2016-05-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_78.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2428,7 +2528,7 @@ VALUES (
         'The battle between Luffy and Doflamingo enters the final round. Luffy remains confident, but he''ll need the aid of the people of Dressrosa if he is to have any hope of toppling this terrible tyrant. Can peace finally arrive for the long-suffering citizens of this island?!',
         '2016-08-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_79.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2450,7 +2550,7 @@ VALUES (
         'The Straw Hats have successfully freed the people of Dressrosa from Doflamingo''s tyrranical grip, but can they make it off the island alive? With some of the Navy''s strongest officers on their tail, Luffy and his crew are going to need some new allies!',
         '2016-11-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_8.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2472,7 +2572,7 @@ VALUES (
         'The Straw Hat crew is reunited again in Zou, but this animal kingdom is already in a state of collapse when Luffy gets there. As the mystery of the events that transpired on Zou is slowly unraveled, new questions arise about Sanji’s background...',
         '2017-02-07',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_81.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2494,7 +2594,7 @@ VALUES (
         'Luffy and crew are shocked to learn that the Minks were hiding Raizo all along! But just why were the Minks so loyal to this mysterious ninja? When the Straw Hats learn the truth, they''ll need to set their sights on taking down one of the four pirate emperors!',
         '2017-05-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_82.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2516,7 +2616,7 @@ VALUES (
         'Luffy and crew land on Whole Cake Island to take back Sanji! Meanwhile, the preparations continue for Sanji’s wedding—including the arrival of the groom’s family! It’s gonna take more than luck for the Straw Hats to survive against the forces of Big Mom and rescue their crewmate!',
         '2017-08-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_83.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2538,7 +2638,7 @@ VALUES (
         'Thanks to some dirty tricks, the Vinsmokes have Sanji trapped. Will he really be doomed to his fate as a pawn in a political marriage?! Meanwhile, what will happen to Luffy and the gang as they fight against some of Big Mom''s strongest officers?',
         '2017-11-07',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_84.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2560,7 +2660,7 @@ VALUES (
         'With Sanji forced into a political marriage by his scheming family, Luffy and members of the Straw Hats enter enemy territory to try to rescue him. But up against Big Mom, an Emperor of the Sea, do they even stand a chance?',
         '2018-02-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_85.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2582,7 +2682,7 @@ VALUES (
         'The full plan to take down Big Mom is finally revealed, but can Luffy’s team actually pull off this tremendous challenge? The Straw Hats will need to work with some allies they don''t even trust if they hope to suceed. But first things first: how will they crash the biggest wedding in the pirate world?!',
         '2018-05-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_86.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2604,7 +2704,7 @@ VALUES (
         'The plan to assassinate Big Mom fails in the most spectacular way! And now Luffy and his co-conspirators are in a major bind. Big Mom is furious and her fearsome pirate crew is out for blood. Can the Straw Hats find a way to escape to safety?!',
         '2018-08-07',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_87.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2626,7 +2726,7 @@ VALUES (
         'Luffy continues his clash with General Katakuri, one of the toughest enemies he''s ever faced. What can Luffy do against a foe who dodges his every move? Meanwhile, the other Straw Hats are on the verge of total destruction as an angry Big Mom bears down on them!',
         '2018-11-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_88.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2648,7 +2748,7 @@ VALUES (
         'Big Mom’s hunger pangs have turned her into an unstoppable force of destruction and she has her eyes on the Thousand Sunny. The only thing that has any chance of stopping her is a giant wedding cake Sani is helping construct, but can they get it to her in time? Meanwhile, Luffy''s battle against Katakuri heads to a climactic finish!',
         '2019-02-05',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_89.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2670,7 +2770,7 @@ VALUES (
         'The Straw Hats'' flag floats on the water... Have they fallen at last to the relentless assault of Big Mom''s deadly pirates?! Or can they escape and finally make their way to the mysterious country of Wano? Meanwhile, the world''s leaders assemble for the Reverie. What is the world government plotting?',
         '2019-05-07',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_90.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2692,7 +2792,7 @@ VALUES (
         'Luffy has just landed in Wano and he’s already lost his crew! After a chance meeting with a young girl, he begins to learn more about this strange new land. But mysteries still remain. Where are his scattered teammates?! And what’s the shocking truth hiding within this country of samurai?!',
         '2019-08-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_91.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2714,7 +2814,7 @@ VALUES (
         'The Straw Hats are just starting to get their bearings in the mysterious samurai kingdom of Wano when Kaido makes his grand appearance as a flying dragon! Kaido is known as the strongest creature alive, so the smart move would be not to antagonize him. But since when does Luffy do the smart thing?!',
         '2019-11-05',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_92.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2736,7 +2836,7 @@ VALUES (
         'Robin infiltrates the Shogun’s palace in order to collect valuable intelligence, but she’s quickly spotted by Orochi''s henchmen. Can she be ninja-like and make a stealthy escape? Meanwhile, after his painful defeat by Kaido, how will Luffy escape the excavation labor camp?!',
         '2020-04-07',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_93.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2758,7 +2858,7 @@ VALUES (
         'The Straw Hats’ adventures in the samurai kingdom of Wano keep getting crazier! And when they learn the horrible truth about the Smile fruits, their fury explodes!! Meanwhile, Luffy’s still stuck in the labor camp with a whole army trying to kill him. Can he use this opportunity to get even stronger?',
         '2020-08-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_94.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2780,7 +2880,7 @@ VALUES (
         'Kaido is already the strongest creature in the world—and he’s about to form an alliance that would make his Animal Kingdom pirates even more powerful!! Meanwhile, Luffy and the Straw Hats continue to recruit members to their side. But unbeknownst to them, the balance of power in the world is beginning to change...',
         '2020-12-01',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_95.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2802,7 +2902,7 @@ VALUES (
         'During his journey with Whitebeard’s crew, Oden encounters the legendary future pirate king Gold Roger! What does their meeting mean for the world? And what has Orochi been up to while Oden was gone from Wano?!',
         '2021-04-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_96.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2824,7 +2924,7 @@ VALUES (
         'With the raid on Onigashima in sight, Kanjuro’s betrayal is revealed. He’s kidnapped Momonosuke! While the samurai are in shock, Luffy, Law and Kid work together to bring a ray of hope. It’s time to take on Kaido and save Wano!!',
         '2021-08-24',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_97.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2846,7 +2946,7 @@ VALUES (
         'As the battle of Onigashima heats up, Kaido’s daughter Yamato actually wants to join Luffy’s side. Meanwhile, Kaido reveals his grand plans and, together with Big Mom, prepares to plunge the entire world into fear!',
         '2021-12-07',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_98.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2868,7 +2968,7 @@ VALUES (
         'As Luffy heads to the top of Onigashima for a direct confrontation with Kaido, the rest of the Straw Hats fight their own battles. The numbers aren’t on their side, but perhaps some surprise allies will help even the odds!',
         '2022-05-03',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_99.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2890,7 +2990,7 @@ VALUES (
         'The big powers converge as Luffy, Law, and Kid face off against Kaido and Big Mom. Is there any hope of victory against this ultimate alliance?! Onigashima quakes with power as some of the fiercest pirates in the world go head-to-head!!',
         '2022-08-02',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_100.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2912,7 +3012,7 @@ VALUES (
         'It’s a family brawl as Kaido faces off against Yamato! But Kaido and his powerful pirates aren’t going to go down easily, even against the Straw Hats’ best fighters. The key to victory may be the peculiar ability of a young girl!',
         '2022-12-06',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_101.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2934,7 +3034,7 @@ VALUES (
         'Luffy is back to face Kaido once again, but does he stand any more of a chance in this rematch against the strongest man alive? On other parts of the island, Sanji and Zolo go up against Kaido’s strongest warriors. Both will need to raise their fighting skills in order to overcome these adversaries!',
         '2023-04-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_102.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2956,7 +3056,7 @@ VALUES (
         'As Sanji and Zolo defeat the two remaining Lead Performers of the Animal Kingdom pirates, the battle intensifies between Luffy and Kaido! Meanwhile, Kid and Law are locked in a furious melee with Big Mom. Can the upstarts defeat two reigning Emperors of the Sea?!',
         '2023-07-04',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_103.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -2978,7 +3078,7 @@ VALUES (
         'As the battle between Luffy and Kaido enters the final round, everyone in Wano puts their lives on the line to protect their home. But even if Luffy can actually secure victory, will there be anything left for a new shogun to rule?',
         '2023-11-07',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_104.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -3000,7 +3100,7 @@ VALUES (
         'With Kaido defeated and Wano saved, it’s time for Luffy and his Straw Hat crew to depart for their next adventure. But big changes are happening all around the world, including the promotion of some new Emperors of the Sea!',
         '2024-03-12',
         NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_105.jpg',
         NULL
     );
 INSERT INTO volume (
@@ -3022,29 +3122,7 @@ VALUES (
         'Luffy and crew arrive on the mysterious island of Egghead! There, they find Dr. Vegapunk’s laboratory and all sorts of futuristic wonders. But when CP0 arrives to assassinate Vegapunk, a new adventure is kicked off!',
         '2024-07-02',
         NULL,
-        '.jpg',
-        NULL
-    );
-INSERT INTO volume (
-        manga_id,
-        title,
-        author,
-        genre,
-        synopsis,
-        publish_Date,
-        status,
-        cover_image,
-        rating
-    )
-VALUES (
-        100,
-        'One Piece Vol. 107: The Hero of Legend',
-        'Eiichiro Oda',
-        'Adventure, Fantasy, Action',
-        'Having learned too much of the world’s history, Dr. Vegapunk is now the target of the CP0 assassins. Vegapunk’s only hope may be to ask for help from Luffy and the Straw Hat crew, but where are they? Chaos erupts on Egghead Island as the world government sends some powerful reinforcements.',
-        '2024-11-12',
-        NULL,
-        '.jpg',
+        'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/one_piece_vol_106.jpg',
         NULL
     );
 INSERT INTO volume (
