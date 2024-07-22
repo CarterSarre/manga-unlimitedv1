@@ -1,77 +1,31 @@
 ﻿USE MangaUnlimitedDB;
-GO
-
--- Drop constraints before dropping tables
-ALTER TABLE collection DROP CONSTRAINT IF EXISTS FK_collection_users;
-ALTER TABLE collection DROP CONSTRAINT IF EXISTS FK_collection_manga;
-
-ALTER TABLE volume_comments DROP CONSTRAINT IF EXISTS FK_volume_comments_volume;
-ALTER TABLE volume_comments DROP CONSTRAINT IF EXISTS FK_volume_comments_users;
-
-ALTER TABLE user_ratings_manga DROP CONSTRAINT IF EXISTS FK_user_ratings_manga_users;
-ALTER TABLE user_ratings_manga DROP CONSTRAINT IF EXISTS FK_user_ratings_manga_manga;
-
-ALTER TABLE user_ratings_volume DROP CONSTRAINT IF EXISTS FK_user_ratings_volume_users;
-ALTER TABLE user_ratings_volume DROP CONSTRAINT IF EXISTS FK_user_ratings_volume_volume;
-
-ALTER TABLE forum_post DROP CONSTRAINT IF EXISTS FK_forum_post_users;
-ALTER TABLE forum_comment DROP CONSTRAINT IF EXISTS FK_forum_comment_forum_post;
-ALTER TABLE forum_comment DROP CONSTRAINT IF EXISTS FK_forum_comment_users;
-GO
 
 -- Drop tables in the correct order
-IF OBJECT_ID('forum_comment', 'U') IS NOT NULL
-    DROP TABLE forum_comment;
-GO
+DROP TABLE IF EXISTS forum_comment;
+DROP TABLE IF EXISTS forum_post;
+DROP TABLE IF EXISTS volume_comments;
+DROP TABLE IF EXISTS user_ratings_volume;
+DROP TABLE IF EXISTS user_ratings_manga;
+DROP TABLE IF EXISTS collection;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS volume;
+DROP TABLE IF EXISTS manga;
 
-IF OBJECT_ID('forum_post', 'U') IS NOT NULL
-    DROP TABLE forum_post;
-GO
-
-IF OBJECT_ID('volume_comments', 'U') IS NOT NULL
-    DROP TABLE volume_comments;
-GO
-
-IF OBJECT_ID('user_ratings_volume', 'U') IS NOT NULL
-    DROP TABLE user_ratings_volume;
-GO
-
-IF OBJECT_ID('user_ratings_manga', 'U') IS NOT NULL
-    DROP TABLE user_ratings_manga;
-GO
-
-IF OBJECT_ID('collection', 'U') IS NOT NULL
-    DROP TABLE collection;
-GO
-
-IF OBJECT_ID('users', 'U') IS NOT NULL
-    DROP TABLE users;
-GO
-
-IF OBJECT_ID('volume', 'U') IS NOT NULL
-    DROP TABLE volume;
-GO
-
-IF OBJECT_ID('manga', 'U') IS NOT NULL
-    DROP TABLE manga;
-GO
-
---Create tables
 CREATE TABLE manga (
-    manga_id INT IDENTITY(100, 1) PRIMARY KEY,
+    manga_id INT AUTO_INCREMENT PRIMARY KEY,
     title VARCHAR(255) NOT NULL,
     author VARCHAR(255) NOT NULL,
     genre VARCHAR(255) NOT NULL,
     synopsis TEXT,
     publish_Date DATE,
     cover_image VARCHAR(255) NOT NULL,
-    rating DECIMAL(2, 1)
-);
-GO
+    rating DECIMAL(2, 1),
+    INDEX (manga_id)
+)AUTO_INCREMENT = 100;
 
 CREATE TABLE volume (
-    volume_id INT IDENTITY(100, 1) PRIMARY KEY,
-    manga_id INT REFERENCES manga (manga_id),
+    volume_id INT AUTO_INCREMENT PRIMARY KEY,
+    manga_id INT,
     title VARCHAR(255) NOT NULL,
     author VARCHAR(255) NOT NULL,
     genre VARCHAR(255) NOT NULL,
@@ -79,90 +33,82 @@ CREATE TABLE volume (
     publish_Date DATE,
     status VARCHAR(50) DEFAULT NULL,
     cover_image VARCHAR(255) NOT NULL,
-    rating DECIMAL(2, 1)
-);
-GO
+    rating DECIMAL(2, 1),
+    INDEX (volume_id),
+    FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
+)AUTO_INCREMENT = 100;
 
 CREATE TABLE users (
-    user_id INT IDENTITY(100, 1) PRIMARY KEY,
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
-    password VARCHAR(255) NOT NULL
-);
-GO
+    password VARCHAR(255) NOT NULL,
+    INDEX (user_id)
+)AUTO_INCREMENT = 100;
 
 CREATE TABLE collection (
-    user_id INT REFERENCES users (user_id),
-    manga_id INT REFERENCES manga (manga_id),
-    PRIMARY KEY (user_id, manga_id)
+    user_id INT,
+    manga_id INT,
+    PRIMARY KEY (user_id, manga_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
 );
-GO
 
 CREATE TABLE user_ratings_manga (
-    rating_id INT IDENTITY(100, 1) PRIMARY KEY,
-    user_id INT REFERENCES users (user_id),
-    manga_id INT REFERENCES manga (manga_id),
+    rating_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    manga_id INT,
     rating DECIMAL(2, 1),
-    UNIQUE (user_id, manga_id)
-);
-GO
+    UNIQUE (user_id, manga_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
+)AUTO_INCREMENT = 100;
 
 CREATE TABLE user_ratings_volume (
-    rating_id INT IDENTITY(100, 1) PRIMARY KEY,
-    user_id INT REFERENCES users (user_id),
-    volume_id INT REFERENCES volume (volume_id),
+    rating_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    volume_id INT,
     rating DECIMAL(2, 1),
-    UNIQUE (user_id, volume_id)
-);
-GO
+    UNIQUE (user_id, volume_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (volume_id) REFERENCES volume(volume_id)
+)AUTO_INCREMENT = 100;
 
 CREATE TABLE volume_comments (
-    comment_id INT IDENTITY(100, 1) PRIMARY KEY,
-    volume_id INT REFERENCES volume (volume_id),
-    user_id INT REFERENCES users (user_id),
+    comment_id INT AUTO_INCREMENT PRIMARY KEY,
+    volume_id INT,
+    user_id INT,
     comment TEXT NOT NULL,
-    date_posted DATE DEFAULT GETDATE()
-);
-GO
+    date_posted TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (volume_id) REFERENCES volume(volume_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+)AUTO_INCREMENT = 100;
 
 CREATE TABLE forum_post (
-    post_id INT IDENTITY(100, 1) PRIMARY KEY,
-    user_id INT REFERENCES users (user_id),
+    post_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
     title VARCHAR(50) NOT NULL,
     description TEXT NOT NULL,
-    date_posted DATE DEFAULT GETDATE()
-);
-GO
+    date_posted TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+)AUTO_INCREMENT = 100;
 
 CREATE TABLE forum_comment (
-    comment_id INT IDENTITY(100, 1) PRIMARY KEY,
-    post_id INT REFERENCES forum_post (post_id),
-    user_id INT REFERENCES users (user_id),
+    comment_id INT AUTO_INCREMENT PRIMARY KEY,
+    post_id INT,
+    user_id INT,
     comment VARCHAR(300) NOT NULL,
-    date_posted DATE DEFAULT GETDATE()
-);
-GO
+    date_posted TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (post_id) REFERENCES forum_post(post_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+)AUTO_INCREMENT = 100;
 
--- Drop existing views if they exist
-IF OBJECT_ID('user_total_manga', 'V') IS NOT NULL
-    DROP VIEW user_total_manga;
-GO
-
-IF OBJECT_ID('user_total_volumes', 'V') IS NOT NULL
-    DROP VIEW user_total_volumes;
-GO
-
-IF OBJECT_ID('user_top_genre', 'V') IS NOT NULL
-    DROP VIEW user_top_genre;
-GO
-
-IF OBJECT_ID('user_top_author', 'V') IS NOT NULL
-    DROP VIEW user_top_author;
-GO
-
-IF OBJECT_ID('user_stats', 'V') IS NOT NULL
-    DROP VIEW user_stats;
-GO
+-- Drop Views
+DROP VIEW IF EXISTS user_total_manga;
+DROP VIEW IF EXISTS user_total_volumes;
+DROP VIEW IF EXISTS user_top_genre;
+DROP VIEW IF EXISTS user_top_author;
+DROP VIEW IF EXISTS user_stats;
 
 -- Create Views
 CREATE VIEW user_total_manga AS
@@ -176,7 +122,6 @@ LEFT JOIN
     collection c ON u.user_id = c.user_id
 GROUP BY 
     u.user_id, u.username;
-GO
 
 CREATE VIEW user_total_volumes AS
 SELECT 
@@ -191,116 +136,144 @@ LEFT JOIN
     volume v ON c.manga_id = v.manga_id
 GROUP BY 
     u.user_id, u.username;
-GO
 
 CREATE VIEW user_top_genre AS
-WITH RankedGenres AS (
-    SELECT 
-        u.user_id,
-        u.username,
-        g.genre,
-        COUNT(g.genre) AS genre_count,
-        ROW_NUMBER() OVER (PARTITION BY u.user_id ORDER BY COUNT(g.genre) DESC) AS rn
-    FROM 
-        users u
-    LEFT JOIN 
-        collection c ON u.user_id = c.user_id
-    LEFT JOIN 
-        manga g ON c.manga_id = g.manga_id
-    GROUP BY 
-        u.user_id, u.username, g.genre
-)
-SELECT 
-    user_id,
-    username,
-    genre,
-    genre_count
-FROM 
-    RankedGenres
-WHERE 
-    rn = 1;
-GO
-
-CREATE VIEW user_top_author AS
-WITH RankedAuthors AS (
-    SELECT 
-        u.user_id,
-        u.username,
-        a.author,
-        COUNT(a.author) AS author_count,
-        ROW_NUMBER() OVER (PARTITION BY u.user_id ORDER BY COUNT(a.author) DESC) AS rn
-    FROM 
-        users u
-    LEFT JOIN 
-        collection c ON u.user_id = c.user_id
-    LEFT JOIN 
-        manga a ON c.manga_id = a.manga_id
-    GROUP BY 
-        u.user_id, u.username, a.author
-)
-SELECT 
-    user_id,
-    username,
-    author,
-    author_count
-FROM 
-    RankedAuthors
-WHERE 
-    rn = 1;
-GO
-
-CREATE VIEW user_stats  AS
 SELECT 
     u.user_id,
     u.username,
-    ISNULL(utmc.total_manga_collected, 0) AS total_manga_collected,
-    ISNULL(utvc.total_volumes_collected, 0) AS total_volumes_collected,
+    g.genre,
+    COUNT(g.genre) AS genre_count
+FROM 
+    users u
+LEFT JOIN 
+    collection c ON u.user_id = c.user_id
+LEFT JOIN 
+    manga g ON c.manga_id = g.manga_id
+GROUP BY 
+    u.user_id, u.username, g.genre
+HAVING 
+    COUNT(g.genre) = (
+        SELECT MAX(genre_count)
+        FROM (
+            SELECT 
+                COUNT(g.genre) AS genre_count
+            FROM 
+                users u
+            LEFT JOIN 
+                collection c ON u.user_id = c.user_id
+            LEFT JOIN 
+                manga g ON c.manga_id = g.manga_id
+            GROUP BY 
+                u.user_id, g.genre
+        ) AS GenreCounts
+    );
+
+CREATE VIEW user_top_author AS
+SELECT 
+    u.user_id,
+    u.username,
+    a.author,
+    COUNT(a.author) AS author_count
+FROM 
+    users u
+LEFT JOIN 
+    collection c ON u.user_id = c.user_id
+LEFT JOIN 
+    manga a ON c.manga_id = a.manga_id
+GROUP BY 
+    u.user_id, u.username, a.author
+HAVING 
+    COUNT(a.author) = (
+        SELECT MAX(author_count)
+        FROM (
+            SELECT 
+                COUNT(a.author) AS author_count
+            FROM 
+                users u
+            LEFT JOIN 
+                collection c ON u.user_id = c.user_id
+            LEFT JOIN 
+                manga a ON c.manga_id = a.manga_id
+            GROUP BY 
+                u.user_id, a.author
+        ) AS AuthorCounts
+    );
+
+CREATE VIEW user_stats AS
+SELECT 
+    u.user_id,
+    u.username,
+    COALESCE(utmc.total_manga_collected, 0) AS total_manga_collected,
+    COALESCE(utvc.total_volumes_collected, 0) AS total_volumes_collected,
     COALESCE(utg.genre, 'None') AS top_genre,
     COALESCE(uta.author, 'None') AS top_author
 FROM 
     users u
 LEFT JOIN 
-    UserTotalMangaCollected utmc ON u.user_id = utmc.user_id
+    user_total_manga utmc ON u.user_id = utmc.user_id
 LEFT JOIN 
-    UserTotalVolumesCollected utvc ON u.user_id = utvc.user_id
+    user_total_volumes utvc ON u.user_id = utvc.user_id
 LEFT JOIN 
-    UserTopGenre utg ON u.user_id = utg.user_id
+    user_top_genre utg ON u.user_id = utg.user_id
 LEFT JOIN 
-    UserTopAuthor uta ON u.user_id = uta.user_id;
-GO
+    user_top_author uta ON u.user_id = uta.user_id;
 
---Create triggers
+-- Create Triggers
+DELIMITER //
+
 CREATE TRIGGER update_manga_rating
-ON user_ratings_manga
-AFTER INSERT, UPDATE, DELETE
-AS
+AFTER INSERT ON user_ratings_manga
+FOR EACH ROW
 BEGIN
     UPDATE manga
     SET rating = (
         SELECT AVG(rating)
         FROM user_ratings_manga
-        WHERE manga_id = inserted.manga_id
+        WHERE manga_id = NEW.manga_id
     )
-    FROM inserted
-    WHERE manga.manga_id = inserted.manga_id;
-END;
-GO
+    WHERE manga_id = NEW.manga_id;
+END //
+
+CREATE TRIGGER update_manga_rating_update
+AFTER UPDATE ON user_ratings_manga
+FOR EACH ROW
+BEGIN
+    UPDATE manga
+    SET rating = (
+        SELECT AVG(rating)
+        FROM user_ratings_manga
+        WHERE manga_id = NEW.manga_id
+    )
+    WHERE manga_id = NEW.manga_id;
+END //
 
 CREATE TRIGGER update_volume_rating
-ON user_ratings_volume
-AFTER INSERT, UPDATE, DELETE
-AS
+AFTER INSERT ON user_ratings_volume
+FOR EACH ROW
 BEGIN
     UPDATE volume
     SET rating = (
         SELECT AVG(rating)
         FROM user_ratings_volume
-        WHERE volume_id = inserted.volume_id
+        WHERE volume_id = NEW.volume_id
     )
-    FROM inserted
-    WHERE volume.volume_id = inserted.volume_id;
-END;
-GO
+    WHERE volume_id = NEW.volume_id;
+END //
+
+CREATE TRIGGER update_volume_rating_update
+AFTER UPDATE ON user_ratings_volume
+FOR EACH ROW
+BEGIN
+    UPDATE volume
+    SET rating = (
+        SELECT AVG(rating)
+        FROM user_ratings_volume
+        WHERE volume_id = NEW.volume_id
+    )
+    WHERE volume_id = NEW.volume_id;
+END //
+
+DELIMITER ;
 
 INSERT INTO manga (
         title,
@@ -13764,7 +13737,7 @@ VALUES (
         'Yoshihiro Togashi',
         'Adventure, Fantasy, Martial Arts',
         'Gon''s new friend Killua may have run away from home, but that doesn''t mean his family is willing to let him leave. Killua''s parents sent his older brother Illumi to keep an eye on him during the Hunter Exam, and now Illumi has convinced Killua to return to the family business of assassination. Gon is convinced that Killua must have been brainwashed, and sets out with Leorio and Kurapika to make an intervention. But before the newly licensed Hunters can try to talk some sense into Killua, they have to make it past the unstoppable guard beast that is trained to eat all visitors!',
-        '',
+        '2005-11-8',
         NULL,
         'https://mangaunlimitedimages.blob.core.windows.net/manga-vol-covers/hunter-x-hunter-vol-5.jpg',
         NULL
