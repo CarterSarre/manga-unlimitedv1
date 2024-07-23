@@ -1,25 +1,30 @@
-// src/app.js
+// server.js
+
 const express = require('express');
+const bodyParser = require('body-parser');
+const mangaRoutes = require('./routes/mangaRoutes');
+const volumeCollectionRoutes = require('./routes/volumeCollectionRoutes');
+const mangaCollectionRoutes = require('./routes/mangaCollectionRoutes');
+const userRoutes = require('./routes/userRoutes')
+const sequelize = require('./config/database');
+
 const app = express();
-const port = process.env.PORT || 3000;
-const db = require('./config/database'); // Ensure this path is correct
 
-// Middleware
-app.use(express.json());
+app.use(bodyParser.json());
+app.use('/api', mangaRoutes);
+app.use('/api', mangaCollectionRoutes)
+app.use('/api', userRoutes)
 
-// Routes
-app.get('/', (req, res) => {
-    const sql = 'SELECT * FROM manga';
-    db.query(sql, (err, results) => {
-        if (err) {
-            console.error('Query error:', err);
-            return res.status(500).send('Error executing query');
-        }
-        res.json(results); // Send the results as JSON
+const PORT = process.env.PORT || 3000;
+
+// Sync database
+sequelize.sync()
+  .then(() => {
+    console.log('Database synchronized');
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
     });
-});
-
-// Start the server
-app.listen(port, () => {
-    console.log(`Server running on port ${port}`);
-});
+  })
+  .catch(err => {
+    console.error('Unable to connect to the database:', err);
+  });

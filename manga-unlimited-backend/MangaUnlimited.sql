@@ -1,13 +1,14 @@
-﻿USE MangaUnlimitedDB;
+USE MangaUnlimitedDB;
 
--- Drop tables in the correct order
 DROP TABLE IF EXISTS forum_comment;
 DROP TABLE IF EXISTS forum_post;
 DROP TABLE IF EXISTS volume_comments;
 DROP TABLE IF EXISTS user_ratings_volume;
 DROP TABLE IF EXISTS user_ratings_manga;
-DROP TABLE IF EXISTS collection;
+DROP TABLE IF EXISTS volume_collection;
+DROP TABLE IF EXISTS manga_collection;
 DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS roles;
 DROP TABLE IF EXISTS volume;
 DROP TABLE IF EXISTS manga;
 
@@ -38,20 +39,42 @@ CREATE TABLE volume (
     FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
 )AUTO_INCREMENT = 100;
 
+CREATE TABLE roles (
+	role_id INT auto_increment PRIMARY KEY,
+    role_name VARCHAR(50) NOT NULL UNIQUE
+);
+
+INSERT INTO roles (role_name) VALUES ('admin'), ('user');
+
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
     password VARCHAR(255) NOT NULL,
-    INDEX (user_id)
+    role_id INT,
+    INDEX (user_id),
+    FOREIGN KEY (role_id) REFERENCES roles(role_id)
 )AUTO_INCREMENT = 100;
 
-CREATE TABLE collection (
+INSERT INTO users (username, email, password, role_id)
+VALUES ('test_user', 'test_user@example.com', 'securepassword', 
+        (SELECT role_id FROM roles WHERE role_name = 'user'));
+
+CREATE TABLE manga_collection (
     user_id INT,
     manga_id INT,
     PRIMARY KEY (user_id, manga_id),
     FOREIGN KEY (user_id) REFERENCES users(user_id),
     FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
+);
+
+-- Volume Collection Table
+CREATE TABLE volume_collection (
+    user_id INT,
+    volume_id INT,
+    PRIMARY KEY (user_id, volume_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id),
+    FOREIGN KEY (volume_id) REFERENCES volume(volume_id)
 );
 
 CREATE TABLE user_ratings_manga (
@@ -119,7 +142,7 @@ SELECT
 FROM 
     users u
 LEFT JOIN 
-    collection c ON u.user_id = c.user_id
+    manga_collection c ON u.user_id = c.user_id
 GROUP BY 
     u.user_id, u.username;
 
@@ -131,9 +154,9 @@ SELECT
 FROM 
     users u
 LEFT JOIN 
-    collection c ON u.user_id = c.user_id
+    volume_collection c ON u.user_id = c.user_id
 LEFT JOIN 
-    volume v ON c.manga_id = v.manga_id
+    volume v ON c.volume_id = v.volume_id
 GROUP BY 
     u.user_id, u.username;
 
@@ -146,7 +169,7 @@ SELECT
 FROM 
     users u
 LEFT JOIN 
-    collection c ON u.user_id = c.user_id
+    manga_collection c ON u.user_id = c.user_id
 LEFT JOIN 
     manga g ON c.manga_id = g.manga_id
 GROUP BY 
@@ -160,7 +183,7 @@ HAVING
             FROM 
                 users u
             LEFT JOIN 
-                collection c ON u.user_id = c.user_id
+                manga_collection c ON u.user_id = c.user_id
             LEFT JOIN 
                 manga g ON c.manga_id = g.manga_id
             GROUP BY 
@@ -177,9 +200,9 @@ SELECT
 FROM 
     users u
 LEFT JOIN 
-    collection c ON u.user_id = c.user_id
+    volume_collection c ON u.user_id = c.user_id
 LEFT JOIN 
-    manga a ON c.manga_id = a.manga_id
+    volume a ON c.volume_id = a.volume_id
 GROUP BY 
     u.user_id, u.username, a.author
 HAVING 
@@ -191,9 +214,9 @@ HAVING
             FROM 
                 users u
             LEFT JOIN 
-                collection c ON u.user_id = c.user_id
+                volume_collection c ON u.user_id = c.user_id
             LEFT JOIN 
-                manga a ON c.manga_id = a.manga_id
+                volume a ON c.volume_id = a.volume_id
             GROUP BY 
                 u.user_id, a.author
         ) AS AuthorCounts
