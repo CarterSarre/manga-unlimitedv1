@@ -12,8 +12,9 @@ const app = express();
 
 app.use(bodyParser.json());
 app.use('/api', mangaRoutes);
-app.use('/api', mangaCollectionRoutes)
-app.use('/api', userRoutes)
+app.use('/api', mangaCollectionRoutes);
+app.use('/api', volumeCollectionRoutes);
+app.use('/api', userRoutes);
 
 const PORT = process.env.PORT || 3000;
 

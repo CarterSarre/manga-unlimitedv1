@@ -5,6 +5,10 @@ const MangaCollection  = require('../models/mangaCollection');
 const getCollectedMangaByUser = async (req, res) => {
     const { userId } = req.params;
 
+    if(!userId){
+        return res.status(400).json({ error: 'User ID is required' });
+    }
+
     try {
         const collectedMangaIds = await MangaCollection.findAll({
             where: { user_id: userId },
@@ -31,12 +35,20 @@ const getCollectedMangaByUser = async (req, res) => {
 const addMangaToCollection = async (req, res) => {
     const { userId, mangaId } = req.body;
 
+    if (!userId || !mangaId) {
+        return res.status(400).json({ error: 'User ID and Manga ID are required' });
+    }
+
     try {
         const user = await User.findByPk(userId);
         const manga = await Manga.findByPk(mangaId);
 
-        if (!user || !manga) {
-            return res.status(404).json({ error: 'User or Manga not found' });
+        if (!user) {
+            return res.status(404).json({ error: 'User not found' });
+        }
+
+        if (!manga) {
+            return res.status(404).json({ error: 'Manga not found' });
         }
 
         await MangaCollection.create({ user_id: userId, manga_id: mangaId });
@@ -50,6 +62,10 @@ const addMangaToCollection = async (req, res) => {
 
 const removeMangaFromCollection = async (req, res) => {
     const { userId, mangaId } = req.params;
+
+    if (!userId || !mangaId) {
+        return res.status(400).json({ error: 'User ID and Manga ID are required' });
+    }
 
     try {
         const result = await MangaCollection.destroy({

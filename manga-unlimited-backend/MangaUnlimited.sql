@@ -72,10 +72,13 @@ CREATE TABLE manga_collection (
 CREATE TABLE volume_collection (
     user_id INT,
     volume_id INT,
+    manga_id INT,
     PRIMARY KEY (user_id, volume_id),
     FOREIGN KEY (user_id) REFERENCES users(user_id),
-    FOREIGN KEY (volume_id) REFERENCES volume(volume_id)
+    FOREIGN KEY (volume_id) REFERENCES volume(volume_id),
+    FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
 );
+
 
 CREATE TABLE user_ratings_manga (
     rating_id INT AUTO_INCREMENT PRIMARY KEY,

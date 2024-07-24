@@ -1,3 +1,4 @@
+const Sequelize = require('sequelize');
 const Manga = require('../models/manga');
 
 const getAllManga = async (req, res) => {
@@ -99,11 +100,41 @@ const deleteManga = async (req, res) => {
     }
 };
 
+const getFilteredManga = async (req, res) => {
+    const { genre, title, sortBy, sortOrder } = req.query;
+
+    try {
+        const filters = {};
+        if (genre) filters.genre = { [Sequelize.Op.like]: `%${genre}%` };
+        if (title) filters.title = { [Sequelize.Op.like]: `${title}%` };
+
+        console.log('Filters:', filters);
+        const sortOptions = [];
+        if (sortBy) {
+            const order = sortOrder && ['ASC', 'DESC'].includes(sortOrder.toUpperCase())
+                ? sortOrder.toUpperCase()
+                : 'ASC';
+            sortOptions.push([sortBy, order]);
+        }
+
+        const manga = await Manga.findAll({
+            where: filters,
+            order: sortOptions.length ? sortOptions : undefined
+        });
+
+        res.status(200).json(manga);
+    } catch (error) {
+        console.error('Error fetching manga:', error);
+        res.status(500).json({ error: 'Failed to fetch manga' });
+    }
+};
+
   
 module.exports = {
     getAllManga,
     getMangaById,
     createManga,
     updateManga,
-    deleteManga
+    deleteManga,
+    getFilteredManga
 };

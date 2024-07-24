@@ -1,44 +1,50 @@
 const { DataTypes } = require('sequelize');
-const sequelize = require('../config/database'); // Adjust the path as needed
+const sequelize = require('../config/database');
 
 const Manga = sequelize.define('Manga', {
-  manga_id: {
-    type: DataTypes.INTEGER,
-    autoIncrement: true,
-    primaryKey: true,
-    allowNull: false
-  },
-  title: {
-    type: DataTypes.STRING,
-    allowNull: false
-  },
-  author: {
-    type: DataTypes.STRING,
-    allowNull: false
-  },
-  genre: {
-    type: DataTypes.STRING,
-    allowNull: false
-  },
-  synopsis: {
-    type: DataTypes.TEXT,
-    allowNull: true
-  },
-  publish_Date: {
-    type: DataTypes.DATE,
-    allowNull: true
-  },
-  cover_image: {
-    type: DataTypes.STRING,
-    allowNull: false
-  },
-  rating: {
-    type: DataTypes.DECIMAL(2, 1),
-    allowNull: true
-  }
+    manga_id: {
+        type: DataTypes.INTEGER,
+        autoIncrement: true,
+        primaryKey: true,
+        allowNull: false
+    },
+    title: {
+        type: DataTypes.STRING(255),
+        allowNull: false
+    },
+    author: {
+        type: DataTypes.STRING(255),
+        allowNull: false
+    },
+    genre: {
+        type: DataTypes.STRING(255),
+        allowNull: false
+    },
+    synopsis: {
+        type: DataTypes.TEXT,
+        allowNull: true
+    },
+    publish_Date: {
+        type: DataTypes.DATE,
+        allowNull: true
+    },
+    cover_image: {
+        type: DataTypes.STRING(255),
+        allowNull: false
+    },
+    rating: {
+        type: DataTypes.DECIMAL(2, 1),
+        allowNull: true
+    }
 }, {
-  tableName: 'manga',
-  timestamps: false
+    tableName: 'manga',
+    timestamps: false
 });
+
+Manga.associate = (models) => {
+    Manga.hasMany(models.Volume, { foreignKey: 'manga_id' });
+    Manga.hasMany(models.MangaCollection, { foreignKey: 'manga_id' });
+    Manga.hasMany(models.UserRatingsManga, { foreignKey: 'manga_id' });
+};
 
 module.exports = Manga;

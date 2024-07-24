@@ -1,10 +1,23 @@
+const Volume = require('../models/volume');
 const VolumeCollection = require('../models/volumeCollection');
 
 const addVolumeToCollection = async (req, res) => {
     const { userId, volumeId } = req.body;
 
+    if (!userId || !volumeId) {
+        return res.status(400).json({ error: 'User ID and Volume ID are required' });
+    }
+
     try {
-        await VolumeCollection.create({ user_id: userId, volume_id: volumeId });
+        const volume = await Volume.findByPk(volumeId);
+        if (!volume) {
+            return res.status(404).json({ error: 'Volume not found' });
+        }
+
+        const mangaId = volume.manga_id;
+
+        await VolumeCollection.create({ user_id: userId, volume_id: volumeId, manga_id: mangaId });
+
         res.status(201).json({ message: 'Volume added to collection' });
     } catch (error) {
         console.error('Error adding volume to collection:', error);
@@ -14,6 +27,10 @@ const addVolumeToCollection = async (req, res) => {
 
 const removeVolumeFromCollection = async (req, res) => {
     const { userId, volumeId } = req.params;
+
+    if (!userId || !volumeId) {
+        return res.status(400).json({ error: 'User ID and Volume ID are required' });
+    }
 
     try {
         const result = await VolumeCollection.destroy({
@@ -31,7 +48,40 @@ const removeVolumeFromCollection = async (req, res) => {
     }
 };
 
+const getMangaVolumesWithCollectionStatus = async (req, res) => {
+    const { userId, mangaId } = req.params;
+
+    if (!userId || !volumeId) {
+        return res.status(400).json({ error: 'User ID and Volume ID are required' });
+    }
+
+    try {
+        const volumes = await Volume.findAll({
+            where: { manga_id: mangaId }
+        });
+
+        // Fetch collected volumes by the user for the specified manga
+        const collectedVolumeIds = await VolumeCollection.findAll({
+            where: { user_id: userId, manga_id: mangaId },
+            attributes: ['volume_id']
+        });
+
+        const collectedVolumeIdsSet = new Set(collectedVolumeIds.map(item => item.volume_id));
+
+        const volumesWithStatus = volumes.map(volume => ({
+            ...volume.toJSON(),
+            isCollected: collectedVolumeIdsSet.has(volume.volume_id)
+        }));
+
+        res.status(200).json(volumesWithStatus);
+    } catch (error) {
+        console.error('Error fetching manga volumes with collection status:', error);
+        res.status(500).json({ error: 'Failed to fetch manga volumes' });
+    }
+};
+
 module.exports = {
     addVolumeToCollection,
-    removeVolumeFromCollection
+    removeVolumeFromCollection,
+    getMangaVolumesWithCollectionStatus
 };
