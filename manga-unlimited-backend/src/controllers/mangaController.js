@@ -140,6 +140,24 @@ const getFilteredManga = async (req, res) => {
   }
 };
 
+const searchManga = async (req, res) => {
+  try {
+    const query = req.query.title.toLowerCase();
+    const results = await Manga.findAll({
+      where: {
+        title: {
+          [Sequelize.Op.like]: `${query}%`,
+        },
+      },
+      limit: 5,
+    });
+    res.json(results);
+  } catch (error) {
+    console.error(error);
+    res.status(500).send("Server Error");
+  }
+};
+
 module.exports = {
   getAllManga,
   getMangaById,
@@ -147,4 +165,5 @@ module.exports = {
   updateManga,
   deleteManga,
   getFilteredManga,
+  searchManga,
 };

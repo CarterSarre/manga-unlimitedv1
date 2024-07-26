@@ -60,7 +60,7 @@ const Browse = () => {
   };
 
   return (
-    <div>
+    <div className="page-content">
       <h1>Browse Manga</h1>
       {error && <p>{error}</p>}
 
@@ -81,14 +81,18 @@ const Browse = () => {
           <option value="">All Genres</option>
           <option value="Action">Action</option>
           <option value="Adventure">Adventure</option>
-          {/* Add more genre options as needed */}
+          <option value="Comedy">Comedy</option>
+          <option value="Historical">Historical</option>
+          <option value="Fantasy">Fantasy</option>
+          <option value="Supernatural">Supernatural</option>
+          <option value="Superhero">Superhero</option>
+          <option value="Adventure">Adventure</option>
         </select>
         <select
           name="sortBy"
           value={filters.sortBy}
           onChange={handleFilterChange}
         >
-          <option value="">Sort By</option>
           <option value="title">Title</option>
           <option value="publish_Date">Publish Date</option>
           {/* Add more sorting options as needed */}
@@ -98,14 +102,17 @@ const Browse = () => {
           value={filters.sortOrder}
           onChange={handleFilterChange}
         >
-          <option value="ASC">Ascending</option>
-          <option value="DESC">Descending</option>
+          <option value="ASC">ASC</option>
+          <option value="DESC">DESC</option>
         </select>
       </div>
 
       <ul>
         {mangaList.map((manga) => (
-          <li key={manga.manga_id}>{manga.title}</li>
+          <li key={manga.manga_id}>
+            <img src={manga.cover_image} />
+            {manga.title}
+          </li>
         ))}
       </ul>
     </div>

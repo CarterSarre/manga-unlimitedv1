@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+body {
+  padding: 45px 165px; /* Match the height of the navbar */
+    margin: 0; /* Ensure there's no default margin */
+    font-family: 'Roboto', sans-serif;
+    overflow-y: scroll;
+  }
+  
+  main {
+    padding-top: 45px; /* If you have a main container, use this instead of body */
+  }
