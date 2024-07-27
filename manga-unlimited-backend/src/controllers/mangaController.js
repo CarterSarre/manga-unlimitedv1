@@ -28,6 +28,23 @@ const getMangaById = async (req, res) => {
   }
 };
 
+const getMangaByTitle = async (req, res) => {
+  const { title } = req.params;
+
+  try {
+    const manga = await Manga.findOne({ where: { title: title } });
+
+    if (manga) {
+      res.status(200).json(manga);
+    } else {
+      res.status(404).json({ message: "Manga not found" });
+    }
+  } catch (error) {
+    console.error("Error fetching manga by Title: ", error);
+    res.status(500).json({ error: "Interal Server Error" });
+  }
+};
+
 const createManga = async (req, res) => {
   try {
     const {
@@ -166,4 +183,5 @@ module.exports = {
   deleteManga,
   getFilteredManga,
   searchManga,
+  getMangaByTitle,
 };

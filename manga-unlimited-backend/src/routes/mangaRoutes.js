@@ -9,5 +9,6 @@ router.put("/manga/:id", mangaController.updateManga);
 router.delete("/manga/:id", mangaController.deleteManga);
 router.get("/browse", mangaController.getFilteredManga);
 router.get("/search", mangaController.searchManga);
+router.get("/manga/:title", mangaController.getMangaByTitle);
 
 module.exports = router;
