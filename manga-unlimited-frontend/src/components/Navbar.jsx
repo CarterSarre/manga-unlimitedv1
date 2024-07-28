@@ -17,6 +17,7 @@ export default function Navbar() {
 
   const logout = () => {
     setIsLoggedIn(false);
+    window.location.href = "/home";
   };
 
   const fetchManga = (value) => {
@@ -130,7 +131,7 @@ export default function Navbar() {
                       Author: {result.author}
                     </span>
                     <span className="result-publish-date">
-                      Published: {result.publish_Date}
+                      Published: {formatDate(result.publish_Date)}
                     </span>
                   </div>
                 </a>
@@ -156,7 +157,7 @@ export default function Navbar() {
             </div>
           ) : (
             <Link to="/login" className="login-link">
-              Log-in
+              Login
             </Link>
           )}
         </div>
