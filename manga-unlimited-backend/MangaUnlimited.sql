@@ -39,26 +39,17 @@ CREATE TABLE volume (
     FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
 )AUTO_INCREMENT = 100;
 
-CREATE TABLE roles (
-	role_id INT auto_increment PRIMARY KEY,
-    role_name VARCHAR(50) NOT NULL UNIQUE
-);
-
-INSERT INTO roles (role_name) VALUES ('admin'), ('user');
-
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
     password VARCHAR(255) NOT NULL,
-    role_id INT,
-    INDEX (user_id),
-    FOREIGN KEY (role_id) REFERENCES roles(role_id)
+    admin bool,
+    INDEX (user_id)
 )AUTO_INCREMENT = 100;
 
-INSERT INTO users (username, email, password, role_id)
-VALUES ('test_user', 'test_user@example.com', 'securepassword', 
-        (SELECT role_id FROM roles WHERE role_name = 'user'));
+INSERT INTO users (username, email, password, admin)
+VALUES ('test_user', 'test_user@example.com', 'securepassword', true);
 
 CREATE TABLE manga_collection (
     user_id INT,

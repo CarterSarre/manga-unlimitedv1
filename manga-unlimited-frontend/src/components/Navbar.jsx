@@ -1,23 +1,44 @@
-import { Link, useNavigate } from "react-router-dom";
 import React, { useState, useRef, useEffect } from "react";
-import "../styles/navbar.css";
+import { Link, useNavigate } from "react-router-dom";
 import { FaSearch } from "react-icons/fa";
 import { format, parseISO } from "date-fns";
+import CustomModal from "./customModal";
+import LoginForm from "./Login";
+import RegisterForm from "./Register";
+import ForgotPasswordForm from "./ForgotPassword";
+import "../styles/navbar.css";
 
 export default function Navbar() {
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(false); // Default to false
   const [input, setInput] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const [searchDropdown, setSearchDropdown] = useState(false);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
+  const [isForgotPasswordModalOpen, setIsForgotPasswordModalOpen] =
+    useState(false);
   const navigate = useNavigate();
   const searchWrapperRef = useRef(null);
   const searchDropdownRef = useRef(null);
   const profileDropdownRef = useRef(null);
 
+  useEffect(() => {
+    // Check if the user is logged in
+    const token = localStorage.getItem("token");
+    setIsLoggedIn(!!token); // Set isLoggedIn based on token existence
+
+    // Cleanup on component unmount
+    return () => {
+      // Any necessary cleanup here
+    };
+  }, []);
+
   const logout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("userId");
     setIsLoggedIn(false);
-    window.location.href = "/home";
+    navigate("/home");
   };
 
   const fetchManga = (value) => {
@@ -44,7 +65,6 @@ export default function Navbar() {
   };
 
   const handleClickOutside = (event) => {
-    // Check if the click is outside the search dropdown and profile dropdown
     if (
       searchDropdownRef.current &&
       !searchDropdownRef.current.contains(event.target) &&
@@ -79,6 +99,17 @@ export default function Navbar() {
     };
   }, []);
 
+  // Handle navigation to user's collection
+  const handleCollectionClick = () => {
+    const userId = localStorage.getItem("userId");
+    console.log("Retrieved userId:", userId); // Debugging line
+    if (userId) {
+      navigate(`/collection/${userId}`);
+    } else {
+      console.error("User ID not found");
+    }
+  };
+
   return (
     <nav className="nav">
       <div className="nav-left">
@@ -96,7 +127,7 @@ export default function Navbar() {
           </li>
           {isLoggedIn && (
             <li>
-              <Link to="/collection">Collection</Link>
+              <button onClick={handleCollectionClick}>Collection</button>
             </li>
           )}
         </ul>
@@ -149,16 +180,42 @@ export default function Navbar() {
               </button>
               {showDropdown && (
                 <div className="dropdown">
-                  <a href="/profile">View Profile</a>
-                  <a href="/collection">View Collection</a>
+                  <Link to="/profile">View Profile</Link>
+                  <button onClick={handleCollectionClick}>
+                    View Collection
+                  </button>
                   <button onClick={logout}>Logout</button>
                 </div>
               )}
             </div>
           ) : (
-            <Link to="/login" className="login-link">
-              Login
-            </Link>
+            <div className="button-container">
+              <button onClick={() => setIsLoginModalOpen(true)}>Login</button>
+              <button onClick={() => setIsRegisterModalOpen(true)}>
+                Register
+              </button>
+              <CustomModal
+                isOpen={isLoginModalOpen}
+                onRequestClose={() => setIsLoginModalOpen(false)}
+                title="Login"
+              >
+                <LoginForm />
+              </CustomModal>
+              <CustomModal
+                isOpen={isRegisterModalOpen}
+                onRequestClose={() => setIsRegisterModalOpen(false)}
+                title="Register"
+              >
+                <RegisterForm />
+              </CustomModal>
+              <CustomModal
+                isOpen={isForgotPasswordModalOpen}
+                onRequestClose={() => setIsForgotPasswordModalOpen(false)}
+                title="Forgot Password"
+              >
+                <ForgotPasswordForm />
+              </CustomModal>
+            </div>
           )}
         </div>
       </div>

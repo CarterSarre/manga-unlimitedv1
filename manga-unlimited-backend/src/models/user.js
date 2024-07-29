@@ -1,6 +1,5 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
-const Roles = require("../models/roles");
 
 const Users = sequelize.define(
   "Users",
@@ -22,12 +21,9 @@ const Users = sequelize.define(
       type: DataTypes.STRING(255),
       allowNull: false,
     },
-    role_id: {
-      type: DataTypes.INTEGER,
-      references: {
-        model: "roles",
-        key: "role_id",
-      },
+    admin: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: false,
     },
   },
   {
@@ -37,7 +33,6 @@ const Users = sequelize.define(
 );
 
 Users.associate = (models) => {
-  Users.belongsTo(models.Roles, { foreignKey: "role_id" });
   Users.hasMany(models.MangaCollection, { foreignKey: "user_id" });
   Users.hasMany(models.VolumeCollection, { foreignKey: "user_id" });
   Users.hasMany(models.UserRatingsManga, { foreignKey: "user_id" });

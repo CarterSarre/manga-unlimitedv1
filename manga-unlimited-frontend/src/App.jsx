@@ -1,11 +1,10 @@
-import React from "react";
+import React, { useState, useRef, useEffect } from "react";
 import "./styles/global.css";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import ForgotPassword from "./pages/ForgotPassword";
+import Register from "./components/Register";
+import ForgotPassword from "./components/ForgotPassword";
 import Browse from "./pages/Browse";
 import Forum from "./pages/Forum";
 import CreateForumPost from "./pages/CreateForumPost";
@@ -17,8 +16,15 @@ import Profile from "./pages/Profile";
 import EditFeaturedManga from "./pages/EditFeaturedManga";
 import AddNewManga from "./pages/AddNewManga";
 import AddNewVolume from "./pages/AddNewVolume";
+import Login from "./components/Login";
 
 const App = () => {
+  const [isModalVisible, setIsModalVisible] = useState(false);
+
+  const toggleModal = () => {
+    setIsModalVisible((wasModalVisible) => !wasModalVisible);
+  };
+
   return (
     <Router>
       <Navbar />
@@ -31,7 +37,7 @@ const App = () => {
         <Route path="/forum" element={<Forum />} />
         <Route path="/create-forum-post" element={<CreateForumPost />} />
         <Route path="/forum-post/:id" element={<ForumPost />} />
-        <Route path="/collection" element={<Collection />} />
+        <Route path="/collection/:id" element={<Collection />} />
         <Route path="/manga/:id" element={<Manga />} />
         <Route path="/volume/:id" element={<Volume />} />
         <Route path="/profile" element={<Profile />} />
