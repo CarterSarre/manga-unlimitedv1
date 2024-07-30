@@ -1,0 +1,21 @@
+.featured-manga-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+  
+  .featured-manga-item {
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .featured-manga-item:hover{
+    background-color: black;
+    color: white;
+  }
+  
+  .manga-cover {
+    width: 180px;
+    height: auto;
+    object-fit: cover;
+  }

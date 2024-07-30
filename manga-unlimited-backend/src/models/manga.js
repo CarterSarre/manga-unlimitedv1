@@ -49,6 +49,7 @@ Manga.associate = (models) => {
   Manga.hasMany(models.Volume, { foreignKey: "manga_id" });
   Manga.hasMany(models.MangaCollection, { foreignKey: "manga_id" });
   Manga.hasMany(models.UserRatingsManga, { foreignKey: "manga_id" });
+  Manga.hasMany(models.FeaturedManga, { foreignKey: "manga_id" });
 };
 
 module.exports = Manga;

@@ -20,13 +20,13 @@ const Login = () => {
       if (response.ok) {
         // Parse the JSON response
         const data = await response.json();
-        const { token, userId } = data; // Destructure the response
+        const { token, userId, username } = data; // Destructure the response
 
         // Store the token and userId in localStorage
         localStorage.setItem("token", token);
         localStorage.setItem("userId", userId);
+        localStorage.setItem("username", username);
 
-        // Redirect to home page
         window.location.href = "/home";
       } else {
         // Handle error response

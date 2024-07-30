@@ -24,6 +24,14 @@ CREATE TABLE manga (
     INDEX (manga_id)
 )AUTO_INCREMENT = 100;
 
+CREATE TABLE FeaturedManga (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  manga_id INT NOT NULL,
+  `order` INT NOT NULL,
+  FOREIGN KEY (manga_id) REFERENCES manga(manga_id) ON DELETE CASCADE
+);
+
+
 CREATE TABLE volume (
     volume_id INT AUTO_INCREMENT PRIMARY KEY,
     manga_id INT,

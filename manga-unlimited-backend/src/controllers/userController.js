@@ -36,7 +36,9 @@ const register = async (req, res) => {
       expiresIn: "1h",
     });
 
-    res.status(201).json({ token, user: newUser });
+    res
+      .status(201)
+      .json({ token, userId: newUser.user_id, username: newUser.username });
   } catch (error) {
     console.error("Error registering user:", error);
     res.status(500).json({ error: "Internal Server Error" });
@@ -57,7 +59,7 @@ const login = async (req, res) => {
       expiresIn: "1h",
     });
 
-    res.json({ token, userId: user.user_id });
+    res.json({ token, userId: user.user_id, username: user.username });
   } catch (error) {
     console.error("Error logging in user: ", error);
     res.status(500).json({ error: "Internal Server Error" });

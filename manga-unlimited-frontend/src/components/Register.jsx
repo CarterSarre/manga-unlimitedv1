@@ -30,15 +30,20 @@ const Register = () => {
         }),
       });
 
-      const data = await response.json();
+      if (response.ok) {
+        const data = await response.json();
+        const { token, userId } = data;
 
-      if (!response.ok) {
-        throw new Error(data.error || "Registration failed");
+        localStorage.setItem("token", token);
+        localStorage.setItem("userId", userId);
+        localStorage.setItem("username", username);
+
+        window.location.href = "/home";
+      } else {
+        const errorData = await response.json();
+        const { error } = errorData;
+        setError(error);
       }
-
-      localStorage.setItem("token", data.token);
-      localStorage.setItem("user", JSON.stringify(data.user));
-      window.location.href = "/home";
     } catch (error) {
       setMessage("Error registering user: " + error.message);
     }

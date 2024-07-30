@@ -1,44 +1,35 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
 import { FaSearch } from "react-icons/fa";
 import { format, parseISO } from "date-fns";
-import CustomModal from "./customModal";
-import LoginForm from "./Login";
-import RegisterForm from "./Register";
-import ForgotPasswordForm from "./ForgotPassword";
 import "../styles/navbar.css";
 
 export default function Navbar() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false); // Default to false
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [username, setUsername] = useState("");
   const [input, setInput] = useState("");
   const [searchResults, setSearchResults] = useState([]);
-  const [showDropdown, setShowDropdown] = useState(false);
+  const [profileDropdown, setProfileDropdown] = useState(false);
   const [searchDropdown, setSearchDropdown] = useState(false);
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
-  const [isForgotPasswordModalOpen, setIsForgotPasswordModalOpen] =
-    useState(false);
-  const navigate = useNavigate();
   const searchWrapperRef = useRef(null);
   const searchDropdownRef = useRef(null);
   const profileDropdownRef = useRef(null);
 
   useEffect(() => {
-    // Check if the user is logged in
     const token = localStorage.getItem("token");
-    setIsLoggedIn(!!token); // Set isLoggedIn based on token existence
+    const storedUsername = localStorage.getItem("username");
+    setIsLoggedIn(!!token);
+    if (storedUsername) {
+      setUsername(storedUsername);
+    }
 
-    // Cleanup on component unmount
-    return () => {
-      // Any necessary cleanup here
-    };
+    return () => {};
   }, []);
 
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("userId");
     setIsLoggedIn(false);
-    navigate("/home");
+    window.location.href = "/home";
   };
 
   const fetchManga = (value) => {
@@ -60,8 +51,8 @@ export default function Navbar() {
     }
   };
 
-  const toggleDropdown = () => {
-    setShowDropdown(!showDropdown);
+  const toggleProfileDropdown = () => {
+    setProfileDropdown(!profileDropdown);
   };
 
   const handleClickOutside = (event) => {
@@ -77,7 +68,7 @@ export default function Navbar() {
       profileDropdownRef.current &&
       !profileDropdownRef.current.contains(event.target)
     ) {
-      setShowDropdown(false);
+      setProfileDropdown(false);
     }
   };
 
@@ -99,12 +90,10 @@ export default function Navbar() {
     };
   }, []);
 
-  // Handle navigation to user's collection
   const handleCollectionClick = () => {
     const userId = localStorage.getItem("userId");
-    console.log("Retrieved userId:", userId); // Debugging line
     if (userId) {
-      navigate(`/collection/${userId}`);
+      window.location.href = "/collection";
     } else {
       console.error("User ID not found");
     }
@@ -115,15 +104,15 @@ export default function Navbar() {
       <div className="nav-left">
         <ul>
           <li>
-            <Link to="/home" className="site-title">
+            <a href="/home" className="site-title">
               Manga Unlimited
-            </Link>
+            </a>
           </li>
           <li>
-            <Link to="/browse">Browse</Link>
+            <a href="/browse">Browse</a>
           </li>
           <li>
-            <Link to="/forum">Forum</Link>
+            <a href="/forum">Forum</a>
           </li>
           {isLoggedIn && (
             <li>
@@ -175,46 +164,24 @@ export default function Navbar() {
         <div className="profile-container">
           {isLoggedIn ? (
             <div className="profile-menu" ref={profileDropdownRef}>
-              <button onClick={toggleDropdown} className="profile-button">
-                Profile
+              <button
+                onClick={toggleProfileDropdown}
+                className="profile-button"
+              >
+                {username}
               </button>
-              {showDropdown && (
-                <div className="dropdown">
-                  <Link to="/profile">View Profile</Link>
-                  <button onClick={handleCollectionClick}>
-                    View Collection
-                  </button>
+              {profileDropdown && (
+                <div className="profile-dropdown">
+                  <a href="/profile">Profile</a>
+                  <button onClick={handleCollectionClick}>Collection</button>
                   <button onClick={logout}>Logout</button>
                 </div>
               )}
             </div>
           ) : (
             <div className="button-container">
-              <button onClick={() => setIsLoginModalOpen(true)}>Login</button>
-              <button onClick={() => setIsRegisterModalOpen(true)}>
-                Register
-              </button>
-              <CustomModal
-                isOpen={isLoginModalOpen}
-                onRequestClose={() => setIsLoginModalOpen(false)}
-                title="Login"
-              >
-                <LoginForm />
-              </CustomModal>
-              <CustomModal
-                isOpen={isRegisterModalOpen}
-                onRequestClose={() => setIsRegisterModalOpen(false)}
-                title="Register"
-              >
-                <RegisterForm />
-              </CustomModal>
-              <CustomModal
-                isOpen={isForgotPasswordModalOpen}
-                onRequestClose={() => setIsForgotPasswordModalOpen(false)}
-                title="Forgot Password"
-              >
-                <ForgotPasswordForm />
-              </CustomModal>
+              <a href="/login">Login</a>
+              <a href="/register">Register</a>
             </div>
           )}
         </div>
