@@ -16,8 +16,9 @@ const Home = () => {
   };
 
   return (
-    <div>
-      <h1>Featured Manga</h1>
+    <div className="home">
+      <h1>Welcome to Manga Unlimited!</h1>
+      <h2>Featured Manga</h2>
       <div className="featured-manga-grid">
         {featuredManga.map((item) => (
           <div

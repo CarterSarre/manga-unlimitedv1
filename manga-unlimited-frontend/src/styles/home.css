@@ -1,21 +1,60 @@
 .featured-manga-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-  }
-  
-  .featured-manga-item {
-    cursor: pointer;
-    text-align: center;
-  }
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  padding: 20px;
+}
 
-  .featured-manga-item:hover{
-    background-color: black;
-    color: white;
+.featured-manga-item {
+  background-color: #18181b;
+  border: 1px solid #18181b;
+  color: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  text-align: center;
+  padding: 10px;
+}
+.manga-cover {
+  width: 145px;
+  height: auto;
+}
+
+.featured-manga-item:hover {
+  background-color: #FFFFFF;
+  color: #18181b;
+}
+
+.home h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.home h2{
+  text-align: center;
+}
+
+.home h3 {
+  margin: 10px 0;
+}
+
+@media (max-width: 1200px) {
+  .featured-manga-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
-  
-  .manga-cover {
-    width: 180px;
-    height: auto;
-    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .featured-manga-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
+}
+
+@media (max-width: 600px) {
+  .featured-manga-grid {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+}

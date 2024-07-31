@@ -17,6 +17,7 @@ import EditFeaturedManga from "./pages/EditFeaturedManga";
 import AddNewManga from "./pages/AddNewManga";
 import AddNewVolume from "./pages/AddNewVolume";
 import Login from "./components/Login";
+import ResetPassword from "./components/ResetPassword";
 
 const App = () => {
   return (
@@ -27,6 +28,7 @@ const App = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/browse" element={<Browse />} />
         <Route path="/forum" element={<Forum />} />
         <Route path="/create-forum-post" element={<CreateForumPost />} />

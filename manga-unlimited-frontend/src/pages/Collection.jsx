@@ -1,40 +1,41 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../authContext";
 
 const Collection = () => {
   const [mangaCollection, setMangaCollection] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
-  const userId = localStorage.getItem("userId"); // Adjust as needed
+  const { user } = useAuth();
 
   useEffect(() => {
-    if (!userId) {
-      navigate("/login");
-      return;
-    }
-
     const fetchCollection = async () => {
-      try {
-        const response = await fetch(
-          `http://localhost:3000/api/collection/${userId}`
-        );
-        if (response.ok) {
-          const data = await response.json();
-          setMangaCollection(data);
-        } else {
-          setError("Failed to fetch collection");
+      if (user.user_id) {
+        try {
+          const response = await fetch(
+            `http://localhost:3000/api/collection/${user.user_id}`
+          );
+          if (response.ok) {
+            const data = await response.json();
+            setMangaCollection(data);
+          } else {
+            throw new Error("Error fetching collection");
+          }
+        } catch (error) {
+          console.error("Error fetching collection:", error);
+          setError("Error fetching collection");
+        } finally {
+          setLoading(false);
         }
-      } catch (error) {
-        console.error("Error fetching collection:", error);
-        setError("Failed to fetch collection");
-      } finally {
-        setLoading(false);
+      } else {
+        // Handle the case where the user is not logged in
+        setError("User is not logged in");
       }
     };
 
     fetchCollection();
-  }, [userId, navigate]);
+  }, [user, navigate]);
 
   if (loading) return <p>Loading...</p>;
   if (error) return <p>{error}</p>;

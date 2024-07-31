@@ -10,6 +10,7 @@ DROP TABLE IF EXISTS manga_collection;
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS roles;
 DROP TABLE IF EXISTS volume;
+DROP TABLE IF EXISTS featured_manga;
 DROP TABLE IF EXISTS manga;
 
 CREATE TABLE manga (
@@ -24,13 +25,12 @@ CREATE TABLE manga (
     INDEX (manga_id)
 )AUTO_INCREMENT = 100;
 
-CREATE TABLE FeaturedManga (
+CREATE TABLE featured_manga (
   id INT AUTO_INCREMENT PRIMARY KEY,
   manga_id INT NOT NULL,
   `order` INT NOT NULL,
   FOREIGN KEY (manga_id) REFERENCES manga(manga_id) ON DELETE CASCADE
 );
-
 
 CREATE TABLE volume (
     volume_id INT AUTO_INCREMENT PRIMARY KEY,
@@ -52,9 +52,11 @@ CREATE TABLE users (
     username VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
     password VARCHAR(255) NOT NULL,
-    admin bool,
+    admin BOOLEAN DEFAULT FALSE,
+    reset_password_token VARCHAR(255),
+    reset_password_expires DATETIME,
     INDEX (user_id)
-)AUTO_INCREMENT = 100;
+) AUTO_INCREMENT = 100;
 
 INSERT INTO users (username, email, password, admin)
 VALUES ('test_user', 'test_user@example.com', 'securepassword', true);
@@ -819,6 +821,16 @@ When he returned home the following day, Tanjirou was greeted with his worst fea
         'https://mangaunlimitedimages.blob.core.windows.net/manga-covers/demon-slayer-cover.jpg',
         NULL
     );
+    
+INSERT INTO featured_manga (manga_id, `order`) VALUES (100, 1);
+INSERT INTO featured_manga (manga_id, `order`) VALUES (101, 2);
+INSERT INTO featured_manga (manga_id, `order`) VALUES (102, 3);
+INSERT INTO featured_manga (manga_id, `order`) VALUES (103, 4);
+INSERT INTO featured_manga (manga_id, `order`) VALUES (104, 5);
+INSERT INTO featured_manga (manga_id, `order`) VALUES (105, 6);
+INSERT INTO featured_manga (manga_id, `order`) VALUES (106, 7);
+INSERT INTO featured_manga (manga_id, `order`) VALUES (107, 8);    
+
 INSERT INTO volume (
         manga_id,
         title,

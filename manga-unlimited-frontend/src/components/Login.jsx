@@ -1,15 +1,21 @@
+// Login.jsx
 import React, { useState } from "react";
+import { FaUser, FaLock } from "react-icons/fa";
+import { useAuth } from "../authContext";
+import "../styles/authentication.css";
 
 const Login = () => {
+  const apiUrl = import.meta.env.VITE_API_KEY;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const { login } = useAuth();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
     try {
-      const response = await fetch("http://localhost:3000/api/login", {
+      const response = await fetch(`${apiUrl}/api/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -18,54 +24,59 @@ const Login = () => {
       });
 
       if (response.ok) {
-        // Parse the JSON response
         const data = await response.json();
-        const { token, userId, username } = data; // Destructure the response
-
-        // Store the token and userId in localStorage
-        localStorage.setItem("token", token);
-        localStorage.setItem("userId", userId);
-        localStorage.setItem("username", username);
-
-        window.location.href = "/home";
+        login(data.token, data.user_id, data.username);
       } else {
-        // Handle error response
         const errorData = await response.json();
-        const { error } = errorData;
-        setError(error);
+        setError(errorData.error);
       }
     } catch (error) {
       console.error("Error logging in:", error);
       setError("An error occurred. Please try again.");
     }
   };
+
   return (
-    <div className="login-container">
-      <div className="login-box">
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="email">Email:</label>
-            <input
-              type="email"
-              id="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="password">Password:</label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
-          </div>
-          <button type="submit">Login</button>
-        </form>
-      </div>
+    <div className="login-wrapper">
+      <form onSubmit={handleSubmit}>
+        <h1>Login</h1>
+
+        <div className="input-box">
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <FaUser className="icon" />
+        </div>
+
+        <div className="input-box">
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <FaLock className="icon" />
+        </div>
+
+        {error && <p className="error">{error}</p>}
+
+        <button type="submit">Login</button>
+
+        <div className="forgot">
+          <a href="/forgot-password">Forgot password?</a>
+        </div>
+
+        <div className="register">
+          <p>
+            Don't have an account? <a href="/register">Register Now!</a>
+          </p>
+        </div>
+      </form>
     </div>
   );
 };

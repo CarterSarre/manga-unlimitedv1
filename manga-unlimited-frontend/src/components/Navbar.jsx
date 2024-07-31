@@ -1,11 +1,12 @@
 import React, { useState, useRef, useEffect } from "react";
 import { FaSearch } from "react-icons/fa";
 import { format, parseISO } from "date-fns";
+import { useAuth } from "../authContext";
 import "../styles/navbar.css";
 
 export default function Navbar() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [username, setUsername] = useState("");
+  const apiUrl = import.meta.env.VITE_API_KEY;
+  const { user, logout } = useAuth();
   const [input, setInput] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [profileDropdown, setProfileDropdown] = useState(false);
@@ -14,26 +15,10 @@ export default function Navbar() {
   const searchDropdownRef = useRef(null);
   const profileDropdownRef = useRef(null);
 
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    const storedUsername = localStorage.getItem("username");
-    setIsLoggedIn(!!token);
-    if (storedUsername) {
-      setUsername(storedUsername);
-    }
-
-    return () => {};
-  }, []);
-
-  const logout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("userId");
-    setIsLoggedIn(false);
-    window.location.href = "/home";
-  };
+  const isLoggedIn = !!user;
 
   const fetchManga = (value) => {
-    fetch(`http://localhost:3000/api/search?title=${value}`)
+    fetch(`${apiUrl}/api/search?title=${value}`)
       .then((response) => response.json())
       .then((json) => {
         setSearchResults(json.slice(0, 5));
@@ -91,11 +76,10 @@ export default function Navbar() {
   }, []);
 
   const handleCollectionClick = () => {
-    const userId = localStorage.getItem("userId");
-    if (userId) {
+    if (user && user.user_id) {
       window.location.href = "/collection";
     } else {
-      console.error("User ID not found");
+      window.location.href = "/login";
     }
   };
 
@@ -168,7 +152,7 @@ export default function Navbar() {
                 onClick={toggleProfileDropdown}
                 className="profile-button"
               >
-                {username}
+                {user.username}
               </button>
               {profileDropdown && (
                 <div className="profile-dropdown">

@@ -1,9 +1,59 @@
-import React from "react";
+import React, { useState } from "react";
+import { FaUser } from "react-icons/fa";
+import "../styles/authentication.css";
 
 const ForgotPassword = () => {
+  const apiUrl = import.meta.env.VITE_API_KEY;
+  const [email, setEmail] = useState("");
+  const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    try {
+      const response = await fetch(`${apiUrl}/api/forgot-password`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      if (response.ok) {
+        setSuccess("Password reset link has been sent to your email.");
+      } else {
+        const errorData = await response.json();
+        setError(errorData.error);
+      }
+    } catch (error) {
+      console.error("Error sending password reset email:", error);
+      setError("An error occurred. Please try again.");
+    }
+  };
+
   return (
-    <div>
-      <h1>ForgotPassword</h1>
+    <div className="forgot-password-wrapper">
+      <form onSubmit={handleSubmit}>
+        <h1>Forgot Password</h1>
+
+        <div className="input-box">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <FaUser className="icon" />
+        </div>
+
+        {success && <p className="success">{message}</p>}
+
+        {error && <p className="error">{error}</p>}
+
+        <button type="submit">Send Reset Link</button>
+      </form>
     </div>
   );
 };

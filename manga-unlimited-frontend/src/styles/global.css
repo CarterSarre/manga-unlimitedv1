@@ -1,12 +1,43 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
 
 body {
-  padding: 65px 165px; /* Match the height of the navbar */
-    margin: 0; /* Ensure there's no default margin */
-    font-family: 'Roboto', sans-serif;
-    overflow-y: scroll;
+  margin: 0;
+  padding: 65px 165px;
+  font-family: 'Roboto', sans-serif;
+  background-color: #FFFFFF;
+  color: #333333;
+  line-height: 1.6;
+  overflow-y: scroll;
+}
+
+.error {
+  color: #FF0000;
+}
+
+.success {
+  color: #008000;
+}
+
+@media (max-width: 1200px) {
+  body {
+    padding: 65px 0px;
   }
-  
-  main {
-    padding-top: 45px; /* If you have a main container, use this instead of body */
+}
+
+@media (max-width: 900px) {
+  body {
+    padding: 65px 0px;
   }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 65px 0px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 65px 0px;
+  }
+}
