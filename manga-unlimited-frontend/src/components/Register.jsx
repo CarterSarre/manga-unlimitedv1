@@ -1,23 +1,59 @@
-import React, { useState } from "react";
-import { FaUser, FaLock } from "react-icons/fa";
+import React, { useState, useEffect } from "react";
+import { FaUser, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../authContext";
 import "../styles/authentication.css";
 
 const Register = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
+  const navigate = useNavigate();
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
+  const [isButtonDisabled, setIsButtonDisabled] = useState(true);
   const [error, setError] = useState("");
-  const { login } = useAuth();
+  const [isLoading, setIsLoading] = useState(false);
+  const { user, login } = useAuth();
+
+  useEffect(() => {
+    if (user) {
+      navigate("/home");
+    }
+  }, [user, navigate]);
+
+  useEffect(() => {
+    setIsButtonDisabled(!username || !email || !password || !passwordConfirm);
+  }, [username, email, password, passwordConfirm]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsLoading(true);
+
+    if (username.trim().length < 1) {
+      setError("Username cannot be empty.");
+      return;
+    }
+
+    if (email.trim().length < 1) {
+      setError("Email cannot be empty.");
+      return;
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      setError("Email is invalid.");
+      return;
+    }
+
+    if (password.length < 8) {
+      setError("Password must be at least 8 characters long.");
+      return;
+    }
 
     if (password !== passwordConfirm) {
-      setMessage("Passwords do not match.");
+      setError("Passwords do not match.");
       return;
     }
 
@@ -34,6 +70,8 @@ const Register = () => {
           password_confirm: passwordConfirm,
         }),
       });
+
+      setIsLoading(false);
 
       if (response.ok) {
         const data = await response.json();
@@ -76,29 +114,45 @@ const Register = () => {
 
         <div className="input-box">
           <input
-            type="password"
+            type={showPassword ? "text" : "password"}
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
           <FaLock className="icon" />
+          <button
+            type="button"
+            className="toggle-password-visibility"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? <FaEyeSlash /> : <FaEye />}
+          </button>
         </div>
 
         <div className="input-box">
           <input
-            type="password"
+            type={showPasswordConfirm ? "text" : "password"}
             placeholder="Confirm Password"
             value={passwordConfirm}
             onChange={(e) => setPasswordConfirm(e.target.value)}
             required
           />
           <FaLock className="icon" />
+          <button
+            type="button"
+            className="toggle-password-visibility"
+            onClick={() => setShowPasswordConfirm(!showPasswordConfirm)}
+          >
+            {showPasswordConfirm ? <FaEyeSlash /> : <FaEye />}
+          </button>
         </div>
 
         {error && <p className="error">{error}</p>}
 
-        <button type="submit">Register</button>
+        <button type="submit" disabled={isButtonDisabled}>
+          {isLoading ? "Registering..." : "Register"}
+        </button>
 
         <div className="login">
           <p>

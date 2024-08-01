@@ -21,13 +21,26 @@
     transform: translateY(-50%);
     color: white;
   }
+
+  .toggle-password-visibility {
+    position: absolute;
+    text-decoration: none !important;
+    background: none !important;
+    border: none !important;
+    top: 0;
+    right: 0;
+    z-index: 10000;
+    cursor: pointer;
+    height: 99% !important;
+    width: 10% !important;
+  }
   
   /* Login Wrapper */
   .login-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    height: 80vh;
     color: white;
   }
   
@@ -69,7 +82,7 @@
   }
 
   .login-wrapper button {
-    width: 100%;
+    width: 102%;
     padding: 0.75rem;
     border: none;
     border-radius: 4px;
@@ -81,7 +94,12 @@
   }
   
   .login-wrapper button:hover {
-    background-color: #444;
+    background-color: #555;
+  }
+
+  .login-wrapper button:disabled {
+    background-color: #222;
+    cursor: not-allowed;
   }
   
   .login-wrapper a {
@@ -92,13 +110,13 @@
   .login-wrapper a:hover {
     text-decoration: underline;
   }
-  
+
   /* Register Wrapper */
   .register-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    height: 80vh;
     color: white;
   }
   
@@ -127,7 +145,7 @@
   }
 
   .register-wrapper button {
-    width: 100%;
+    width: 102%;
     padding: 0.75rem;
     border: none;
     border-radius: 4px;
@@ -139,7 +157,12 @@
   }
   
   .register-wrapper button:hover {
-    background-color: #444;
+    background-color: #555;
+  }
+
+  .register-wrapper button:disabled {
+    background-color: #222;
+    cursor: not-allowed;
   }
   
   .register-wrapper a {
@@ -156,7 +179,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    height: 80vh;
     color: white;
   }
   
@@ -176,7 +199,7 @@
   }
 
   .reset-password-wrapper button {
-    width: 100%;
+    width: 102%;
     padding: 0.75rem;
     border: none;
     border-radius: 4px;
@@ -188,7 +211,12 @@
   }
   
   .reset-password-wrapper button:hover {
-    background-color: #444;
+    background-color: #555;
+  }
+
+  .reset-password-wrapper button:disabled {
+    background-color: #222;
+    cursor: not-allowed;
   }
   
   /* Forgot Password Wrapper */
@@ -196,7 +224,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    height: 80vh;
     color: white;
   }
   
@@ -216,7 +244,7 @@
   }
 
   .forgot-password-wrapper button {
-    width: 100%;
+    width: 102%;
     padding: 0.75rem;
     border: none;
     border-radius: 4px;
@@ -228,6 +256,22 @@
   }
   
   .forgot-password-wrapper button:hover {
-    background-color: #444;
+    background-color: #555;
   }
+
+  .forgot-password-wrapper button:disabled {
+    background-color: #222;
+    cursor: not-allowed;
+  }
+
+  .login a {
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+
+  .login a:hover {
+    text-decoration: underline;
+  }
+
+
   

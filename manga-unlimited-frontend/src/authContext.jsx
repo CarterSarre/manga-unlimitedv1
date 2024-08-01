@@ -1,10 +1,13 @@
-// authContext.jsx
+// src/context/authContext.jsx
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -18,6 +21,7 @@ export const AuthProvider = ({ children }) => {
         user_id: storedUserId,
       });
     }
+    setLoading(false);
   }, []);
 
   const login = (token, userId, username) => {
@@ -26,7 +30,7 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem("username", username);
 
     setUser({ token, username, user_id: userId });
-    window.location.href = "/home";
+    navigate("/home");
   };
 
   const logout = () => {
@@ -34,8 +38,12 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem("user_id");
     localStorage.removeItem("username");
     setUser(null);
-    window.location.href = "/home";
+    navigate("/home");
   };
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
 
   return (
     <AuthContext.Provider value={{ user, login, logout }}>

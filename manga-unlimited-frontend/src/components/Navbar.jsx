@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { FaSearch } from "react-icons/fa";
 import { format, parseISO } from "date-fns";
 import { useAuth } from "../authContext";
@@ -6,6 +7,7 @@ import "../styles/navbar.css";
 
 export default function Navbar() {
   const apiUrl = import.meta.env.VITE_API_KEY;
+  const navigate = useNavigate();
   const { user, logout } = useAuth();
   const [input, setInput] = useState("");
   const [searchResults, setSearchResults] = useState([]);
@@ -57,6 +59,11 @@ export default function Navbar() {
     }
   };
 
+  const handleSearchResultClick = () => {
+    setSearchDropdown(false);
+    setInput("");
+  };
+
   const handleInputFocus = () => {
     if (input) {
       setSearchDropdown(true);
@@ -77,9 +84,9 @@ export default function Navbar() {
 
   const handleCollectionClick = () => {
     if (user && user.user_id) {
-      window.location.href = "/collection";
+      navigate("/collection");
     } else {
-      window.location.href = "/login";
+      navigate("/login");
     }
   };
 
@@ -88,15 +95,15 @@ export default function Navbar() {
       <div className="nav-left">
         <ul>
           <li>
-            <a href="/home" className="site-title">
+            <Link to="/home" className="site-title">
               Manga Unlimited
-            </a>
+            </Link>
           </li>
           <li>
-            <a href="/browse">Browse</a>
+            <Link to="/browse">Browse</Link>
           </li>
           <li>
-            <a href="/forum">Forum</a>
+            <Link to="/forum">Forum</Link>
           </li>
           {isLoggedIn && (
             <li>
@@ -119,10 +126,11 @@ export default function Navbar() {
           {searchDropdown && searchResults.length > 0 && (
             <div className="search-dropdown" ref={searchDropdownRef}>
               {searchResults.map((result, index) => (
-                <a
-                  href={`/manga/${result.manga_id}`}
+                <Link
+                  to={`/manga/${result.manga_id}`}
                   key={index}
                   className="search-result-item"
+                  onClick={handleSearchResultClick}
                 >
                   <img
                     src={result.cover_image}
@@ -138,7 +146,7 @@ export default function Navbar() {
                       Published: {formatDate(result.publish_Date)}
                     </span>
                   </div>
-                </a>
+                </Link>
               ))}
             </div>
           )}
@@ -156,7 +164,7 @@ export default function Navbar() {
               </button>
               {profileDropdown && (
                 <div className="profile-dropdown">
-                  <a href="/profile">Profile</a>
+                  <Link to="/profile">Profile</Link>
                   <button onClick={handleCollectionClick}>Collection</button>
                   <button onClick={logout}>Logout</button>
                 </div>
@@ -164,8 +172,8 @@ export default function Navbar() {
             </div>
           ) : (
             <div className="button-container">
-              <a href="/login">Login</a>
-              <a href="/register">Register</a>
+              <Link to="/login">Login</Link>
+              <Link to="/register">Register</Link>
             </div>
           )}
         </div>

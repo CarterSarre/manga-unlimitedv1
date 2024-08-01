@@ -1,15 +1,29 @@
 // Login.jsx
-import React, { useState } from "react";
-import { FaUser, FaLock } from "react-icons/fa";
+import React, { useState, useEffect } from "react";
+import { FaUser, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../authContext";
 import "../styles/authentication.css";
 
 const Login = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const { login } = useAuth();
+  const [showPassword, setShowPassword] = useState(false);
+  const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+  const { user, login } = useAuth();
+
+  useEffect(() => {
+    if (user) {
+      navigate("/home");
+    }
+  }, [user, navigate]);
+
+  useEffect(() => {
+    setIsButtonDisabled(!email || !password);
+  }, [email, password]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -54,18 +68,28 @@ const Login = () => {
 
         <div className="input-box">
           <input
-            type="password"
+            type={showPassword ? "text" : "password"}
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
           <FaLock className="icon" />
+          <button
+            type="button"
+            className="toggle-password-visibility"
+            onClick={() => setShowPassword(!showPassword)}
+            aria-label="Toggle password visibility"
+          >
+            {showPassword ? <FaEyeSlash /> : <FaEye />}
+          </button>
         </div>
 
         {error && <p className="error">{error}</p>}
 
-        <button type="submit">Login</button>
+        <button type="submit" disabled={isButtonDisabled}>
+          Login
+        </button>
 
         <div className="forgot">
           <a href="/forgot-password">Forgot password?</a>

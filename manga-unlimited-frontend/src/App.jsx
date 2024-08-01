@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from "react";
+import React from "react";
 import "./styles/global.css";
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
 import Register from "./components/Register";
@@ -18,10 +18,12 @@ import AddNewManga from "./pages/AddNewManga";
 import AddNewVolume from "./pages/AddNewVolume";
 import Login from "./components/Login";
 import ResetPassword from "./components/ResetPassword";
+import NotFound from "./components/NotFound";
+import PrivateRoute from "./components/PrivateRoute";
 
 const App = () => {
   return (
-    <Router>
+    <>
       <Navbar />
       <Routes>
         <Route path="/home" element={<Home />} />
@@ -33,15 +35,23 @@ const App = () => {
         <Route path="/forum" element={<Forum />} />
         <Route path="/create-forum-post" element={<CreateForumPost />} />
         <Route path="/forum-post/:id" element={<ForumPost />} />
-        <Route path="/collection" element={<Collection />} />
+        <Route
+          path="/collection"
+          element={
+            <PrivateRoute>
+              <Collection />
+            </PrivateRoute>
+          }
+        />
         <Route path="/manga/:id" element={<Manga />} />
         <Route path="/volume/:id" element={<Volume />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/edit-featured-manga" element={<EditFeaturedManga />} />
         <Route path="/add-new-manga" element={<AddNewManga />} />
         <Route path="/add-new-volume" element={<AddNewVolume />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
-    </Router>
+    </>
   );
 };
 

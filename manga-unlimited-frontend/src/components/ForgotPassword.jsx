@@ -12,6 +12,7 @@ const ForgotPassword = () => {
     event.preventDefault();
 
     try {
+      setError("");
       const response = await fetch(`${apiUrl}/api/forgot-password`, {
         method: "POST",
         headers: {
@@ -25,11 +26,18 @@ const ForgotPassword = () => {
       } else {
         const errorData = await response.json();
         setError(errorData.error);
+        setSuccess("");
       }
     } catch (error) {
       console.error("Error sending password reset email:", error);
       setError("An error occurred. Please try again.");
+      setSuccess("");
     }
+  };
+
+  const validateEmail = (email) => {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(String(email).toLowerCase());
   };
 
   return (
@@ -48,11 +56,17 @@ const ForgotPassword = () => {
           <FaUser className="icon" />
         </div>
 
-        {success && <p className="success">{message}</p>}
+        {success && <p className="success">{success}</p>}
 
         {error && <p className="error">{error}</p>}
 
-        <button type="submit">Send Reset Link</button>
+        <button type="submit" disabled={!validateEmail(email)}>
+          Send Reset Link
+        </button>
+
+        <div className="login">
+          <a href="/login">Back to login</a>
+        </div>
       </form>
     </div>
   );

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { FaLock } from "react-icons/fa";
+import { FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import "../styles/authentication.css";
 
 const ResetPassword = () => {
@@ -9,8 +9,15 @@ const ResetPassword = () => {
   const navigate = useNavigate();
   const [password, setPassword] = useState("");
   const [passwordConfirm, setPasswordConfirm] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
+  const [isButtonDisabled, setIsButtonDisabled] = useState(true);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  useEffect(() => {
+    setIsButtonDisabled(!password || !passwordConfirm);
+  }, [password, passwordConfirm]);
 
   useEffect(() => {
     if (success) {
@@ -31,10 +38,15 @@ const ResetPassword = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ token, password }),
+        body: JSON.stringify({
+          token,
+          password,
+          password_confirm: passwordConfirm,
+        }),
       });
 
       if (response.ok) {
+        setError("");
         setSuccess("Password has been reset successfully.");
       } else {
         const errorData = await response.json();
@@ -53,31 +65,47 @@ const ResetPassword = () => {
 
         <div className="input-box">
           <input
-            type="password"
-            placeholder="New Password"
+            type={showPassword ? "text" : "password"}
+            placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
           />
           <FaLock className="icon" />
+          <button
+            type="button"
+            className="toggle-password-visibility"
+            onClick={() => setShowPassword(!showPassword)}
+          >
+            {showPassword ? <FaEyeSlash /> : <FaEye />}
+          </button>
         </div>
 
         <div className="input-box">
           <input
-            type="password"
-            placeholder="Confirm New Password"
+            type={showPasswordConfirm ? "text" : "password"}
+            placeholder="Confirm Password"
             value={passwordConfirm}
             onChange={(e) => setPasswordConfirm(e.target.value)}
             required
           />
           <FaLock className="icon" />
+          <button
+            type="button"
+            className="toggle-password-visibility"
+            onClick={() => setShowPasswordConfirm(!showPasswordConfirm)}
+          >
+            {showPasswordConfirm ? <FaEyeSlash /> : <FaEye />}
+          </button>
         </div>
 
         {success && <p className="success">{success}</p>}
 
         {error && <p className="error">{error}</p>}
 
-        <button type="submit">Reset Password</button>
+        <button type="submit" disabled={isButtonDisabled}>
+          Reset Password
+        </button>
       </form>
     </div>
   );
