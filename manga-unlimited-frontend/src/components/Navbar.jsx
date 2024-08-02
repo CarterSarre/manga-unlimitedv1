@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { FaSearch } from "react-icons/fa";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { FaSearch, FaBars, FaUserCircle } from "react-icons/fa";
+import BurgerMenu from "./BurgerMenu";
+import ProfileMenu from "./ProfileMenu";
 import { format, parseISO } from "date-fns";
 import { useAuth } from "../authContext";
 import "../styles/navbar.css";
@@ -8,14 +10,19 @@ import "../styles/navbar.css";
 export default function Navbar() {
   const apiUrl = import.meta.env.VITE_API_KEY;
   const navigate = useNavigate();
+  const location = useLocation();
   const { user, logout } = useAuth();
   const [input, setInput] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [profileDropdown, setProfileDropdown] = useState(false);
+  const [profileIconDropdown, setProfileIconDropdown] = useState(false);
   const [searchDropdown, setSearchDropdown] = useState(false);
+  const [showBurgerMenu, setShowBurgerMenu] = useState(false);
   const searchWrapperRef = useRef(null);
   const searchDropdownRef = useRef(null);
   const profileDropdownRef = useRef(null);
+  const profileIconDropdownRef = useRef(null);
+  const burgerDropdownRef = useRef(null);
 
   const isLoggedIn = !!user;
 
@@ -38,8 +45,21 @@ export default function Navbar() {
     }
   };
 
+  const formatDate = (dateString) => {
+    const date = parseISO(dateString);
+    return format(date, "MMMM do, yyyy");
+  };
+
   const toggleProfileDropdown = () => {
     setProfileDropdown(!profileDropdown);
+  };
+
+  const toggleBurgerMenu = () => {
+    setShowBurgerMenu(!showBurgerMenu);
+  };
+
+  const toggleProfileIconDropdown = () => {
+    setProfileIconDropdown(!profileIconDropdown);
   };
 
   const handleClickOutside = (event) => {
@@ -57,6 +77,20 @@ export default function Navbar() {
     ) {
       setProfileDropdown(false);
     }
+
+    if (
+      burgerDropdownRef.current &&
+      !burgerDropdownRef.current.contains(event.target)
+    ) {
+      setShowBurgerMenu(false);
+    }
+
+    if (
+      profileIconDropdownRef.current &&
+      !profileIconDropdownRef.current.contains(event.target)
+    ) {
+      setProfileIconDropdown(false);
+    }
   };
 
   const handleSearchResultClick = () => {
@@ -64,15 +98,16 @@ export default function Navbar() {
     setInput("");
   };
 
+  const handleCollectionClick = () => {
+    if (user && user.user_id) {
+      navigate("/collection");
+    }
+  };
+
   const handleInputFocus = () => {
     if (input) {
       setSearchDropdown(true);
     }
-  };
-
-  const formatDate = (dateString) => {
-    const date = parseISO(dateString);
-    return format(date, "MMMM do, yyyy");
   };
 
   useEffect(() => {
@@ -82,35 +117,43 @@ export default function Navbar() {
     };
   }, []);
 
-  const handleCollectionClick = () => {
-    if (user && user.user_id) {
-      navigate("/collection");
-    } else {
-      navigate("/login");
-    }
-  };
+  useEffect(() => {
+    setProfileDropdown(false);
+    setSearchDropdown(false);
+    setShowBurgerMenu(false);
+    setProfileIconDropdown(false);
+  }, [location]);
 
   return (
     <nav className="nav">
       <div className="nav-left">
-        <ul>
-          <li>
-            <Link to="/home" className="site-title">
-              Manga Unlimited
-            </Link>
-          </li>
-          <li>
-            <Link to="/browse">Browse</Link>
-          </li>
-          <li>
-            <Link to="/forum">Forum</Link>
-          </li>
-          {isLoggedIn && (
-            <li>
-              <button onClick={handleCollectionClick}>Collection</button>
-            </li>
+        <div ref={burgerDropdownRef}>
+          <FaBars className="burger-menu-icon" onClick={toggleBurgerMenu} />
+          {showBurgerMenu && (
+            <BurgerMenu
+              isLoggedIn={isLoggedIn}
+              handleCollectionClick={handleCollectionClick}
+            />
           )}
-        </ul>
+        </div>
+        <div className={`links`}>
+          <ul>
+            <li>
+              <Link to="/home">Manga Unlimited</Link>
+            </li>
+            <li>
+              <Link to="/browse">Browse</Link>
+            </li>
+            <li>
+              <Link to="/forum">Forum</Link>
+            </li>
+            {isLoggedIn && (
+              <li>
+                <button onClick={handleCollectionClick}>Collection</button>
+              </li>
+            )}
+          </ul>
+        </div>
       </div>
       <div className="nav-middle">
         <div className="nav-search-wrapper" ref={searchWrapperRef}>
@@ -154,6 +197,19 @@ export default function Navbar() {
       </div>
       <div className="nav-right">
         <div className="profile-container">
+          <div ref={profileIconDropdownRef}>
+            <FaUserCircle
+              className="profile-menu-icon"
+              onClick={toggleProfileIconDropdown}
+            />
+            {profileIconDropdown && (
+              <ProfileMenu
+                isLoggedIn={isLoggedIn}
+                handleCollectionClick={handleCollectionClick}
+                logout={logout}
+              />
+            )}
+          </div>
           {isLoggedIn ? (
             <div className="profile-menu" ref={profileDropdownRef}>
               <button

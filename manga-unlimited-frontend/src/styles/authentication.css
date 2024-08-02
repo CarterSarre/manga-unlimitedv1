@@ -273,5 +273,45 @@
     text-decoration: underline;
   }
 
-
+  @media (max-width: 768px) {
+    .input-box input {
+      width: 88%;
+    }
+  
+    .login-wrapper form, .register-wrapper form, .reset-password-wrapper form, .forgot-password-wrapper form {
+      padding: 1rem;
+      max-width: 90%;
+    }
+  
+    .login-wrapper h1, .register-wrapper h1, .reset-password-wrapper h1, .forgot-password-wrapper h1 {
+      font-size: 1.5rem;
+    }
+  
+    .login-wrapper button, .register-wrapper button, .reset-password-wrapper button, .forgot-password-wrapper button {
+      width: 100%;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .input-box input {
+      width: 88%;
+      padding: 0.5rem;
+      padding-left: 2rem;
+    }
+  
+    .login-wrapper form, .register-wrapper form, .reset-password-wrapper form, .forgot-password-wrapper form {
+      padding: 0.5rem;
+      max-width: 100%;
+    }
+  
+    .login-wrapper h1, .register-wrapper h1, .reset-password-wrapper h1, .forgot-password-wrapper h1 {
+      font-size: 1.25rem;
+    }
+  
+    .login-wrapper button, .register-wrapper button, .reset-password-wrapper button, .forgot-password-wrapper button {
+      width: 100%;
+      padding: 0.5rem;
+      font-size: 0.875rem;
+    }
+  }
   
