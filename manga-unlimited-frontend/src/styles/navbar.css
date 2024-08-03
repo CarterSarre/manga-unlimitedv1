@@ -36,7 +36,8 @@
   flex: 1;
 }
 
-.nav-left ul {
+.nav-left ul,
+.nav-right ul {
   display: flex;
   list-style-type: none;
   margin: 0;
@@ -280,6 +281,11 @@
     padding: 0 5px;
   }
 
+  .nav a,
+  .nav button {
+    font-size: 3vw;
+  }
+
   .nav-search-wrapper {
     min-width: 230px;
   }
@@ -347,6 +353,11 @@
 @media (max-width: 575px ) {
   .nav{
     padding: 10px 0px;
+  }
+
+  .nav a,
+  .nav button {
+    font-size: 3vw;
   }
 
   .nav-left{
