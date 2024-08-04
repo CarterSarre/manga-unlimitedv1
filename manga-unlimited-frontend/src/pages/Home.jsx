@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "../styles/home.css";
+import { useAuth } from "../authContext";
 const Home = () => {
   const [featuredManga, setFeaturedManga] = useState([]);
+  const { user } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
+    console.log(user);
     fetch("http://localhost:3000/api/featured")
       .then((response) => response.json())
       .then((data) => setFeaturedManga(data));
@@ -19,6 +22,13 @@ const Home = () => {
     <div className="home">
       <h1>Welcome to Manga Unlimited!</h1>
       <h2>Featured Manga</h2>
+
+      {user && user.isAdmin && (
+        <Link to="/edit-featured-manga" className="edit-featured-manga">
+          Edit
+        </Link>
+      )}
+
       <div className="featured-manga-grid">
         {featuredManga.map((item) => (
           <div

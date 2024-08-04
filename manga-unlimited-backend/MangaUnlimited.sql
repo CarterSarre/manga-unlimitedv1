@@ -52,14 +52,11 @@ CREATE TABLE users (
     username VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
     password VARCHAR(255) NOT NULL,
-    admin BOOLEAN DEFAULT FALSE,
+    isAdmin BOOLEAN DEFAULT FALSE,
     reset_password_token VARCHAR(255),
     reset_password_expires DATETIME,
     INDEX (user_id)
 ) AUTO_INCREMENT = 100;
-
-INSERT INTO users (username, email, password, admin)
-VALUES ('test_user', 'test_user@example.com', 'securepassword', true);
 
 CREATE TABLE manga_collection (
     user_id INT,
@@ -69,7 +66,6 @@ CREATE TABLE manga_collection (
     FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
 );
 
--- Volume Collection Table
 CREATE TABLE volume_collection (
     user_id INT,
     volume_id INT,

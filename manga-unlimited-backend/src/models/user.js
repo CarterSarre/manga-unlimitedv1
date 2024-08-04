@@ -21,7 +21,7 @@ const Users = sequelize.define(
       type: DataTypes.STRING(255),
       allowNull: false,
     },
-    admin: {
+    isAdmin: {
       type: DataTypes.BOOLEAN,
       defaultValue: false,
     },

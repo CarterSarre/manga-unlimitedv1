@@ -13,23 +13,26 @@ export const AuthProvider = ({ children }) => {
     const token = localStorage.getItem("token");
     const storedUsername = localStorage.getItem("username");
     const storedUserId = localStorage.getItem("user_id");
+    const storedIsAdmin = localStorage.getItem("isAdmin");
 
-    if (token && storedUsername && storedUserId) {
+    if (token && storedUsername && storedUserId && storedIsAdmin !== null) {
       setUser({
         token: token,
         username: storedUsername,
         user_id: storedUserId,
+        isAdmin: storedIsAdmin === "true",
       });
     }
     setLoading(false);
   }, []);
 
-  const login = (token, userId, username) => {
+  const login = (token, userId, username, isAdmin) => {
     localStorage.setItem("token", token);
     localStorage.setItem("user_id", userId);
     localStorage.setItem("username", username);
+    localStorage.setItem("isAdmin", isAdmin.toString());
 
-    setUser({ token, username, user_id: userId });
+    setUser({ token, username, user_id: userId, isAdmin });
     navigate("/home");
   };
 
@@ -37,6 +40,7 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem("token");
     localStorage.removeItem("user_id");
     localStorage.removeItem("username");
+    localStorage.removeItem("isAdmin");
     setUser(null);
     navigate("/home");
   };

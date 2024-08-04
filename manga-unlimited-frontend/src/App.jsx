@@ -20,12 +20,15 @@ import Login from "./components/Login";
 import ResetPassword from "./components/ResetPassword";
 import NotFound from "./components/NotFound";
 import PrivateRoute from "./components/PrivateRoute";
+import AdminRoute from "./components/AdminRoute";
+import NotAuthorized from "./components/NotAuthorized";
 
 const App = () => {
   return (
     <>
       <Navbar />
       <Routes>
+        <Route path="/" element={<Home />} />
         <Route path="/home" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -46,9 +49,31 @@ const App = () => {
         <Route path="/manga/:id" element={<Manga />} />
         <Route path="/volume/:id" element={<Volume />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/edit-featured-manga" element={<EditFeaturedManga />} />
-        <Route path="/add-new-manga" element={<AddNewManga />} />
-        <Route path="/add-new-volume" element={<AddNewVolume />} />
+        <Route
+          path="/edit-featured-manga"
+          element={
+            <AdminRoute>
+              <EditFeaturedManga />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/add-new-manga"
+          element={
+            <AdminRoute>
+              <AddNewManga />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/add-new-volume"
+          element={
+            <AdminRoute>
+              <AddNewVolume />
+            </AdminRoute>
+          }
+        />
+        <Route path="/not-authorized" element={<NotAuthorized />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

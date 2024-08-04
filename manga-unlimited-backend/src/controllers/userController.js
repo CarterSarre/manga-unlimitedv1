@@ -101,7 +101,12 @@ const register = async (req, res) => {
 
     res
       .status(201)
-      .json({ token, user_id: newUser.user_id, username: newUser.username });
+      .json({
+        token,
+        user_id: newUser.user_id,
+        username: newUser.username,
+        isAdmin: false,
+      });
   } catch (error) {
     console.error("Error registering user:", error.message);
     res
@@ -124,7 +129,12 @@ const login = async (req, res) => {
       expiresIn: "1h",
     });
 
-    res.json({ token, user_id: user.user_id, username: user.username });
+    res.json({
+      token,
+      user_id: user.user_id,
+      username: user.username,
+      isAdmin: user.isAdmin,
+    });
   } catch (error) {
     console.error("Error logging in user: ", error.message);
     res

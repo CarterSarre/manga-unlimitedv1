@@ -39,7 +39,7 @@ const Login = () => {
 
       if (response.ok) {
         const data = await response.json();
-        login(data.token, data.user_id, data.username);
+        login(data.token, data.user_id, data.username, data.isAdmin);
       } else {
         const errorData = await response.json();
         setError(errorData.error);
