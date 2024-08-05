@@ -1,6 +1,7 @@
 const Sequelize = require("sequelize");
 const Manga = require("../models/manga");
 
+// Fetch all manga records from the database
 const getAllManga = async (req, res) => {
   try {
     const manga = await Manga.findAll();
@@ -11,6 +12,7 @@ const getAllManga = async (req, res) => {
   }
 };
 
+// Fetch a manga record by its ID
 const getMangaById = async (req, res) => {
   const { id } = req.params;
 
@@ -24,10 +26,11 @@ const getMangaById = async (req, res) => {
     }
   } catch (error) {
     console.error("Error fetching manga by ID: ", error);
-    res.status(500).json({ error: "Interal Server Error" });
+    res.status(500).json({ error: "Internal Server Error" });
   }
 };
 
+// Fetch a manga record by its title
 const getMangaByTitle = async (req, res) => {
   const { title } = req.params;
 
@@ -41,10 +44,11 @@ const getMangaByTitle = async (req, res) => {
     }
   } catch (error) {
     console.error("Error fetching manga by Title: ", error);
-    res.status(500).json({ error: "Interal Server Error" });
+    res.status(500).json({ error: "Internal Server Error" });
   }
 };
 
+// Create a new manga record
 const createManga = async (req, res) => {
   try {
     const {
@@ -57,12 +61,14 @@ const createManga = async (req, res) => {
       rating,
     } = req.body;
 
+    // Check if required fields are provided
     if (!title || !author || !genre || !cover_image) {
       return res
         .status(400)
         .json({ error: "Please provide all required fields." });
     }
 
+    // Create new manga record
     const newManga = await Manga.create({
       title,
       author,
@@ -80,6 +86,7 @@ const createManga = async (req, res) => {
   }
 };
 
+// Update an existing manga record
 const updateManga = async (req, res) => {
   const { id } = req.params;
   const { title, author, genre, synopsis, publish_Date, cover_image, rating } =
@@ -89,6 +96,7 @@ const updateManga = async (req, res) => {
     const manga = await Manga.findByPk(id);
 
     if (manga) {
+      // Update manga details
       manga.title = title || manga.title;
       manga.author = author || manga.author;
       manga.genre = genre || manga.genre;
@@ -108,6 +116,7 @@ const updateManga = async (req, res) => {
   }
 };
 
+// Delete a manga record
 const deleteManga = async (req, res) => {
   const { id } = req.params;
 
@@ -127,6 +136,7 @@ const deleteManga = async (req, res) => {
   }
 };
 
+// Fetch manga records with filters and sorting options
 const getFilteredManga = async (req, res) => {
   const { genre, title, sortBy, sortOrder } = req.query;
 
@@ -157,6 +167,7 @@ const getFilteredManga = async (req, res) => {
   }
 };
 
+// Search manga records by title with a limit of 5 results
 const searchManga = async (req, res) => {
   try {
     const query = req.query.title.toLowerCase();

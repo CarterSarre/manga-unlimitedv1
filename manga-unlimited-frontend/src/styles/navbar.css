@@ -77,14 +77,14 @@
   flex-direction: column;
   position: absolute;
   top: 100%;
-  width: 100%;
+  width: 150px;
+  right: 0;
   background-color: #fff;
   color: gray;
   border: 1px solid #ccc;
   border-radius: 5px;
   overflow: hidden;
   z-index: 1001;
-  margin-left: auto;
 }
 
 .profile-dropdown a,

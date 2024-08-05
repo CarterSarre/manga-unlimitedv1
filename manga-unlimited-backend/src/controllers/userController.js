@@ -4,7 +4,11 @@ const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 const nodemailer = require("nodemailer");
 const { Op } = require("sequelize");
-const { validateEmail, validateUsername } = require("../utils/validator");
+const {
+  validateEmail,
+  validateUsername,
+  validatePassword,
+} = require("../utils/validator");
 
 const secret = process.env.JWT_SECRET;
 
@@ -26,7 +30,8 @@ const register = async (req, res) => {
 
     if (!validateUsername(username)) {
       return res.status(400).json({
-        error: "Username can only contain letters, numbers, and underscores.",
+        error:
+          "Username must be between 3 and 15 characters long and can only contain letters, numbers, and underscores.",
       });
     }
     const existingUser = await User.findOne({
@@ -49,10 +54,11 @@ const register = async (req, res) => {
       return res.status(400).json({ error: "Passwords do not match." });
     }
 
-    if (password.length < 8) {
-      return res
-        .status(400)
-        .json({ error: "Password must be at least 8 characters long." });
+    if (!validatePassword(password)) {
+      return res.status(400).json({
+        error:
+          "Password must be at least 8 characters long and can only contain letters, numbers, and underscores.",
+      });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);

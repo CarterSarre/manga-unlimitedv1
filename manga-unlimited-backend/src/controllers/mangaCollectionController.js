@@ -3,14 +3,17 @@ const User = require("../models/user");
 const MangaCollection = require("../models/mangaCollection");
 const Sequelize = require("sequelize");
 
+// Fetch all collected manga by a specific user
 const getCollectedMangaByUser = async (req, res) => {
   const { userId } = req.params;
 
+  // Checks if userId is provided
   if (!userId) {
     return res.status(400).json({ error: "User ID is required" });
   }
 
   try {
+    // Find all collected manga IDs by the user
     const collectedMangaIds = await MangaCollection.findAll({
       where: { user_id: userId },
       attributes: ["manga_id"],
@@ -18,10 +21,12 @@ const getCollectedMangaByUser = async (req, res) => {
 
     const mangaIds = collectedMangaIds.map((item) => item.manga_id);
 
+    // Fetch the manga details for the collected manga IDs
     const collectedManga = await Manga.findAll({
       where: { manga_id: mangaIds },
     });
 
+    // Respond with the collected manga details or a not found message
     if (collectedManga.length > 0) {
       res.status(200).json(collectedManga);
     } else {
@@ -33,9 +38,11 @@ const getCollectedMangaByUser = async (req, res) => {
   }
 };
 
+// Add a manga to a user's collection
 const addMangaToCollection = async (req, res) => {
   const { userId, mangaId } = req.body;
 
+  // Checks if both userId and mangaId are provided
   if (!userId || !mangaId) {
     return res.status(400).json({ error: "User ID and Manga ID are required" });
   }
@@ -44,6 +51,7 @@ const addMangaToCollection = async (req, res) => {
     const user = await User.findByPk(userId);
     const manga = await Manga.findByPk(mangaId);
 
+    // Checks if user and manga exist
     if (!user) {
       return res.status(404).json({ error: "User not found" });
     }
@@ -52,6 +60,7 @@ const addMangaToCollection = async (req, res) => {
       return res.status(404).json({ error: "Manga not found" });
     }
 
+    // Add's manga to the user's collection
     await MangaCollection.create({ user_id: userId, manga_id: mangaId });
 
     res.status(201).json({ message: "Manga added to collection" });
@@ -64,19 +73,22 @@ const addMangaToCollection = async (req, res) => {
   }
 };
 
+// Remove a manga from a user's collection
 const removeMangaFromCollection = async (req, res) => {
   const { userId, mangaId } = req.params;
 
+  // Checks if both userId and mangaId are provided
   if (!userId || !mangaId) {
     return res.status(400).json({ error: "User ID and Manga ID are required" });
   }
 
   try {
+    // Remove manga from the user's collection
     const result = await MangaCollection.destroy({
       where: { user_id: userId, manga_id: mangaId },
     });
 
-    // Returns a status code and message based on if the manga is in the user collection
+    // Responds with a success or not found message
     if (result > 0) {
       res.status(200).json({ message: "Manga removed from collection" });
     } else {
@@ -88,16 +100,18 @@ const removeMangaFromCollection = async (req, res) => {
   }
 };
 
+// Fetch collected manga by a user with optional filters
 const getFilteredManga = async (req, res) => {
   const { userId } = req.params;
   const { genre, title, sortBy, sortOrder } = req.query;
 
+  // Checks if userId is provided
   if (!userId) {
     return res.status(400).json({ error: "userId is required" });
   }
 
   try {
-    // Fetch collected manga IDs for the user
+    // Finds all collected manga IDs by the user
     const collectedManga = await MangaCollection.findAll({
       where: { user_id: userId },
       attributes: ["manga_id"],
@@ -105,19 +119,17 @@ const getFilteredManga = async (req, res) => {
 
     const mangaIds = collectedManga.map((item) => item.manga_id);
 
-    // Checks if the user has any manga in their collection nad returns a message if they don't
+    // Respond with a not found message if no manga is collected
     if (mangaIds.length === 0) {
       return res
         .status(404)
         .json({ message: "No manga collected by this user" });
     }
 
-    // Construct filters
     const filters = { manga_id: mangaIds };
     if (genre) filters.genre = { [Sequelize.Op.like]: `%${genre}%` };
     if (title) filters.title = { [Sequelize.Op.like]: `${title}%` };
 
-    // Construct sorting options
     const sortOptions = [];
     if (sortBy) {
       const order =
@@ -127,12 +139,13 @@ const getFilteredManga = async (req, res) => {
       sortOptions.push([sortBy, order]);
     }
 
-    // Fetch filtered and sorted manga from user's collection
+    // Fetch the filtered manga details
     const manga = await Manga.findAll({
       where: filters,
       order: sortOptions.length ? sortOptions : undefined,
     });
 
+    // Responds with the filtered manga details or a not found message
     if (manga.length > 0) {
       res.status(200).json(manga);
     } else {

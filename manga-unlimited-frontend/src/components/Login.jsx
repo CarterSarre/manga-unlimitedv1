@@ -34,6 +34,7 @@ const Login = () => {
     setLoading(true);
 
     try {
+      setError("");
       const response = await fetch(`${apiUrl}/api/login`, {
         method: "POST",
         headers: {
@@ -43,7 +44,6 @@ const Login = () => {
       });
 
       if (response.ok) {
-        setError("");
         setSuccess("Login successful! Redirecting...");
         const data = await response.json();
         setTimeout(() => {

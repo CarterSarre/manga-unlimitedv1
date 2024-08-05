@@ -1,18 +1,22 @@
-.not-found-wrapper {
+.not-found-wrapper,
+.not-authorized-wrapper {
     text-align: center;
     padding: 50px;
   }
   
-  .not-found-wrapper h1 {
+  .not-found-wrapper h1,
+  .not-authorized-wrapper h1 {
     font-size: 6rem;
     color: #ff0000;
   }
   
-  .not-found-wrapper p {
+  .not-found-wrapper p,
+  .not-authorized-wrapper p {
     font-size: 1.5rem;
   }
   
-  .not-found-wrapper a {
+  .not-found-wrapper a, 
+  .not-authorized-wrapper a {
     display: inline-block; 
     padding: 15px 25px; 
     font-size: 16px; 
@@ -24,6 +28,7 @@
     margin-bottom: 20px
   }
   
-  .not-found-wrapper a:hover {
+  .not-found-wrapper a:hover,
+  .not-authorized-wrapper a:hover {
     background-color: #444;
   }

@@ -35,6 +35,7 @@ const ResetPassword = () => {
     setLoading(true);
 
     try {
+      setError("");
       const response = await fetch(`${apiUrl}/api/reset-password`, {
         method: "POST",
         headers: {
@@ -49,7 +50,6 @@ const ResetPassword = () => {
 
       if (response.ok) {
         setIsButtonDisabled(true);
-        setError("");
         setSuccess("Password has been reset successfully.");
       } else {
         const errorData = await response.json();

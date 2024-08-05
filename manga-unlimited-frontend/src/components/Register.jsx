@@ -55,17 +55,20 @@ const Register = () => {
       return;
     }
 
-    if (password.length < 8) {
-      handleValidationError("Password must be at least 8 characters long.");
-      return;
-    }
-
     if (password !== passwordConfirm) {
       handleValidationError("Passwords do not match.");
       return;
     }
 
+    if (!/^[a-zA-Z0-9_]{8,}$/.test(password)) {
+      handleValidationError(
+        "Password must be at least 8 characters long and can only contain letters, numbers, and underscores."
+      );
+      return;
+    }
+
     try {
+      setError("");
       const response = await fetch(`${apiUrl}/api/register`, {
         method: "POST",
         headers: {
@@ -80,7 +83,6 @@ const Register = () => {
       });
 
       if (response.ok) {
-        setError("");
         setSuccess("Registration Successful! Redirecting...");
         const data = await response.json();
         setTimeout(() => {
