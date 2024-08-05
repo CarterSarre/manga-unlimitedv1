@@ -8,25 +8,30 @@ import "../styles/authentication.css";
 const Login = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
   const navigate = useNavigate();
-  const [email, setEmail] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
+  const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+  const [loading, setLoading] = useState(false);
   const { user, login } = useAuth();
 
   useEffect(() => {
     if (user) {
-      navigate("/home");
+      setTimeout(() => {
+        navigate("/home");
+      }, 1000);
     }
   }, [user, navigate]);
 
   useEffect(() => {
-    setIsButtonDisabled(!email || !password);
-  }, [email, password]);
+    setIsButtonDisabled(!identifier || !password);
+  }, [identifier, password]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setLoading(true);
 
     try {
       const response = await fetch(`${apiUrl}/api/login`, {
@@ -34,12 +39,16 @@ const Login = () => {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ identifier, password }),
       });
 
       if (response.ok) {
+        setError("");
+        setSuccess("Login successful! Redirecting...");
         const data = await response.json();
-        login(data.token, data.user_id, data.username, data.isAdmin);
+        setTimeout(() => {
+          login(data.token, data.user_id, data.username, data.isAdmin);
+        }, 1000);
       } else {
         const errorData = await response.json();
         setError(errorData.error);
@@ -47,6 +56,8 @@ const Login = () => {
     } catch (error) {
       console.error("Error logging in:", error);
       setError("An error occurred. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -57,11 +68,14 @@ const Login = () => {
 
         <div className="input-box">
           <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
+            type="text"
+            placeholder="Email or Username"
+            value={identifier}
+            onChange={(e) => {
+              setIdentifier(e.target.value);
+            }}
             required
+            disabled={loading}
           />
           <FaUser className="icon" />
         </div>
@@ -73,6 +87,7 @@ const Login = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
+            disabled={loading}
           />
           <FaLock className="icon" />
           <button
@@ -85,10 +100,12 @@ const Login = () => {
           </button>
         </div>
 
+        {success && <p className="success">{success}</p>}
+
         {error && <p className="error">{error}</p>}
 
-        <button type="submit" disabled={isButtonDisabled}>
-          Login
+        <button type="submit" disabled={isButtonDisabled || loading}>
+          {loading ? "Logging in..." : "Login"}
         </button>
 
         <div className="forgot">

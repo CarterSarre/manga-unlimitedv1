@@ -16,12 +16,14 @@ const Register = () => {
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  const [loading, setLoading] = useState(false);
   const { user, login } = useAuth();
 
   useEffect(() => {
     if (user) {
-      navigate("/home");
+      setTimeout(() => {
+        navigate("/home");
+      }, 1000);
     }
   }, [user, navigate]);
 
@@ -31,30 +33,35 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsLoading(true);
+    setLoading(true);
+
+    const handleValidationError = (errorMessage) => {
+      setError(errorMessage);
+      setLoading(false);
+    };
 
     if (username.trim().length < 1) {
-      setError("Username cannot be empty.");
+      handleValidationError("Username cannot be empty.");
       return;
     }
 
     if (email.trim().length < 1) {
-      setError("Email cannot be empty.");
+      handleValidationError("Email cannot be empty.");
       return;
     }
 
     if (!/^\S+@\S+\.\S+$/.test(email)) {
-      setError("Email is invalid.");
+      handleValidationError("Email is invalid.");
       return;
     }
 
     if (password.length < 8) {
-      setError("Password must be at least 8 characters long.");
+      handleValidationError("Password must be at least 8 characters long.");
       return;
     }
 
     if (password !== passwordConfirm) {
-      setError("Passwords do not match.");
+      handleValidationError("Passwords do not match.");
       return;
     }
 
@@ -72,11 +79,13 @@ const Register = () => {
         }),
       });
 
-      setIsLoading(false);
-
       if (response.ok) {
+        setError("");
+        setSuccess("Registration Successful! Redirecting...");
         const data = await response.json();
-        login(data.token, data.user_id, data.username);
+        setTimeout(() => {
+          login(data.token, data.user_id, data.username, data.isAdmin);
+        }, 1000);
       } else {
         const errorData = await response.json();
         setError(errorData.error);
@@ -84,6 +93,8 @@ const Register = () => {
     } catch (error) {
       console.error("Error registering: ", error);
       setError("An error occurred. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
   return (
@@ -98,6 +109,7 @@ const Register = () => {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             required
+            disabled={loading}
           />
           <FaUser className="icon" />
         </div>
@@ -109,6 +121,7 @@ const Register = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
+            disabled={loading}
           />
           <FaUser className="icon" />
         </div>
@@ -120,6 +133,7 @@ const Register = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
+            disabled={loading}
           />
           <FaLock className="icon" />
           <button
@@ -138,6 +152,7 @@ const Register = () => {
             value={passwordConfirm}
             onChange={(e) => setPasswordConfirm(e.target.value)}
             required
+            disabled={loading}
           />
           <FaLock className="icon" />
           <button
@@ -149,10 +164,12 @@ const Register = () => {
           </button>
         </div>
 
+        {success && <p className="success">{success}</p>}
+
         {error && <p className="error">{error}</p>}
 
         <button type="submit" disabled={isButtonDisabled}>
-          {isLoading ? "Registering..." : "Register"}
+          {loading ? "Registering..." : "Register"}
         </button>
 
         <div className="login">

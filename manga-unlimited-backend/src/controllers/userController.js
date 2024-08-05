@@ -99,14 +99,12 @@ const register = async (req, res) => {
     `,
     });
 
-    res
-      .status(201)
-      .json({
-        token,
-        user_id: newUser.user_id,
-        username: newUser.username,
-        isAdmin: false,
-      });
+    res.status(201).json({
+      token,
+      user_id: newUser.user_id,
+      username: newUser.username,
+      isAdmin: false,
+    });
   } catch (error) {
     console.error("Error registering user:", error.message);
     res
@@ -116,13 +114,19 @@ const register = async (req, res) => {
 };
 
 const login = async (req, res) => {
-  const { email, password } = req.body;
+  const { identifier, password } = req.body;
 
   try {
-    const user = await User.findOne({ where: { email } });
+    const user = await User.findOne({
+      where: {
+        [Op.or]: [{ email: identifier }, { username: identifier }],
+      },
+    });
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
-      return res.status(401).json({ error: "Invalid email or password" });
+      return res
+        .status(401)
+        .json({ error: "Invalid email/username or password" });
     }
 
     const token = jwt.sign({ user_id: user.user_id }, secret, {
@@ -190,7 +194,7 @@ const forgotPassword = async (req, res) => {
     }
 
     res.status(200).json({
-      message:
+      success:
         "If an account with that email exists, a password reset link has been sent to it.",
     });
   } catch (error) {

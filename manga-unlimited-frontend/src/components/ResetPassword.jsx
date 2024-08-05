@@ -12,6 +12,7 @@ const ResetPassword = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
   const [isButtonDisabled, setIsButtonDisabled] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
@@ -31,6 +32,7 @@ const ResetPassword = () => {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setLoading(true);
 
     try {
       const response = await fetch(`${apiUrl}/api/reset-password`, {
@@ -46,6 +48,7 @@ const ResetPassword = () => {
       });
 
       if (response.ok) {
+        setIsButtonDisabled(true);
         setError("");
         setSuccess("Password has been reset successfully.");
       } else {
@@ -55,6 +58,8 @@ const ResetPassword = () => {
     } catch (error) {
       console.error("Error resetting password:", error);
       setError("An error occurred. Please try again.");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -70,6 +75,7 @@ const ResetPassword = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
+            disabled={loading}
           />
           <FaLock className="icon" />
           <button
@@ -88,6 +94,7 @@ const ResetPassword = () => {
             value={passwordConfirm}
             onChange={(e) => setPasswordConfirm(e.target.value)}
             required
+            disabled={loading}
           />
           <FaLock className="icon" />
           <button
@@ -103,8 +110,8 @@ const ResetPassword = () => {
 
         {error && <p className="error">{error}</p>}
 
-        <button type="submit" disabled={isButtonDisabled}>
-          Reset Password
+        <button type="submit" disabled={isButtonDisabled || loading}>
+          {loading ? "Loading..." : "Reset Password"}
         </button>
       </form>
     </div>
