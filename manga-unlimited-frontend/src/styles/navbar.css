@@ -3,15 +3,16 @@
   align-items: center;
   justify-content: space-between;
   padding: 10px 10vw;
-  background-color: #18181b;
-  color: #fff;
+  background-color: #131516;
+  border: 1px solid #18181b;
+  color: #ffffff;
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   height: 45px;
   z-index: 1000;
-  font-size: 1.5vw;
+  font-size: 1.5rem;
   font-weight: bold;
   transition: padding 0.3s ease;
 }
@@ -52,7 +53,7 @@
 
 .nav a,
 .nav button {
-  color: gray;
+  color: #ffffff;
   text-decoration: none;
   background: none;
   border: none;
@@ -65,7 +66,7 @@
 
 .nav a:hover,
 .nav button:hover {
-  color: #fff;
+  color: #4e4e4e;
 }
 
 .profile-menu {
@@ -101,8 +102,8 @@
 
 .profile-dropdown a:hover,
 .profile-dropdown button:hover {
-  background-color: black;
-  color: white;
+  background-color: #18181b;
+  color: #fff;
   border-radius: 5px;
 }
 
@@ -130,7 +131,7 @@
   padding: 0 15px;
   display: flex;
   align-items: center;
-  border: 1px solid black;
+  border: 1px solid #18181b;
   border-radius: 5px;
 }
 
@@ -147,7 +148,7 @@
 }
 
 .nav-search-icon {
-  color: black;
+  color: #18181b;
 }
 
 .search-dropdown {
@@ -155,8 +156,8 @@
   top: calc(100% - 5px);
   left: -1px;
   right: 0;
-  background: white;
-  border: 1px solid black;
+  background: #fff;
+  border: 1px solid #18181b;
   border-top: none;
   max-height: 1000px;
   width: 100%;
@@ -168,18 +169,18 @@
   align-items: center;
   padding: 10px;
   text-decoration: none;
-  color: #fff;
+  color: #18181b;
   transition: background-color 0.3s ease;
   margin: 0;
   left: -5px;
 }
 
 .search-result-item a:hover {
-  background-color: black;
+  background-color: #38383a;
 }
 
 .search-result-item:hover {
-  background-color: black;
+  background-color: #38383a;
 }
 
 .result-cover {
@@ -194,6 +195,7 @@
 }
 
 .result-title {
+  color: #18181b;
   font-weight: bold;
   margin-bottom: 5px;
 }
@@ -201,7 +203,7 @@
 .result-author,
 .result-publish-date {
   font-size: 0.9rem;
-  color: #555;
+  color: #18181b;
 }
 
 .burger-menu-icon{
@@ -218,9 +220,8 @@
   position: absolute;
   top: 60px;
   left: 0;
-  background-color: #18181b;
+  background-color: #131516;
   width: 100%;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   z-index: 1000;
 }
 
@@ -230,9 +231,8 @@
   position: absolute;
   top: 60px;
   left: 0;
-  background-color: #18181b;
+  background-color: #131516;
   width: 100%;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
   z-index: 1000;
 }
 
@@ -259,12 +259,6 @@
   .result-title {
     font-weight: bold;
     margin-bottom: 5px;
-  }
-  
-  .result-author,
-  .result-publish-date {
-    font-size: 0.8rem;
-    color: #555;
   }
 }
 
@@ -342,12 +336,6 @@
     font-weight: bold;
     margin-bottom: 5px;
   }
-  
-  .result-author,
-  .result-publish-date {
-    font-size: 0.7rem;
-    color: #555;
-  }
 }
 
 @media (max-width: 575px ) {
@@ -422,11 +410,5 @@
   .result-title {
     font-weight: bold;
     margin-bottom: 5px;
-  }
-  
-  .result-author,
-  .result-publish-date {
-    font-size: 0.6rem;
-    color: #555;
   }
 }

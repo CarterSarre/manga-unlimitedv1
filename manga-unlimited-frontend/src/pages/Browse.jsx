@@ -1,5 +1,8 @@
 import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
+import { format, parseISO } from "date-fns";
+import "../styles/Browse.css";
 
 const Browse = () => {
   const [mangaList, setMangaList] = useState([]);
@@ -7,65 +10,86 @@ const Browse = () => {
   const [filters, setFilters] = useState({
     title: "",
     genre: "",
-    sortBy: "",
+    sortBy: "title",
     sortOrder: "ASC",
+    page: 1,
+    limit: 8,
   });
+  const [totalPages, setTotalPages] = useState(1);
+  const navigate = useNavigate();
 
-  const location = useLocation();
-
-  // Function to fetch manga with filters
   const fetchManga = async () => {
     try {
       const query = new URLSearchParams(filters).toString();
       const response = await fetch(`http://localhost:3000/api/browse?${query}`);
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
+      if (response.ok) {
+        const data = await response.json();
+        setMangaList(data.manga);
+        setTotalPages(data.totalPages);
+      } else {
+        const errorData = await response.json();
+        setError(errorData.error);
       }
-      const data = await response.json();
-      setMangaList(data);
     } catch (error) {
       console.error("Error fetching manga:", error);
       setError("Failed to fetch manga.");
     }
   };
 
-  // Extract query parameters from URL
   useEffect(() => {
-    const query = new URLSearchParams(location.search);
+    const query = new URLSearchParams(navigate.search);
     const title = query.get("title") || "";
     const genre = query.get("genre") || "";
-    const sortBy = query.get("sortBy") || "";
+    const sortBy = query.get("sortBy") || "title";
     const sortOrder = query.get("sortOrder") || "ASC";
+    const page = parseInt(query.get("page"), 10) || 1;
+    const limit = parseInt(query.get("limit"), 10) || 8;
 
     setFilters({
       title,
       genre,
       sortBy,
       sortOrder,
+      page,
+      limit,
     });
-  }, [location.search]);
+  }, [navigate.search]);
 
-  // Fetch manga when filters change
   useEffect(() => {
     fetchManga();
   }, [filters]);
 
-  // Handle changes in filter inputs
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
     setFilters((prevFilters) => ({
       ...prevFilters,
       [name]: value,
+      page: 1,
     }));
   };
 
-  return (
-    <div className="page-content">
-      <h1>Browse Manga</h1>
-      {error && <p>{error}</p>}
+  const handlePageChange = (newPage) => {
+    setFilters((prevFilters) => ({
+      ...prevFilters,
+      page: newPage,
+    }));
+  };
 
-      {/* Filter and Sorting Controls */}
-      <div>
+  const handleMangaClick = (manga_id) => {
+    navigate(`/manga/${manga_id}`);
+  };
+
+  const formatDate = (dateString) => {
+    const date = parseISO(dateString);
+    return format(date, "MMMM do, yyyy");
+  };
+
+  return (
+    <div className="browse-wrapper">
+      <h1>Browse Manga</h1>
+      {error && <p className="error">{error}</p>}
+
+      <div className="filters-wrapper">
         <input
           type="text"
           name="title"
@@ -86,7 +110,6 @@ const Browse = () => {
           <option value="Fantasy">Fantasy</option>
           <option value="Supernatural">Supernatural</option>
           <option value="Superhero">Superhero</option>
-          <option value="Adventure">Adventure</option>
         </select>
         <select
           name="sortBy"
@@ -95,7 +118,6 @@ const Browse = () => {
         >
           <option value="title">Title</option>
           <option value="publish_Date">Publish Date</option>
-          {/* Add more sorting options as needed */}
         </select>
         <select
           name="sortOrder"
@@ -107,14 +129,56 @@ const Browse = () => {
         </select>
       </div>
 
-      <ul>
+      <div className="manga-grid">
         {mangaList.map((manga) => (
-          <li key={manga.manga_id}>
-            <img src={manga.cover_image} />
-            {manga.title}
-          </li>
+          <div
+            key={manga.manga_id}
+            className="manga-item"
+            onClick={() => handleMangaClick(manga.manga_id)}
+          >
+            <img
+              src={manga.cover_image}
+              alt={manga.title}
+              className="manga-cover"
+            />
+            <div className="manga-info">
+              <span className="manga-title">{manga.title}</span>
+              <span className="manga-author">Author: {manga.author}</span>
+              <span className="manga-publish-date">
+                Published: {formatDate(manga.publish_Date)}
+              </span>
+            </div>
+          </div>
         ))}
-      </ul>
+      </div>
+
+      <div className="pagination-container">
+        <div className="pagination">
+          <button
+            onClick={() => handlePageChange(filters.page - 1)}
+            disabled={filters.page === 1}
+          >
+            <SlArrowLeft />
+          </button>
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+            (pageNum) => (
+              <button
+                key={pageNum}
+                onClick={() => handlePageChange(pageNum)}
+                className={filters.page === pageNum ? "active" : ""}
+              >
+                {pageNum}
+              </button>
+            )
+          )}
+          <button
+            onClick={() => handlePageChange(filters.page + 1)}
+            disabled={filters.page === totalPages}
+          >
+            <SlArrowRight />
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

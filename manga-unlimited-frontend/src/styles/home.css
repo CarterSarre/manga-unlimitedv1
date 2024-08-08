@@ -44,7 +44,7 @@
 .edit-featured-manga{
   display: inline-block;
   padding: 10px 20px;
-  font-size: 1vw; 
+  font-size: 1rem; 
   color: #ffffff; 
   background-color: #18181b; 
   text-decoration: none; 
@@ -64,19 +64,11 @@
   .featured-manga-grid {
     grid-template-columns: repeat(3, 1fr);
   }
-
-  .edit-featured-manga{
-    font-size: 2vw;
-  }
 }
 
 @media (min-width: 575px) and (max-width: 991px) {
   .featured-manga-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .edit-featured-manga{
-    font-size: 2vw;
   }
 }
 
@@ -84,9 +76,5 @@
   .featured-manga-grid {
     grid-template-columns: 1fr;
     padding: 10px;
-  }
-
-  .edit-featured-manga{
-    font-size: 3vw;
   }
 }

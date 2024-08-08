@@ -1,0 +1,131 @@
+.manga-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 10px 15px;
+  }
+
+.manga-item{
+    background-color: #18181b;
+    border: 1px solid #18181b;
+    color: #FFFFFF;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-align: center;
+}
+
+.manga-item:hover {
+    background-color: #FFFFFF;
+    color: #18181b;
+}
+  
+.manga-cover {
+    width: 140px;
+    height: auto;
+}
+  
+.manga-info {
+    display: flex;
+    flex-direction: column;
+}
+  
+.manga-title {
+    font-weight: bold;
+}
+  
+.manga-author,
+.manga-publish-date {
+    font-size: 0.8rem;
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+  
+.pagination {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+  
+.pagination button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #ffffff;
+    background-color: #18181b;
+    color: #ffffff;
+    font-size: 1rem;
+    margin: 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+  }  
+  
+.pagination button:hover:not([disabled]) {
+    background-color: #FFFFFF;
+    color: #18181b;
+}
+  
+.pagination button.active {
+    background-color: #FFFFFF;
+    color: #18181b;
+}
+  
+.pagination button[disabled] {
+    display: none;
+}
+  
+.filters-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+  
+.filters-wrapper input[type="text"],
+.filters-wrapper select {
+    width: 200px !important;
+    padding: 10px;
+    background-color: #18181b;
+    border: 1px solid #ffffff;
+    color: #FFFFFF;
+    border-radius: 5px;
+    font-size: 1rem;
+}
+
+.filters-wrapper input[type="text"]:hover,
+.filters-wrapper select:hover {
+    border-color: #888;
+}
+  
+.filters-wrapper input[type="text"]:focus,
+.filters-wrapper select:focus {
+    outline: none;
+    border-color: #555;
+}
+
+@media (min-width: 991px) and (max-width: 1267px) {
+    .manga-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+}
+  
+@media (min-width: 575px) and (max-width: 991px) {
+    .manga-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+}
+  
+@media (max-width: 575px ) {
+    .manga-grid {
+      grid-template-columns: 1fr;
+      padding: 10px;
+    }
+}

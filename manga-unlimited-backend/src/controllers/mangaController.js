@@ -138,14 +138,13 @@ const deleteManga = async (req, res) => {
 
 // Fetch manga records with filters and sorting options
 const getFilteredManga = async (req, res) => {
-  const { genre, title, sortBy, sortOrder } = req.query;
+  const { genre, title, sortBy, sortOrder, page = 1, limit = 8 } = req.query;
 
   try {
     const filters = {};
     if (genre) filters.genre = { [Sequelize.Op.like]: `%${genre}%` };
     if (title) filters.title = { [Sequelize.Op.like]: `${title}%` };
 
-    console.log("Filters:", filters);
     const sortOptions = [];
     if (sortBy) {
       const order =
@@ -155,12 +154,21 @@ const getFilteredManga = async (req, res) => {
       sortOptions.push([sortBy, order]);
     }
 
-    const manga = await Manga.findAll({
+    const offset = (page - 1) * limit;
+
+    const { count, rows } = await Manga.findAndCountAll({
       where: filters,
       order: sortOptions.length ? sortOptions : undefined,
+      limit: parseInt(limit, 10),
+      offset: parseInt(offset, 10),
     });
 
-    res.status(200).json(manga);
+    const totalPages = Math.ceil(count / limit);
+
+    res.status(200).json({
+      manga: rows,
+      totalPages,
+    });
   } catch (error) {
     console.error("Error fetching manga:", error);
     res.status(500).json({ error: "Failed to fetch manga" });
