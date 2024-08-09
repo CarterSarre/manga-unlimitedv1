@@ -7,6 +7,9 @@ router.delete(
   "/collection/:userId/:mangaId",
   mangaCollectionController.removeMangaFromCollection
 );
-router.get("/collection/:userId", mangaCollectionController.getFilteredManga);
+router.get(
+  "/collection/:userId",
+  mangaCollectionController.getFilteredMangaCollection
+);
 
 module.exports = router;

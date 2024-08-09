@@ -3,6 +3,12 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
     padding: 10px 15px;
+    text-align: center;
+    background-color: #18181b;
+    border-radius: 8px;
+    color: #FFFFFF;
+    margin: 10px 0;
+    border: 1px solid #ffffff;
   }
 
 .manga-item{
@@ -42,7 +48,7 @@
 .pagination-container {
     display: flex;
     justify-content: center;
-    margin: 20px 0;
+    margin: 15px 0;
 }
   
 .pagination {
@@ -110,6 +116,52 @@
     outline: none;
     border-color: #555;
 }
+
+.no-manga-message {
+    text-align: center;
+    padding: 50px 15px;
+    background-color: #18181b;
+    border-radius: 8px;
+    color: #FFFFFF;
+    margin: 10px 0;
+    border: 1px solid #ffffff;
+}
+
+.browse-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: #18181b;
+    border: 1px solid #ffffff;
+    color: #FFFFFF;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.browse-button:hover {
+    background-color: #FFFFFF;
+    color: #18181b;
+    border-color: #18181b;
+}
+
+.add-new-manga{
+    width: 200px;
+    display: inline-block;
+    padding: 8px 10px;
+    font-size: 1rem; 
+    color: #ffffff; 
+    background-color: #18181b; 
+    text-decoration: none; 
+    border-radius: 5px;
+    transition: background-color 0.3s ease;
+    border: 1px solid #18181b;
+  }
+  
+  .add-new-manga:hover{
+    background-color: #ffffff;
+    color: #18181b;
+  }
 
 @media (min-width: 991px) and (max-width: 1267px) {
     .manga-grid {

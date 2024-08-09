@@ -29,7 +29,10 @@ const MangaCollection = sequelize.define(
 
 MangaCollection.associate = (models) => {
   MangaCollection.belongsTo(models.User, { foreignKey: "user_id" });
-  MangaCollection.belongsTo(models.Manga, { foreignKey: "manga_id" });
+  MangaCollection.belongsTo(models.Manga, {
+    foreignKey: "manga_id",
+    as: "Manga",
+  });
 };
 
 module.exports = MangaCollection;

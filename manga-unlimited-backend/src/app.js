@@ -15,8 +15,8 @@ const sequelize = require("./config/database");
 
 const app = express();
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // limit each IP to 100 requests per windowMs
+  windowMs: 15 * 60 * 1000,
+  max: 100,
 });
 
 app.use(bodyParser.json());
@@ -42,6 +42,14 @@ app.use("/api", featuredMangaRoutes);
 
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log("Server is running on port 3000");
-});
+sequelize
+  .sync()
+  .then(() => {
+    console.log("Database synchronized");
+    app.listen(PORT, () => {
+      console.log(`Server is running on port ${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error("Unable to connect to the database:", err);
+  });

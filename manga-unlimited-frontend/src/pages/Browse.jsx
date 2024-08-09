@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
 import { format, parseISO } from "date-fns";
+import { useAuth } from "../authContext";
 import "../styles/Browse.css";
 
 const Browse = () => {
@@ -17,6 +18,7 @@ const Browse = () => {
   });
   const [totalPages, setTotalPages] = useState(1);
   const navigate = useNavigate();
+  const { user } = useAuth();
 
   const fetchManga = async () => {
     try {
@@ -127,58 +129,71 @@ const Browse = () => {
           <option value="ASC">ASC</option>
           <option value="DESC">DESC</option>
         </select>
+        {user && user.isAdmin && (
+          <Link to="/add-new-manga" className="add-new-manga">
+            Add New Manga
+          </Link>
+        )}
       </div>
 
-      <div className="manga-grid">
-        {mangaList.map((manga) => (
-          <div
-            key={manga.manga_id}
-            className="manga-item"
-            onClick={() => handleMangaClick(manga.manga_id)}
-          >
-            <img
-              src={manga.cover_image}
-              alt={manga.title}
-              className="manga-cover"
-            />
-            <div className="manga-info">
-              <span className="manga-title">{manga.title}</span>
-              <span className="manga-author">Author: {manga.author}</span>
-              <span className="manga-publish-date">
-                Published: {formatDate(manga.publish_Date)}
-              </span>
+      {mangaList.length > 0 ? (
+        <div className="manga-grid">
+          {mangaList.map((manga) => (
+            <div
+              key={manga.manga_id}
+              className="manga-item"
+              onClick={() => handleMangaClick(manga.manga_id)}
+            >
+              <img
+                src={manga.cover_image}
+                alt={manga.title}
+                className="manga-cover"
+              />
+              <div className="manga-info">
+                <span className="manga-title">{manga.title}</span>
+                <span className="manga-author">Author: {manga.author}</span>
+                <span className="manga-publish-date">
+                  Published: {formatDate(manga.publish_Date)}
+                </span>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="pagination-container">
-        <div className="pagination">
-          <button
-            onClick={() => handlePageChange(filters.page - 1)}
-            disabled={filters.page === 1}
-          >
-            <SlArrowLeft />
-          </button>
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map(
-            (pageNum) => (
-              <button
-                key={pageNum}
-                onClick={() => handlePageChange(pageNum)}
-                className={filters.page === pageNum ? "active" : ""}
-              >
-                {pageNum}
-              </button>
-            )
-          )}
-          <button
-            onClick={() => handlePageChange(filters.page + 1)}
-            disabled={filters.page === totalPages}
-          >
-            <SlArrowRight />
-          </button>
+          ))}
         </div>
-      </div>
+      ) : (
+        <div className="no-manga-message">
+          <p>No manga match your filters.</p>
+        </div>
+      )}
+
+      {totalPages > 1 && (
+        <div className="pagination-container">
+          <div className="pagination">
+            <button
+              onClick={() => handlePageChange(filters.page - 1)}
+              disabled={filters.page === 1}
+            >
+              <SlArrowLeft />
+            </button>
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+              (pageNum) => (
+                <button
+                  key={pageNum}
+                  onClick={() => handlePageChange(pageNum)}
+                  className={filters.page === pageNum ? "active" : ""}
+                >
+                  {pageNum}
+                </button>
+              )
+            )}
+            <button
+              onClick={() => handlePageChange(filters.page + 1)}
+              disabled={filters.page === totalPages}
+            >
+              <SlArrowRight />
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

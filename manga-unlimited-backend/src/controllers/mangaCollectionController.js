@@ -101,61 +101,54 @@ const removeMangaFromCollection = async (req, res) => {
 };
 
 // Fetch collected manga by a user with optional filters
-const getFilteredManga = async (req, res) => {
+const getFilteredMangaCollection = async (req, res) => {
+  const { genre, title, sortBy, sortOrder, page = 1, limit = 8 } = req.query;
   const { userId } = req.params;
-  const { genre, title, sortBy, sortOrder } = req.query;
 
-  // Checks if userId is provided
   if (!userId) {
-    return res.status(400).json({ error: "userId is required" });
+    return res.status(400).json({ error: "User ID is required" });
   }
 
   try {
-    // Finds all collected manga IDs by the user
-    const collectedManga = await MangaCollection.findAll({
+    const collectedMangaIds = await MangaCollection.findAll({
       where: { user_id: userId },
       attributes: ["manga_id"],
     });
 
-    const mangaIds = collectedManga.map((item) => item.manga_id);
+    const mangaIds = collectedMangaIds.map((item) => item.manga_id);
 
-    // Respond with a not found message if no manga is collected
-    if (mangaIds.length === 0) {
-      return res
-        .status(404)
-        .json({ message: "No manga collected by this user" });
-    }
-
-    const filters = { manga_id: mangaIds };
+    const filters = {};
     if (genre) filters.genre = { [Sequelize.Op.like]: `%${genre}%` };
     if (title) filters.title = { [Sequelize.Op.like]: `${title}%` };
 
     const sortOptions = [];
     if (sortBy) {
-      const order =
-        sortOrder && ["ASC", "DESC"].includes(sortOrder.toUpperCase())
-          ? sortOrder.toUpperCase()
-          : "ASC";
+      const order = ["ASC", "DESC"].includes(sortOrder?.toUpperCase())
+        ? sortOrder.toUpperCase()
+        : "ASC";
       sortOptions.push([sortBy, order]);
     }
 
-    // Fetch the filtered manga details
-    const manga = await Manga.findAll({
-      where: filters,
+    const offset = (page - 1) * limit;
+    const { count, rows } = await Manga.findAndCountAll({
+      where: {
+        manga_id: mangaIds,
+        ...filters,
+      },
       order: sortOptions.length ? sortOptions : undefined,
+      limit: parseInt(limit, 10),
+      offset: parseInt(offset, 10),
     });
 
-    // Responds with the filtered manga details or a not found message
-    if (manga.length > 0) {
-      res.status(200).json(manga);
-    } else {
-      res
-        .status(404)
-        .json({ message: "No manga found with the specified filters" });
-    }
+    const totalPages = Math.ceil(count / limit);
+
+    res.status(200).json({
+      manga: rows,
+      totalPages,
+    });
   } catch (error) {
-    console.error("Error fetching manga:", error);
-    res.status(500).json({ error: "Failed to fetch manga" });
+    console.error("Error fetching user's manga collection:", error);
+    res.status(500).json({ error: "Failed to fetch user's manga collection" });
   }
 };
 
@@ -163,5 +156,5 @@ module.exports = {
   getCollectedMangaByUser,
   addMangaToCollection,
   removeMangaFromCollection,
-  getFilteredManga,
+  getFilteredMangaCollection,
 };
