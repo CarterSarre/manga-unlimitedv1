@@ -1,5 +1,5 @@
-const Manga = require("../models/manga");
-const User = require("../models/user");
+const Manga = require("../models/Manga");
+const User = require("../models/User");
 const MangaCollection = require("../models/mangaCollection");
 const Sequelize = require("sequelize");
 
@@ -13,22 +13,20 @@ const getCollectedMangaByUser = async (req, res) => {
   }
 
   try {
-    // Find all collected manga IDs by the user
-    const collectedMangaIds = await MangaCollection.findAll({
+    // Fetch collected manga details for the user
+    const collectedManga = await MangaCollection.findAll({
       where: { user_id: userId },
-      attributes: ["manga_id"],
-    });
-
-    const mangaIds = collectedMangaIds.map((item) => item.manga_id);
-
-    // Fetch the manga details for the collected manga IDs
-    const collectedManga = await Manga.findAll({
-      where: { manga_id: mangaIds },
+      include: [
+        {
+          model: Manga,
+          attributes: ["manga_id", "title", "author", "cover_image"],
+        },
+      ],
     });
 
     // Respond with the collected manga details or a not found message
     if (collectedManga.length > 0) {
-      res.status(200).json(collectedManga);
+      res.status(200).json(collectedManga.map((item) => item.Manga));
     } else {
       res.status(404).json({ message: "No manga collected by this user" });
     }
@@ -100,6 +98,30 @@ const removeMangaFromCollection = async (req, res) => {
   }
 };
 
+// Check if a manga is in the user's collection
+const isMangaInCollection = async (req, res) => {
+  const { userId, mangaId } = req.params;
+
+  if (!userId || !mangaId) {
+    return res.status(400).json({ error: "User ID and Manga ID are required" });
+  }
+
+  try {
+    const result = await MangaCollection.findOne({
+      where: { user_id: userId, manga_id: mangaId },
+    });
+
+    if (result) {
+      res.status(200).json({ message: "Manga is in collection" });
+    } else {
+      res.status(404).json({ message: "Manga is not in collection" });
+    }
+  } catch (error) {
+    console.error("Error checking manga collection:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+};
+
 // Fetch collected manga by a user with optional filters
 const getFilteredMangaCollection = async (req, res) => {
   const { genre, title, sortBy, sortOrder, page = 1, limit = 8 } = req.query;
@@ -130,6 +152,7 @@ const getFilteredMangaCollection = async (req, res) => {
     }
 
     const offset = (page - 1) * limit;
+
     const { count, rows } = await Manga.findAndCountAll({
       where: {
         manga_id: mangaIds,
@@ -156,5 +179,6 @@ module.exports = {
   getCollectedMangaByUser,
   addMangaToCollection,
   removeMangaFromCollection,
+  isMangaInCollection,
   getFilteredMangaCollection,
 };

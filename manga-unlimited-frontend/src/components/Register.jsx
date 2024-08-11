@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { FaUser, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../authContext";
-import "../styles/authentication.css";
+import "../styles/Authentication.css";
 
 const Register = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -69,7 +69,7 @@ const Register = () => {
 
     try {
       setError("");
-      const response = await fetch(`${apiUrl}/api/register`, {
+      const response = await fetch(`${apiUrl}/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

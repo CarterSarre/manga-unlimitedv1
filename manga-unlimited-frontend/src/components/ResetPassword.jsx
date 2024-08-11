@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
-import "../styles/authentication.css";
+import "../styles/Authentication.css";
 
 const ResetPassword = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -36,7 +36,7 @@ const ResetPassword = () => {
 
     try {
       setError("");
-      const response = await fetch(`${apiUrl}/api/reset-password`, {
+      const response = await fetch(`${apiUrl}/reset-password`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

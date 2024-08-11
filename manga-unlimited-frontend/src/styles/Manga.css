@@ -1,0 +1,186 @@
+.manga-wrapper{
+    margin-top: 30px;
+}
+
+.volume-grid {
+    overflow-y: scroll;
+    overflow-x: hidden;
+    max-height: 600px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+    padding: 10px 15px;
+    text-align: center;
+    background-color: #18181b;
+    border-radius: 8px 0px 0px 8px;
+    color: #FFFFFF;
+    margin: 10px 0;
+    border: 1px solid #ffffff;
+}
+
+.volume-item{
+    background-color: #18181b;
+    color: #FFFFFF;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-align: center;
+}
+
+.volume-item:hover {
+    background-color: #FFFFFF;
+    color: #18181b;
+}
+  
+.volume-cover {
+    width: 140px;
+    height: auto;
+}
+  
+.volume-title {
+    font-weight: bold;
+}
+
+.volume-cover.in-collection {
+    filter: none;
+  }
+  
+.volume-cover.not-in-collection {
+    filter: grayscale(100%) !important;
+}
+  
+.manga-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.manga-info {
+    flex: 1;
+    margin-left: 20px;
+}
+  
+.manga-info h1 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+  
+.manga-info p {
+    margin: 5px 0;
+}
+  
+.collect-button {
+    width: 11vw;
+    display: flex;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 1rem; 
+    color: #ffffff; 
+    background-color: #18181b; 
+    text-decoration: none; 
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: 1px solid #ffffff;
+}
+
+.collect-button.collect:hover {
+    background-color: #008000;
+}
+  
+.collect-button.collected:hover {
+    background-color: #FF0000;
+}
+  
+.comments-wrapper {
+    overflow-y: scroll;
+    overflow-x: hidden;
+    max-height: 600px;
+    gap: 20px;
+    padding: 10px 15px;
+    background-color: #18181b;
+    border-radius: 8px 0px 0px 8px;
+    color: #FFFFFF;
+    margin: 10px 0;
+    border: 1px solid #ffffff;
+}
+  
+.comment-input {
+    width: 100%;
+    border: 1px solid #ffffff;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 1rem;
+    resize: none;
+    box-sizing: border-box;
+    outline: none;
+  }
+  
+.comment-submit-button {
+    background-color: #18181b;
+    color: #ffffff;
+    padding: 8px 16px;
+    margin-bottom: 10px;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+  
+.comment-submit-button:hover {
+    color: #18181b;
+    background-color: #ffffff;
+}
+  
+.comment-item {
+    background-color: #0b0c0d;
+    border: 1px solid #ffffff;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 10px;
+  }
+  
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+  
+.comment-date {
+    font-size: 0.85em;
+    color: #666;
+    margin-left: auto;
+    padding-right: 5px;
+}
+  
+.comment-text {
+    font-size: 1em;
+    color: #333;
+    margin: 0;
+}
+
+.admin-label {
+    color: #0000FF;
+}
+
+.comment-actions button {
+    background-color: #18181b;
+    color: #ffffff;
+    padding: 8px 16px;
+    margin-right: 5px;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.comment-actions button:hover {
+    color: #18181b;
+    background-color: #ffffff;
+}
+
+.comment-actions .delete:hover{
+    background-color: #FF0000;
+}

@@ -1,5 +1,5 @@
 const Sequelize = require("sequelize");
-const Manga = require("../models/manga");
+const Manga = require("../models/Manga");
 
 // Fetch all manga records from the database
 const getAllManga = async (req, res) => {

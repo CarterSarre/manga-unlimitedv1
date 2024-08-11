@@ -8,6 +8,10 @@ router.delete(
   mangaCollectionController.removeMangaFromCollection
 );
 router.get(
+  "/collection/:userId/:mangaId",
+  mangaCollectionController.isMangaInCollection
+);
+router.get(
   "/collection/:userId",
   mangaCollectionController.getFilteredMangaCollection
 );

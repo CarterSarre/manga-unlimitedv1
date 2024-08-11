@@ -1,8 +1,8 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
 
-const Users = sequelize.define(
-  "Users",
+const User = sequelize.define(
+  "User",
   {
     user_id: {
       type: DataTypes.INTEGER,
@@ -40,14 +40,15 @@ const Users = sequelize.define(
   }
 );
 
-Users.associate = (models) => {
-  Users.hasMany(models.MangaCollection, { foreignKey: "user_id" });
-  Users.hasMany(models.VolumeCollection, { foreignKey: "user_id" });
-  Users.hasMany(models.UserRatingsManga, { foreignKey: "user_id" });
-  Users.hasMany(models.UserRatingsVolume, { foreignKey: "user_id" });
-  Users.hasMany(models.VolumeComments, { foreignKey: "user_id" });
-  Users.hasMany(models.ForumPost, { foreignKey: "user_id" });
-  Users.hasMany(models.ForumComment, { foreignKey: "user_id" });
+User.associate = (models) => {
+  User.hasMany(models.MangaCollection, { foreignKey: "user_id" });
+  User.hasMany(models.VolumeCollection, { foreignKey: "user_id" });
+  User.hasMany(models.UserRatingsManga, { foreignKey: "user_id" });
+  User.hasMany(models.UserRatingsVolume, { foreignKey: "user_id" });
+  User.hasMany(models.MangaComments, { foreignKey: "user_id" });
+  User.hasMany(models.VolumeComments, { foreignKey: "user_id" });
+  User.hasMany(models.ForumPost, { foreignKey: "user_id" });
+  User.hasMany(models.ForumComment, { foreignKey: "user_id" });
 };
 
-module.exports = Users;
+module.exports = User;

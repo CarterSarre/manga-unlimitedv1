@@ -3,6 +3,7 @@ USE MangaUnlimitedDB;
 DROP TABLE IF EXISTS forum_comment;
 DROP TABLE IF EXISTS forum_post;
 DROP TABLE IF EXISTS volume_comments;
+DROP TABLE IF EXISTS manga_comments;
 DROP TABLE IF EXISTS user_ratings_volume;
 DROP TABLE IF EXISTS user_ratings_manga;
 DROP TABLE IF EXISTS volume_collection;
@@ -95,6 +96,16 @@ CREATE TABLE user_ratings_volume (
     UNIQUE (user_id, volume_id),
     FOREIGN KEY (user_id) REFERENCES users(user_id),
     FOREIGN KEY (volume_id) REFERENCES volume(volume_id)
+)AUTO_INCREMENT = 100;
+
+CREATE TABLE manga_comments (
+    comment_id INT AUTO_INCREMENT PRIMARY KEY,
+    manga_id INT,
+    user_id INT,
+    comment TEXT NOT NULL,
+    date_posted TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (manga_id) REFERENCES manga(manga_id),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
 )AUTO_INCREMENT = 100;
 
 CREATE TABLE volume_comments (

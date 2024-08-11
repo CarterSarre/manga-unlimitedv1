@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import "../styles/navbar.css";
+import "../styles/Navbar.css";
 
 export default function BurgerMenu({ isLoggedIn, handleCollectionClick }) {
   return (

@@ -6,6 +6,7 @@ import { useAuth } from "../authContext";
 import "../styles/Browse.css";
 
 const Browse = () => {
+  const apiUrl = import.meta.env.VITE_API_KEY;
   const [mangaList, setMangaList] = useState([]);
   const [error, setError] = useState(null);
   const [filters, setFilters] = useState({
@@ -23,7 +24,7 @@ const Browse = () => {
   const fetchManga = async () => {
     try {
       const query = new URLSearchParams(filters).toString();
-      const response = await fetch(`http://localhost:3000/api/browse?${query}`);
+      const response = await fetch(`${apiUrl}/browse?${query}`);
       if (response.ok) {
         const data = await response.json();
         setMangaList(data.manga);

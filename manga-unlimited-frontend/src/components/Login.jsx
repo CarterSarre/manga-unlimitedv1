@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { FaUser, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../authContext";
-import "../styles/authentication.css";
+import "../styles/Authentication.css";
 
 const Login = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -35,7 +35,7 @@ const Login = () => {
 
     try {
       setError("");
-      const response = await fetch(`${apiUrl}/api/login`, {
+      const response = await fetch(`${apiUrl}/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

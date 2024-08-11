@@ -1,5 +1,7 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
+const Manga = require("./Manga");
+const User = require("./User");
 
 const MangaCollection = sequelize.define(
   "MangaCollection",
@@ -27,12 +29,7 @@ const MangaCollection = sequelize.define(
   }
 );
 
-MangaCollection.associate = (models) => {
-  MangaCollection.belongsTo(models.User, { foreignKey: "user_id" });
-  MangaCollection.belongsTo(models.Manga, {
-    foreignKey: "manga_id",
-    as: "Manga",
-  });
-};
+MangaCollection.belongsTo(User, { foreignKey: "user_id" });
+MangaCollection.belongsTo(Manga, { foreignKey: "manga_id" });
 
 module.exports = MangaCollection;

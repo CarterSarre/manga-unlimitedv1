@@ -11,7 +11,7 @@ router.delete(
   volumeCollectionController.removeVolumeFromCollection
 );
 router.get(
-  "/collection/volume/:userId/:mangaId",
+  "/collection/manga/:mangaId/:volume/:userId",
   volumeCollectionController.getMangaVolumesWithCollectionStatus
 );
 

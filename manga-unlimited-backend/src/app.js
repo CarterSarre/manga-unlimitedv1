@@ -4,9 +4,11 @@ const morgan = require("morgan");
 const helmet = require("helmet");
 const session = require("express-session");
 const compression = require("compression");
-const rateLimit = require("express-rate-limit");
 const bodyParser = require("body-parser");
 const mangaRoutes = require("./routes/mangaRoutes");
+const mangaCommentRoutes = require("./routes/mangaCommentRoutes");
+const userMangaRatingRoutes = require("./routes/userMangaRatingRoutes");
+const volumeRoutes = require("./routes/volumeRoutes");
 const volumeCollectionRoutes = require("./routes/volumeCollectionRoutes");
 const mangaCollectionRoutes = require("./routes/mangaCollectionRoutes");
 const userRoutes = require("./routes/userRoutes");
@@ -14,17 +16,12 @@ const featuredMangaRoutes = require("./routes/featuredMangaRoutes");
 const sequelize = require("./config/database");
 
 const app = express();
-const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
-});
 
 app.use(bodyParser.json());
 app.use(cors());
 app.use(morgan("dev"));
 app.use(helmet());
 app.use(compression());
-//app.use(limiter);
 app.use(
   session({
     secret: process.env.JWT_SECRET,
@@ -35,9 +32,12 @@ app.use(
 );
 
 app.use("/api", mangaRoutes);
+app.use("/api", mangaCommentRoutes);
+app.use("/api", volumeRoutes);
 app.use("/api", mangaCollectionRoutes);
 app.use("/api", volumeCollectionRoutes);
 app.use("/api", userRoutes);
+app.use("/api", userMangaRatingRoutes);
 app.use("/api", featuredMangaRoutes);
 
 const PORT = process.env.PORT || 3000;

@@ -1,6 +1,5 @@
-const Sequelize = require("sequelize");
-const FeaturedManga = require("../models/featuredManga");
-const Manga = require("../models/manga");
+const FeaturedManga = require("../models/FeaturedManga");
+const Manga = require("../models/Manga");
 
 const getAllFeaturedManga = async (req, res) => {
   try {

@@ -1,6 +1,6 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
-const Manga = require("./manga");
+const Manga = require("./Manga");
 
 const FeaturedManga = sequelize.define(
   "FeaturedManga",

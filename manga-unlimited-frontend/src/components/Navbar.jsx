@@ -5,7 +5,7 @@ import BurgerMenu from "./BurgerMenu";
 import ProfileMenu from "./ProfileMenu";
 import { format, parseISO } from "date-fns";
 import { useAuth } from "../authContext";
-import "../styles/navbar.css";
+import "../styles/Navbar.css";
 
 export default function Navbar() {
   const apiUrl = import.meta.env.VITE_API_KEY;

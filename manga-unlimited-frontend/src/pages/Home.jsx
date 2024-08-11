@@ -1,15 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "../styles/home.css";
+import "../styles/Home.css";
 import { useAuth } from "../authContext";
 const Home = () => {
+  const apiUrl = import.meta.env.VITE_API_KEY;
   const [featuredManga, setFeaturedManga] = useState([]);
   const { user } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
     console.log(user);
-    fetch("http://localhost:3000/api/featured")
+    fetch(`${apiUrl}/featured`)
       .then((response) => response.json())
       .then((data) => setFeaturedManga(data));
   }, []);
@@ -30,18 +31,18 @@ const Home = () => {
       )}
 
       <div className="featured-manga-grid">
-        {featuredManga.map((item) => (
+        {featuredManga.map((manga) => (
           <div
-            key={item.Manga.manga_id}
+            key={manga.Manga.manga_id}
             className="featured-manga-item"
-            onClick={() => handleMangaClick(item.Manga.manga_id)}
+            onClick={() => handleMangaClick(manga.Manga.manga_id)}
           >
             <img
-              src={item.Manga.cover_image}
-              alt={item.Manga.title}
+              src={manga.Manga.cover_image}
+              alt={manga.Manga.title}
               className="manga-cover"
             />
-            <h3>{item.Manga.title}</h3>
+            <h3>{manga.Manga.title}</h3>
           </div>
         ))}
       </div>

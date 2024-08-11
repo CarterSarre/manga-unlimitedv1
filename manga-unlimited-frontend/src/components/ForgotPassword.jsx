@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { FaUser } from "react-icons/fa";
-import "../styles/authentication.css";
+import "../styles/Authentication.css";
 
 const ForgotPassword = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -16,7 +16,7 @@ const ForgotPassword = () => {
 
     try {
       setError("");
-      const response = await fetch(`${apiUrl}/api/forgot-password`, {
+      const response = await fetch(`${apiUrl}/forgot-password`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

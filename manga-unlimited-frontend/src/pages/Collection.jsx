@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
 
 const Collection = () => {
+  const apiUrl = import.meta.env.VITE_API_KEY;
   const [mangaCollection, setMangaCollection] = useState([]);
   const [error, setError] = useState(null);
   const [filters, setFilters] = useState({
@@ -23,7 +24,7 @@ const Collection = () => {
     try {
       const query = new URLSearchParams(filters).toString();
       const response = await fetch(
-        `http://localhost:3000/api/collection/${user.user_id}?${query}`
+        `${apiUrl}/collection/${user.user_id}?${query}`
       );
       if (response.ok) {
         const data = await response.json();

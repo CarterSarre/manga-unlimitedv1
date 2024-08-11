@@ -1,5 +1,5 @@
 import React from "react";
-import "./styles/global.css";
+import "./styles/Global.css";
 import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Home from "./pages/Home";
@@ -47,7 +47,7 @@ const App = () => {
           }
         />
         <Route path="/manga/:id" element={<Manga />} />
-        <Route path="/volume/:id" element={<Volume />} />
+        <Route path="/manga/:id/volume/:id" element={<Volume />} />
         <Route path="/profile" element={<Profile />} />
         <Route
           path="/edit-featured-manga"
