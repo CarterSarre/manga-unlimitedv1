@@ -71,18 +71,18 @@ CREATE TABLE volume_collection (
     user_id INT,
     volume_id INT,
     manga_id INT,
+    status ENUM('reading', 'read', 'plan to read') NOT NULL DEFAULT 'plan to read',
     PRIMARY KEY (user_id, volume_id),
     FOREIGN KEY (user_id) REFERENCES users(user_id),
     FOREIGN KEY (volume_id) REFERENCES volume(volume_id),
     FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
 );
 
-
 CREATE TABLE user_ratings_manga (
     rating_id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT,
     manga_id INT,
-    rating DECIMAL(2, 1),
+    rating DECIMAL(3, 1),
     UNIQUE (user_id, manga_id),
     FOREIGN KEY (user_id) REFERENCES users(user_id),
     FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
@@ -281,6 +281,19 @@ BEGIN
     WHERE manga_id = NEW.manga_id;
 END //
 
+CREATE TRIGGER update_manga_rating_delete
+AFTER DELETE ON user_ratings_manga
+FOR EACH ROW
+BEGIN
+    UPDATE manga
+    SET rating = (
+        SELECT AVG(rating)
+        FROM user_ratings_manga
+        WHERE manga_id = OLD.manga_id
+    )
+    WHERE manga_id = OLD.manga_id;
+END //
+
 CREATE TRIGGER update_volume_rating
 AFTER INSERT ON user_ratings_volume
 FOR EACH ROW
@@ -305,6 +318,19 @@ BEGIN
         WHERE volume_id = NEW.volume_id
     )
     WHERE volume_id = NEW.volume_id;
+END //
+
+CREATE TRIGGER update_volume_rating_delete
+AFTER DELETE ON user_ratings_volume
+FOR EACH ROW
+BEGIN
+    UPDATE volume
+    SET rating = (
+        SELECT AVG(rating)
+        FROM user_ratings_volume
+        WHERE volume_id = OLD.volume_id
+    )
+    WHERE volume_id = OLD.volume_id;
 END //
 
 DELIMITER ;

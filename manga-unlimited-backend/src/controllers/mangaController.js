@@ -120,27 +120,44 @@ const deleteManga = async (req, res) => {
 
 // Fetch manga records with filters and sorting options
 const getFilteredManga = async (req, res) => {
-  const { genre, title, sortBy, sortOrder, page = 1, limit = 8 } = req.query;
+  const { genre, title, sortBy, page = 1, limit = 8 } = req.query;
 
   try {
     const filters = {};
     if (genre) filters.genre = { [Sequelize.Op.like]: `%${genre}%` };
     if (title) filters.title = { [Sequelize.Op.like]: `${title}%` };
 
-    const sortOptions = [];
-    if (sortBy) {
-      const order =
-        sortOrder && ["ASC", "DESC"].includes(sortOrder.toUpperCase())
-          ? sortOrder.toUpperCase()
-          : "ASC";
-      sortOptions.push([sortBy, order]);
+    // Define sort options based on the sortBy query parameter
+    let sortOptions;
+    switch (sortBy) {
+      case "title-asc":
+        sortOptions = [["title", "ASC"]];
+        break;
+      case "title-desc":
+        sortOptions = [["title", "DESC"]];
+        break;
+      case "publish-date-newest":
+        sortOptions = [["publish_Date", "DESC"]];
+        break;
+      case "publish-date-oldest":
+        sortOptions = [["publish_Date", "ASC"]];
+        break;
+      case "rating-high-to-low":
+        sortOptions = [["rating", "DESC"]];
+        break;
+      case "rating-low-to-high":
+        sortOptions = [["rating", "ASC"]];
+        break;
+      default:
+        sortOptions = [["title", "ASC"]];
+        break;
     }
 
     const offset = (page - 1) * limit;
 
     const { count, rows } = await Manga.findAndCountAll({
       where: filters,
-      order: sortOptions.length ? sortOptions : undefined,
+      order: sortOptions,
       limit: parseInt(limit, 10),
       offset: parseInt(offset, 10),
     });

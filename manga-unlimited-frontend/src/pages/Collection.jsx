@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { format, parseISO } from "date-fns";
+import { formatDate } from "../utils/formatDate";
 import { useAuth } from "../authContext";
 import { useNavigate } from "react-router-dom";
 import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
@@ -83,11 +83,6 @@ const Collection = () => {
     navigate(`/manga/${manga_id}`);
   };
 
-  const formatDate = (dateString) => {
-    const date = parseISO(dateString);
-    return format(date, "MMMM do, yyyy");
-  };
-
   return (
     <div className="collection-wrapper">
       <h1>Your Manga Collection</h1>
@@ -120,16 +115,12 @@ const Collection = () => {
           value={filters.sortBy}
           onChange={handleFilterChange}
         >
-          <option value="title">Title</option>
-          <option value="publish_Date">Publish Date</option>
-        </select>
-        <select
-          name="sortOrder"
-          value={filters.sortOrder}
-          onChange={handleFilterChange}
-        >
-          <option value="ASC">ASC</option>
-          <option value="DESC">DESC</option>
+          <option value="title-asc">Name A - Z</option>
+          <option value="title-desc">Name Z - A</option>
+          <option value="publish-date-newest">Newest to Oldest</option>
+          <option value="publish-date-oldest">Oldest to Newest</option>
+          <option value="rating-high-to-low">Rating High to Low</option>
+          <option value="rating-low-to-high">Rating Low to High</option>
         </select>
       </div>
 

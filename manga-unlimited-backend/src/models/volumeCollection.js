@@ -30,6 +30,11 @@ const VolumeCollection = sequelize.define(
         key: "manga_id",
       },
     },
+    status: {
+      type: DataTypes.ENUM("reading", "read", "plan to read"),
+      allowNull: false,
+      defaultValue: "plan to read",
+    },
   },
   {
     tableName: "volume_collection",

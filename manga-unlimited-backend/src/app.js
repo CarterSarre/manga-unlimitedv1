@@ -7,7 +7,9 @@ const compression = require("compression");
 const bodyParser = require("body-parser");
 const mangaRoutes = require("./routes/mangaRoutes");
 const mangaCommentRoutes = require("./routes/mangaCommentRoutes");
+const volumeCommentRoutes = require("./routes/volumeCommentRoutes");
 const userMangaRatingRoutes = require("./routes/userMangaRatingRoutes");
+const userVolumeRatingRoutes = require("./routes/userVolumeRatingRoutes");
 const volumeRoutes = require("./routes/volumeRoutes");
 const volumeCollectionRoutes = require("./routes/volumeCollectionRoutes");
 const mangaCollectionRoutes = require("./routes/mangaCollectionRoutes");
@@ -33,11 +35,13 @@ app.use(
 
 app.use("/api", mangaRoutes);
 app.use("/api", mangaCommentRoutes);
+app.use("/api", volumeCommentRoutes);
 app.use("/api", volumeRoutes);
 app.use("/api", mangaCollectionRoutes);
 app.use("/api", volumeCollectionRoutes);
 app.use("/api", userRoutes);
 app.use("/api", userMangaRatingRoutes);
+app.use("/api", userVolumeRatingRoutes);
 app.use("/api", featuredMangaRoutes);
 
 const PORT = process.env.PORT || 3000;

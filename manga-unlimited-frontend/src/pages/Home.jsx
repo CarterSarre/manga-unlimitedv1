@@ -9,7 +9,6 @@ const Home = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    console.log(user);
     fetch(`${apiUrl}/featured`)
       .then((response) => response.json())
       .then((data) => setFeaturedManga(data));

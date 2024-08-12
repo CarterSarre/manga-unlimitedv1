@@ -8,7 +8,7 @@ const getRating = async (req, res) => {
       where: { manga_id: mangaId, user_id: userId },
     });
     if (!rating) {
-      res.status(404).json({ error: "Rating not found" });
+      res.status(200).json({ rating: 0 });
     } else {
       res.status(200).json(rating);
     }
@@ -37,7 +37,29 @@ const addOrUpdateRating = async (req, res) => {
   }
 };
 
+const deleteRating = async (req, res) => {
+  const { mangaId, userId } = req.params;
+
+  try {
+    const result = await UserRatingManga.destroy({
+      where: {
+        user_id: userId,
+        manga_id: mangaId,
+      },
+    });
+
+    if (result) {
+      res.status(200).json();
+    } else {
+      res.status(404).json({ error: "Rating not found." });
+    }
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
 module.exports = {
   getRating,
   addOrUpdateRating,
+  deleteRating,
 };

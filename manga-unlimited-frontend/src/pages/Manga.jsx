@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Rating } from "@mui/material";
-import { useParams, useNavigate } from "react-router-dom";
-import { format, parseISO } from "date-fns";
+import { useParams, useNavigate, Link } from "react-router-dom";
+import { formatDate } from "../utils/formatDate";
 import { useAuth } from "../authContext";
 import "../styles/Manga.css";
 
@@ -12,66 +12,123 @@ const Manga = () => {
   const navigate = useNavigate();
 
   const [manga, setManga] = useState(null);
+  const [userRating, setUserRating] = useState(0);
   const [rating, setRating] = useState(0);
   const [volumeList, setVolumeList] = useState([]);
   const [inCollection, setInCollection] = useState(false);
-  const [buttonText, setButtonText] = useState("Collect");
+  const [buttonText, setButtonText] = useState("Login to add to collection");
   const [commentText, setCommentText] = useState("");
   const [comments, setComments] = useState([]);
   const [confirmDelete, setConfirmDelete] = useState(null);
   const [editingCommentId, setEditingCommentId] = useState(null);
-  const [newCommentText, setNewCommentText] = useState("");
-  const deleteRef = useRef();
+  const [editedComment, setEditedComment] = useState("");
+  const [error, setError] = useState("");
+  const deleteRef = useRef(null);
 
   useEffect(() => {
-    // Fetch manga details
-    fetch(`${apiUrl}/manga/${id}`)
-      .then((response) => response.json())
-      .then((data) => setManga(data))
-      .catch((error) => console.error("Error fetching manga:", error));
+    const fetchMangaDetails = async () => {
+      try {
+        // Fetch manga details
+        const responseManga = await fetch(`${apiUrl}/manga/${id}`);
+        if (!responseManga.ok) {
+          const errorData = await responseManga.json();
+          throw new Error(errorData.error || "Failed to fetch manga details.");
+        }
+        const dataManga = await responseManga.json();
+        setManga(dataManga);
+        setRating(dataManga.rating);
 
-    // Check if manga is in user's collection
-    if (user?.user_id) {
-      fetch(`${apiUrl}/collection/${user.user_id}/${id}`)
-        .then((response) => {
-          if (response.ok) {
-            setInCollection(true);
-            setButtonText("Remove from Collection");
-          } else if (response.status === 404) {
-            setInCollection(false);
-            setButtonText("Add to Collection");
+        if (user?.user_id) {
+          const responseCollection = await fetch(
+            `${apiUrl}/collection/${user.user_id}/${id}`
+          );
+          if (!responseCollection.ok) {
+            throw new Error("Error checking collection.");
           }
-        })
-        .catch((error) => console.error("Error checking collection:", error));
-    }
+          const dataCollection = await responseCollection.json();
+          setInCollection(dataCollection.inCollection);
+          setButtonText(
+            dataCollection.inCollection
+              ? "Remove from Collection"
+              : "Add to Collection"
+          );
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+        setError(error.message || "Failed to fetch data.");
+      }
+    };
+
+    fetchMangaDetails();
   }, [id, user]);
 
   useEffect(() => {
-    // Fetch manga volumes
-    if (user?.user_id) {
-      fetch(`${apiUrl}/collection/manga/${id}/volume/${user.user_id}`)
-        .then((response) => response.json())
-        .then((data) => setVolumeList(data))
-        .catch((error) => console.error("Error fetching volumes:", error));
-    }
+    const fetchVolumes = async () => {
+      const url = user?.user_id
+        ? `${apiUrl}/collection/manga/${id}/volume/${user.user_id}`
+        : `${apiUrl}/volume/manga/${id}`;
+
+      try {
+        const responseVolumes = await fetch(url);
+
+        if (!responseVolumes.ok) {
+          throw new Error(
+            `Failed to fetch volumes. Status: ${responseVolumes.status}`
+          );
+        }
+
+        const dataVolumes = await responseVolumes.json();
+        setVolumeList(dataVolumes);
+      } catch (error) {
+        console.error("Error fetching volumes:", error);
+      }
+    };
+
+    fetchVolumes();
   }, [id, user]);
 
   useEffect(() => {
-    // Fetch comments for manga
-    fetch(`${apiUrl}/manga/${id}/comments`)
-      .then((response) => response.json())
-      .then((data) => setComments(data))
-      .catch((error) => console.error("Error fetching comments:", error));
+    const fetchComments = async () => {
+      try {
+        const responseComments = await fetch(`${apiUrl}/manga/${id}/comments`);
+        if (!responseComments.ok) {
+          const errorData = await responseComments.json();
+          throw new Error(errorData.error || "Failed to fetch comments.");
+        }
+        const dataComments = await responseComments.json();
+        setComments(dataComments);
+      } catch (error) {
+        console.error("Error fetching comments:", error);
+        setError(error.message || "Failed to fetch comments.");
+      }
+    };
+
+    fetchComments();
   }, [id]);
 
   useEffect(() => {
-    // Fetch user rating for manga
-    if (user?.user_id) {
-      fetch(`${apiUrl}/manga/${id}/rating/${user.user_id}`)
-        .then((response) => response.json())
-        .then((data) => setRating(Number(data.rating)))
-        .catch((error) => console.error("Error fetching rating:", error));
-    }
+    const fetchUserRating = async () => {
+      if (user?.user_id) {
+        try {
+          const responseRating = await fetch(
+            `${apiUrl}/manga/${id}/rating/${user.user_id}`
+          );
+
+          if (!responseRating.ok) {
+            const errorData = await responseRating.json();
+            throw new Error(errorData.error || "Failed to fetch user rating.");
+          }
+
+          const dataRating = await responseRating.json();
+          setUserRating(Number(dataRating.rating));
+        } catch (error) {
+          console.error("Error fetching rating:", error);
+          setError(error.message || "Failed to fetch rating.");
+        }
+      }
+    };
+
+    fetchUserRating();
   }, [id, user]);
 
   const handleCollect = async () => {
@@ -81,41 +138,47 @@ const Manga = () => {
     }
 
     try {
-      if (inCollection) {
-        const response = await fetch(
-          `${apiUrl}/collection/${user.user_id}/${id}`,
-          {
-            method: "DELETE",
-          }
+      const method = inCollection ? "DELETE" : "POST";
+
+      // If uncollecting the manga, also uncollect all associated volumes
+      if (method === "DELETE") {
+        // Call the endpoint to remove all collected volumes for the manga
+        const removeVolumesResponse = await fetch(
+          `${apiUrl}/collection/manga/${id}/user/${user.user_id}/volumes`,
+          { method: "DELETE" }
         );
 
-        if (response.ok) {
-          setInCollection(false);
-          setButtonText("Add to Collection");
-        } else {
-          console.error("Failed to uncollect manga.");
+        if (!removeVolumesResponse.ok) {
+          const errorData = await removeVolumesResponse.json();
+          throw new Error(errorData.error || "Failed to remove volumes.");
         }
-      } else {
-        const response = await fetch(`${apiUrl}/collection`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            userId: user.user_id,
-            mangaId: id,
-          }),
-        });
 
-        if (response.ok) {
-          setInCollection(true);
-          setButtonText("Remove from Collection");
-        } else {
-          console.error("Failed to collect manga.");
-        }
+        setVolumeList((volumes) =>
+          volumes.map((volume) => ({
+            ...volume,
+            isCollected: false,
+          }))
+        );
       }
+
+      // Update the manga collection status
+      const response = await fetch(
+        `${apiUrl}/collection/${user.user_id}/${id}`,
+        { method }
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Failed to update collection.");
+      }
+
+      setInCollection(!inCollection);
+      setButtonText(
+        inCollection ? "Add to Collection" : "Remove from Collection"
+      );
     } catch (error) {
-      console.error("Error handling collection:", error);
+      console.error("Error updating collection:", error);
+      setError(error.message || "Failed to update collection.");
     }
   };
 
@@ -129,104 +192,182 @@ const Manga = () => {
 
     if (commentText.trim()) {
       try {
+        // Post the new comment
         const response = await fetch(`${apiUrl}/manga/${id}/comments`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ user_id: user.user_id, comment: commentText }),
         });
 
-        if (response.ok) {
-          setCommentText("");
-          const commentsResponse = await fetch(
-            `${apiUrl}/manga/${id}/comments`
-          );
-          const data = await commentsResponse.json();
-          setComments(data);
-        } else {
-          console.error("Failed to post comment.");
+        if (!response.ok) {
+          const errorData = await response.json();
+          throw new Error(errorData.error || "Failed to post comment.");
         }
+
+        setCommentText("");
+
+        const commentsResponse = await fetch(`${apiUrl}/manga/${id}/comments`);
+        if (!commentsResponse.ok) {
+          const errorData = await commentsResponse.json();
+          throw new Error(
+            errorData.error || "Failed to fetch updated comments."
+          );
+        }
+
+        const data = await commentsResponse.json();
+        setComments(data);
       } catch (error) {
         console.error("Error posting comment:", error);
+        setError(error.message || "Failed to post comment.");
       }
     }
   };
 
-  const handleEdit = (commentId, currentText) => {
-    setEditingCommentId(commentId);
-    setNewCommentText(currentText);
+  const handleSaveEdit = async (commentId, updatedComment) => {
+    try {
+      const response = await fetch(
+        `${apiUrl}/manga/${id}/comment/${commentId}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ comment: updatedComment }),
+        }
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || "Error saving comment edit.");
+      }
+
+      const updatedCommentData = await response.json();
+      setComments((prevComments) =>
+        prevComments.map((c) =>
+          c.comment_id === commentId ? { ...c, ...updatedCommentData } : c
+        )
+      );
+    } catch (error) {
+      console.error("Error saving comment edit:", error);
+      setError(error.message || "Failed to save comment edit.");
+    }
   };
 
-  const handleConfirmEdit = (commentId) => {
-    fetch(`${apiUrl}/manga/${id}/comment/${commentId}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ comment: newCommentText }),
-    })
-      .then((response) => response.json())
-      .then((updatedComment) => {
-        setComments((prevComments) =>
-          prevComments.map((comment) =>
-            comment.comment_id === commentId ? updatedComment : comment
-          )
-        );
-        setEditingCommentId(null);
-        setNewCommentText("");
-      })
-      .catch((error) => console.error("Error updating comment:", error));
-  };
-
-  const handleDeleteClick = (commentId) => {
+  const handleConfirmDeleteClick = async (commentId) => {
     if (confirmDelete === commentId) {
-      fetch(`${apiUrl}/manga/${id}/comment/${commentId}`, {
-        method: "DELETE",
-      })
-        .then((response) => response.json())
-        .then(() => {
+      try {
+        const response = await fetch(
+          `${apiUrl}/manga/${id}/comment/${commentId}`,
+          { method: "DELETE" }
+        );
+
+        if (response.ok) {
           setComments((prevComments) =>
             prevComments.filter((comment) => comment.comment_id !== commentId)
           );
           setConfirmDelete(null);
-        })
-        .catch((error) => console.error("Error deleting comment:", error));
+        } else {
+          const errorData = await response.json();
+          console.error(
+            "Failed to delete comment:",
+            errorData.error || "Unknown error"
+          );
+        }
+      } catch (error) {
+        console.error("Error deleting comment:", error);
+        setError("An error occurred while trying to delete the comment.");
+      }
     } else {
       setConfirmDelete(commentId);
     }
   };
 
-  const handleClickOutside = (event) => {
-    if (deleteRef.current && !deleteRef.current.contains(event.target)) {
-      setConfirmDelete(null);
+  const handleRatingChange = async (newValue) => {
+    const method = newValue === null ? "DELETE" : "PUT";
+    const body =
+      newValue === null ? null : JSON.stringify({ rating: newValue });
+    const url = `${apiUrl}/manga/${id}/rating/${user.user_id}`;
+
+    try {
+      const response = await fetch(url, {
+        method,
+        headers:
+          newValue !== null
+            ? { "Content-Type": "application/json" }
+            : undefined,
+        body,
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(
+          errorData.error ||
+            (method === "DELETE"
+              ? "Error removing rating."
+              : "Error updating rating.")
+        );
+      }
+
+      setUserRating(newValue === null ? null : newValue);
+    } catch (error) {
+      console.error(
+        `${method === "DELETE" ? "Removing" : "Updating"} rating error:`,
+        error
+      );
+      setError(
+        error.message ||
+          `Failed to ${method === "DELETE" ? "remove" : "update"} rating.`
+      );
     }
   };
 
-  useEffect(() => {
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  const handleRatingChange = (newValue) => {
-    setRating(newValue);
-
-    fetch(`${apiUrl}/manga/${id}/rating/${user.user_id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ rating: newValue }),
-    })
-      .then((response) => response.json())
-      .catch((error) => console.error("Error updating rating:", error));
+  const handleEditClick = (comment) => {
+    setConfirmDelete(null);
+    setEditingCommentId(comment.comment_id);
+    setEditedComment(comment.comment);
   };
 
-  const formatDate = (dateString) =>
-    format(parseISO(dateString), "MMMM do, yyyy");
+  const handleCancelEditClick = (comment) => {
+    setEditingCommentId(null);
+    setEditedComment(comment.comment);
+  };
 
-  const handleVolumeClick = (volume_id) => {
-    navigate(`/manga/${id}/volume/${volume_id}`);
+  const handleSaveClick = (comment) => {
+    if (editedComment.trim() === "") {
+      setError("Comment cannot be empty!");
+      return;
+    }
+
+    setError("");
+
+    if (editedComment !== comment.comment) {
+      handleSaveEdit(comment.comment_id, editedComment);
+    }
+
+    setEditingCommentId(null);
+  };
+
+  const handleDeleteClick = (commentId) => {
+    if (confirmDelete === commentId) {
+      handleConfirmDeleteClick(commentId);
+      setConfirmDelete(null);
+    } else {
+      setEditingCommentId(null);
+      setConfirmDelete(commentId);
+    }
+  };
+
+  const handleCancelDeleteClick = () => {
+    setConfirmDelete(null);
+  };
+
+  const handleVolumeClick = (manga_id, volume_id) => {
+    navigate(`/manga/${manga_id}/volume/${volume_id}`);
   };
 
   if (!manga) return <div>Loading...</div>;
 
   return (
     <div className="manga-wrapper">
+      {error && <div className="error">{error}</div>}
       <div className="manga-header">
         <img
           className="manga-cover-image"
@@ -247,24 +388,36 @@ const Manga = () => {
           <p>
             <b>Synopsis:</b> {manga.synopsis}
           </p>
-          <button
-            className={`collect-button ${
-              inCollection ? "collected" : "collect"
-            }`}
-            onClick={handleCollect}
-          >
-            {buttonText}
-          </button>
-        </div>
-        {user && (
-          <div className="manga-rating">
-            <h2>Rating</h2>
-            <Rating
-              value={rating}
-              onChange={(event, newValue) => handleRatingChange(newValue)}
-            />
+          <div className="manga-actions">
+            <button
+              className={`collect-button ${
+                inCollection ? "collected" : "collect"
+              }`}
+              onClick={handleCollect}
+            >
+              {buttonText}
+            </button>
+            {user && user.isAdmin && (
+              <button
+                className="add-new-volume"
+                onClick={() => navigate("/add-new-volume")}
+              >
+                Add New Volume
+              </button>
+            )}
           </div>
-        )}
+        </div>
+        <div className="manga-rating-wrapper">
+          <h2>Rating</h2>
+          <div className="manga-rating">
+            <Rating
+              value={userRating}
+              onChange={(event, newValue) => handleRatingChange(newValue)}
+              disabled={!user}
+            />
+            <p>Average User Rating: {rating} / 5</p>
+          </div>
+        </div>
       </div>
       <div className="manga-volumes">
         <h2>Volumes</h2>
@@ -273,13 +426,17 @@ const Manga = () => {
             <div
               key={volume.volume_id}
               className="volume-item"
-              onClick={() => handleVolumeClick(volume.volume_id)}
+              onClick={() => handleVolumeClick(id, volume.volume_id)}
             >
               <img
                 src={volume.cover_image}
                 alt={volume.title}
                 className={`volume-cover ${
-                  volume.isCollected ? "in-collection" : "not-in-collection"
+                  user
+                    ? volume.isCollected
+                      ? "in-collection"
+                      : "not-in-collection"
+                    : ""
                 }`}
               />
               <p className="volume-title">{volume.title}</p>
@@ -293,72 +450,104 @@ const Manga = () => {
           <form onSubmit={handleCommentSubmit}>
             <textarea
               value={commentText}
-              onChange={(e) => setCommentText(e.target.value)}
+              onChange={(e) => {
+                if (e.target.value.length <= 255) {
+                  setCommentText(e.target.value);
+                }
+              }}
               placeholder="Write a comment..."
               rows="4"
               className="comment-input"
+              maxLength={255}
             />
             <button type="submit" className="comment-submit-button">
               {user ? "Post Comment" : "Login to post comment"}
             </button>
           </form>
           <div className="comments-list">
-            {comments.map((comment) => (
-              <div key={comment.comment_id} className="comment-item">
-                <p>
-                  <strong>{comment.username}</strong>{" "}
-                  <em>{formatDate(comment.date)}</em>
-                </p>
-                {editingCommentId === comment.comment_id ? (
-                  <div>
-                    <textarea
-                      value={newCommentText}
-                      onChange={(e) => setNewCommentText(e.target.value)}
-                      rows="3"
-                    />
-                    <button
-                      onClick={() => handleConfirmEdit(comment.comment_id)}
-                    >
-                      Save
-                    </button>
-                    <button onClick={() => setEditingCommentId(null)}>
-                      Cancel
-                    </button>
-                  </div>
-                ) : (
-                  <p>{comment.comment}</p>
-                )}
-                {user?.user_id === comment.user_id && (
-                  <div className="comment-actions">
-                    <button
-                      onClick={() =>
-                        handleEdit(comment.comment_id, comment.comment)
-                      }
-                    >
-                      Edit
-                    </button>
-                    <button
-                      onClick={() => handleDeleteClick(comment.comment_id)}
-                    >
-                      {confirmDelete === comment.comment_id
-                        ? "Confirm Delete"
-                        : "Delete"}
-                    </button>
-                    {confirmDelete === comment.comment_id && (
-                      <div ref={deleteRef} className="confirm-delete-modal">
-                        <p>Are you sure you want to delete this comment?</p>
+            {comments.map((comment, index) => (
+              <div key={index} className="comment-item">
+                <div className="comment-header">
+                  <strong>
+                    {comment.User.username}
+                    {comment.User.isAdmin && (
+                      <span className="admin-label"> (Admin) </span>
+                    )}
+                    :{" "}
+                    {editingCommentId === comment.comment_id ? (
+                      <>
+                        <textarea
+                          type="text"
+                          value={editedComment}
+                          onChange={(e) => {
+                            if (e.target.value.length <= 255) {
+                              setEditedComment(e.target.value);
+                              setError("");
+                            }
+                          }}
+                          rows="4"
+                          className="comment-input"
+                          maxLength={255}
+                        />
+                        {error && <p className="error">{error}</p>}
+                      </>
+                    ) : (
+                      <strong>{comment.comment}</strong>
+                    )}
+                  </strong>
+                  <span className="comment-date">
+                    {new Date(comment.date_posted).toLocaleString("en-US", {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                      hour: "numeric",
+                      minute: "numeric",
+                      hour12: true,
+                    })}
+                  </span>
+                </div>
+                {(user && user.isAdmin) ||
+                (user && user.user_id == comment.user_id) ? (
+                  <div className="comment-actions" ref={deleteRef}>
+                    {editingCommentId === comment.comment_id ? (
+                      <>
+                        <button onClick={() => handleSaveClick(comment)}>
+                          Save
+                        </button>
+                        <button onClick={() => handleCancelEditClick(comment)}>
+                          Cancel
+                        </button>
+                      </>
+                    ) : (
+                      <button onClick={() => handleEditClick(comment)}>
+                        Edit
+                      </button>
+                    )}
+                    {confirmDelete === comment.comment_id ? (
+                      <>
                         <button
                           onClick={() => handleDeleteClick(comment.comment_id)}
+                          className="delete"
                         >
-                          Yes
+                          Confirm Delete
                         </button>
-                        <button onClick={() => setConfirmDelete(null)}>
-                          No
+                        <button
+                          onClick={handleCancelDeleteClick}
+                          className="cancel-delete"
+                        >
+                          Cancel
                         </button>
-                      </div>
+                      </>
+                    ) : (
+                      <button
+                        onClick={() => handleDeleteClick(comment.comment_id)}
+                        className="delete"
+                      >
+                        Delete
+                      </button>
                     )}
                   </div>
-                )}
+                ) : null}
               </div>
             ))}
           </div>

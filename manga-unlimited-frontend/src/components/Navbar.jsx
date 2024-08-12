@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { FaSearch, FaBars, FaUserCircle } from "react-icons/fa";
 import BurgerMenu from "./BurgerMenu";
 import ProfileMenu from "./ProfileMenu";
-import { format, parseISO } from "date-fns";
+import { formatDate } from "../utils/formatDate";
 import { useAuth } from "../authContext";
 import "../styles/Navbar.css";
 
@@ -27,7 +27,7 @@ export default function Navbar() {
   const isLoggedIn = !!user;
 
   const fetchManga = (value) => {
-    fetch(`${apiUrl}/api/search?title=${value}`)
+    fetch(`${apiUrl}/search?title=${value}`)
       .then((response) => response.json())
       .then((json) => {
         setSearchResults(json.slice(0, 5));
@@ -43,11 +43,6 @@ export default function Navbar() {
       setSearchResults([]);
       setSearchDropdown(false);
     }
-  };
-
-  const formatDate = (dateString) => {
-    const date = parseISO(dateString);
-    return format(date, "MMMM do, yyyy");
   };
 
   const toggleProfileDropdown = () => {

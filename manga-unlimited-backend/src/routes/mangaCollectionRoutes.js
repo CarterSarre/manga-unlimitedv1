@@ -2,7 +2,10 @@ const express = require("express");
 const router = express.Router();
 const mangaCollectionController = require("../controllers/mangaCollectionController");
 
-router.post("/collection", mangaCollectionController.addMangaToCollection);
+router.post(
+  "/collection/:userId/:mangaId",
+  mangaCollectionController.addMangaToCollection
+);
 router.delete(
   "/collection/:userId/:mangaId",
   mangaCollectionController.removeMangaFromCollection

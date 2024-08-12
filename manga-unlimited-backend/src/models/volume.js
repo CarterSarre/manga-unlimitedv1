@@ -2,7 +2,7 @@ const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
 const Manga = require("./Manga");
 const VolumeCollection = require("./VolumeCollection");
-const VolumeComments = require("./VolumeComment");
+const VolumeComments = require("./VolumeComments");
 
 const Volume = sequelize.define(
   "Volume",

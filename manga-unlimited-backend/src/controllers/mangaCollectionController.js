@@ -38,7 +38,7 @@ const getCollectedMangaByUser = async (req, res) => {
 
 // Add a manga to a user's collection
 const addMangaToCollection = async (req, res) => {
-  const { userId, mangaId } = req.body;
+  const { userId, mangaId } = req.params;
 
   // Checks if both userId and mangaId are provided
   if (!userId || !mangaId) {
@@ -112,9 +112,9 @@ const isMangaInCollection = async (req, res) => {
     });
 
     if (result) {
-      res.status(200).json({ message: "Manga is in collection" });
+      res.status(200).json({ status: "success", inCollection: true });
     } else {
-      res.status(404).json({ message: "Manga is not in collection" });
+      res.status(200).json({ status: "success", inCollection: false });
     }
   } catch (error) {
     console.error("Error checking manga collection:", error);
@@ -143,12 +143,29 @@ const getFilteredMangaCollection = async (req, res) => {
     if (genre) filters.genre = { [Sequelize.Op.like]: `%${genre}%` };
     if (title) filters.title = { [Sequelize.Op.like]: `${title}%` };
 
-    const sortOptions = [];
-    if (sortBy) {
-      const order = ["ASC", "DESC"].includes(sortOrder?.toUpperCase())
-        ? sortOrder.toUpperCase()
-        : "ASC";
-      sortOptions.push([sortBy, order]);
+    let sortOptions;
+    switch (sortBy) {
+      case "title-asc":
+        sortOptions = [["title", "ASC"]];
+        break;
+      case "title-desc":
+        sortOptions = [["title", "DESC"]];
+        break;
+      case "publish-date-newest":
+        sortOptions = [["publish_Date", "DESC"]];
+        break;
+      case "publish-date-oldest":
+        sortOptions = [["publish_Date", "ASC"]];
+        break;
+      case "rating-high-to-low":
+        sortOptions = [["rating", "DESC"]];
+        break;
+      case "rating-low-to-high":
+        sortOptions = [["rating", "ASC"]];
+        break;
+      default:
+        sortOptions = [["title", "ASC"]];
+        break;
     }
 
     const offset = (page - 1) * limit;

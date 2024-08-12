@@ -12,4 +12,9 @@ router.put(
   userMangaRatingController.addOrUpdateRating
 );
 
+router.delete(
+  "/manga/:mangaId/rating/:userId",
+  userMangaRatingController.deleteRating
+);
+
 module.exports = router;

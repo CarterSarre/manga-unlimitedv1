@@ -2,7 +2,7 @@ const Volume = require("../models/Volume");
 const VolumeCollection = require("../models/VolumeCollection");
 
 const addVolumeToCollection = async (req, res) => {
-  const { userId, volumeId } = req.body;
+  const { userId, volumeId } = req.params;
 
   if (!userId || !volumeId) {
     return res
@@ -55,6 +55,89 @@ const removeVolumeFromCollection = async (req, res) => {
   }
 };
 
+const getVolumeStatusInCollection = async (req, res) => {
+  const { userId, volumeId } = req.params;
+
+  try {
+    const collectionItem = await VolumeCollection.findOne({
+      where: {
+        user_id: userId,
+        volume_id: volumeId,
+      },
+      attributes: ["status"],
+    });
+
+    if (collectionItem) {
+      res
+        .status(200)
+        .json({ status: collectionItem.status, inCollection: true });
+    } else {
+      res.status(200).json({ status: null, inCollection: false });
+    }
+  } catch (error) {
+    console.error("Error fetching volume status:", error);
+    res.status(500).json({ error: "Failed to fetch volume status" });
+  }
+};
+
+const updateVolumeStatusInCollection = async (req, res) => {
+  const { userId, volumeId } = req.params;
+  const { status } = req.body;
+
+  if (!userId || !volumeId || !status) {
+    return res
+      .status(400)
+      .json({ error: "User ID, Volume ID, and Status are required" });
+  }
+
+  if (!["reading", "read", "plan to read"].includes(status)) {
+    return res.status(400).json({ error: "Invalid status provided" });
+  }
+
+  try {
+    const existingEntry = await VolumeCollection.findOne({
+      where: { user_id: userId, volume_id: volumeId },
+    });
+
+    if (!existingEntry) {
+      return res.status(404).json({ error: "Volume not found in collection" });
+    }
+
+    existingEntry.status = status;
+    await existingEntry.save();
+
+    res.status(200).json({ message: "Volume status updated" });
+  } catch (error) {
+    console.error("Error updating volume status in collection:", error);
+    res.status(500).json({ error: "Failed to update volume status" });
+  }
+};
+
+const isVolumeInCollection = async (req, res) => {
+  const { userId, volumeId } = req.params;
+
+  if (!userId || !volumeId) {
+    return res
+      .status(400)
+      .json({ error: "User ID and Volume ID are required" });
+  }
+
+  try {
+    const result = await VolumeCollection.findOne({
+      where: { user_id: userId, volume_id: volumeId },
+    });
+
+    if (result) {
+      res.status(200).json({ status: "success", inCollection: true });
+    } else {
+      res.status(200).json({ status: "success", inCollection: false });
+    }
+  } catch (error) {
+    console.error("Error checking volume collection:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+};
+
 const getMangaVolumesWithCollectionStatus = async (req, res) => {
   const { userId, mangaId } = req.params;
 
@@ -93,8 +176,44 @@ const getMangaVolumesWithCollectionStatus = async (req, res) => {
   }
 };
 
+const deleteAllVolumesForManga = async (req, res) => {
+  const { userId, mangaId } = req.params;
+
+  if (!userId || !mangaId) {
+    return res.status(400).json({ error: "User ID and Manga ID are required" });
+  }
+
+  try {
+    const volumes = await Volume.findAll({ where: { manga_id: mangaId } });
+
+    if (volumes.length === 0) {
+      return res.status(404).json({ error: "No volumes found for this manga" });
+    }
+
+    const volumeIds = volumes.map((volume) => volume.volume_id);
+
+    await VolumeCollection.destroy({
+      where: {
+        user_id: userId,
+        volume_id: volumeIds,
+      },
+    });
+
+    res.status(200).json({
+      message: "All collected volumes for the manga have been removed",
+    });
+  } catch (error) {
+    console.error("Error removing volumes from collection:", error);
+    res.status(500).json({ error: "Failed to remove volumes from collection" });
+  }
+};
+
 module.exports = {
   addVolumeToCollection,
   removeVolumeFromCollection,
+  getVolumeStatusInCollection,
+  updateVolumeStatusInCollection,
+  isVolumeInCollection,
   getMangaVolumesWithCollectionStatus,
+  deleteAllVolumesForManga,
 };

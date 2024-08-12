@@ -56,9 +56,13 @@
     align-items: flex-start;
 }
 
+.manga-cover-image {
+    margin-right: 5px;
+}
+
 .manga-info {
     flex: 1;
-    margin-left: 20px;
+    margin: 5px;
 }
   
 .manga-info h1 {
@@ -69,10 +73,23 @@
 .manga-info p {
     margin: 5px 0;
 }
+
+.manga-rating {
+    padding: 10px 15px;
+    text-align: center;
+    background-color: #18181b;
+    border-radius: 8px;
+    color: #FFFFFF;
+    margin: 10px 0;
+    border: 1px solid #ffffff;
+}
+
+.manga-actions {
+    display: block;
+}
   
-.collect-button {
-    width: 11vw;
-    display: flex;
+.manga-actions button {
+    width: fit-content;
     justify-content: center;
     padding: 8px 10px;
     font-size: 1rem; 
@@ -80,19 +97,25 @@
     background-color: #18181b; 
     text-decoration: none; 
     border-radius: 5px;
+    margin: 5px;
     cursor: pointer;
     transition: background-color 0.3s ease;
     border: 1px solid #ffffff;
 }
 
-.collect-button.collect:hover {
+.manga-actions .collect-button.collect:hover {
     background-color: #008000;
 }
   
-.collect-button.collected:hover {
+.manga-actions .collect-button.collected:hover {
     background-color: #FF0000;
 }
-  
+
+.manga-actions .add-new-volume:hover {
+    background-color: #FFFFFF;
+    color: #18181b;
+}
+
 .comments-wrapper {
     overflow-y: scroll;
     overflow-x: hidden;
@@ -171,6 +194,7 @@
     padding: 8px 16px;
     margin-right: 5px;
     border: 1px solid #ffffff;
+    width: fit-content;
     border-radius: 4px;
     cursor: pointer;
     transition: background-color 0.3s ease;
@@ -183,4 +207,58 @@
 
 .comment-actions .delete:hover{
     background-color: #FF0000;
+}
+
+@media (min-width: 991px) and (max-width: 1267px) {
+    .volume-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  
+  @media (min-width: 575px) and (max-width: 991px) {
+    .manga-header {
+        display: block;
+    }
+
+    .volume-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+  }
+  
+  @media (max-width: 575px) {
+    .manga-header {
+        display: block;
+    }
+    
+    .volume-grid {
+        grid-template-columns: 1fr;
+        padding: 10px;
+    }
+  
+    .manga-info h1 {
+        font-size: 1.5rem;
+    }
+  
+    .comment-input {
+        font-size: 0.9rem;
+    }
+  
+    .comment-submit-button {
+        padding: 8px 12px;
+        font-size: 0.9rem;
+    }
+  
+    .comment-header {
+        font-size: 0.8rem;
+        padding: 8px;
+      }
+    
+      .comment-header .username {
+        font-size: 0.9rem;
+      }
+    
+      .comment-header .comment-date {
+        display: none;
+      }
 }

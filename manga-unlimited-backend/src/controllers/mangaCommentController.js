@@ -19,13 +19,20 @@ const getMangaComments = async (req, res) => {
 };
 
 const postMangaComment = async (req, res) => {
+  const { user_id, comment } = req.body;
+  const { manga_id } = req.params;
+
+  if (comment.length > 255) {
+    return res.status(400).json({ error: "Comment exceeds 255 characters" });
+  }
+
   try {
-    const { user_id, comment } = req.body;
     const newComment = await MangaComments.create({
-      manga_id: req.params.manga_id,
+      manga_id,
       user_id,
       comment,
     });
+
     res.status(201).json(newComment);
   } catch (error) {
     res.status(500).json({ error: "Failed to post comment" });
@@ -36,13 +43,14 @@ const updateMangaComment = async (req, res) => {
   const { comment_id } = req.params;
   const { comment } = req.body;
 
+  if (comment.length > 255) {
+    return res.status(400).json({ error: "Comment exceeds 255 characters" });
+  }
+
   try {
     const [updated] = await MangaComments.update(
       { comment },
-      {
-        where: { id: comment_id },
-        returning: true,
-      }
+      { where: { comment_id } }
     );
 
     if (updated) {

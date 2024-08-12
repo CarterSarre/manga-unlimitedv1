@@ -1,8 +1,10 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
+const Volume = require("./Volume");
+const User = require("./User");
 
-const VolumeComment = sequelize.define(
-  "VolumeComment",
+const VolumeComments = sequelize.define(
+  "VolumeComments",
   {
     comment_id: {
       type: DataTypes.INTEGER,
@@ -13,7 +15,7 @@ const VolumeComment = sequelize.define(
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
-        model: "volume",
+        model: "Volume",
         key: "volume_id",
       },
     },
@@ -21,7 +23,7 @@ const VolumeComment = sequelize.define(
       type: DataTypes.INTEGER,
       allowNull: false,
       references: {
-        model: "users",
+        model: "Users",
         key: "user_id",
       },
     },
@@ -40,4 +42,6 @@ const VolumeComment = sequelize.define(
   }
 );
 
-module.exports = VolumeComment;
+VolumeComments.belongsTo(User, { foreignKey: "user_id" });
+
+module.exports = VolumeComments;
