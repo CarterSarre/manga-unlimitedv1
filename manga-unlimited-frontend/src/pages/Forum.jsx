@@ -1,11 +1,11 @@
 import React from "react";
 
-const Fourm = () => {
+const Forum = () => {
   return (
     <div>
-      <h1>Fourm</h1>
+      <h1>Forum</h1>
     </div>
   );
 };
 
-export default Fourm;
+export default Forum;

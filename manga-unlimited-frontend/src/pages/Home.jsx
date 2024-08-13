@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { fetchData } from "../utils/apiUtils";
 import "../styles/Home.css";
 import { useAuth } from "../authContext";
 const Home = () => {
@@ -9,9 +10,18 @@ const Home = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`${apiUrl}/featured`)
-      .then((response) => response.json())
-      .then((data) => setFeaturedManga(data));
+    const fetchFeaturedManga = async () => {
+      try {
+        // Fetch featured manga
+        const featuredManga = await fetchData(`${apiUrl}/featured`);
+        setFeaturedManga(featuredManga);
+      } catch (error) {
+        console.error("Error fetching data:", error);
+        setError(error.message || "Failed to fetch data.");
+      }
+    };
+
+    fetchFeaturedManga();
   }, []);
 
   const handleMangaClick = (manga_id) => {
