@@ -1,0 +1,252 @@
+import React, { useState, useEffect } from "react";
+import { Rating } from "@mui/material";
+import { fetchData } from "../../utils/apiUtils";
+import { updateRating } from "../../utils/ratingUtils";
+import { useParams, useNavigate } from "react-router-dom";
+import { formatDate } from "../../utils/formatDate";
+import { useAuth } from "../../authContext";
+import CommentSection from "../CommentSection/CommentSection";
+import "./Volume.css";
+
+const Volume = () => {
+  const apiUrl = import.meta.env.VITE_API_KEY;
+  const { id } = useParams();
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const [volume, setVolume] = useState(null);
+  const [userRating, setUserRating] = useState(0);
+  const [rating, setRating] = useState(0);
+  const [inCollection, setInCollection] = useState(false);
+  const [buttonText, setButtonText] = useState("Login to add to collection");
+  const [status, setStatus] = useState("");
+  const [isDisabled, setIsDisabled] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const fetchVolumeDetails = async () => {
+      try {
+        // Fetch volume details
+        const volumeDetails = await fetchData(`${apiUrl}/volume/${id}`);
+        setVolume(volumeDetails);
+        setRating(volumeDetails.rating);
+
+        if (user?.user_id) {
+          const collectionStatus = await fetchData(
+            `${apiUrl}/collection/volume/${user.user_id}/${volumeDetails.volume_id}`
+          );
+          setInCollection(collectionStatus.inCollection);
+          setButtonText(
+            collectionStatus.inCollection
+              ? "Remove from Collection"
+              : "Add to Collection"
+          );
+        }
+      } catch (error) {
+        console.error("Error fetching data:", error);
+        setError(error.message || "Failed to fetch data.");
+      }
+    };
+
+    fetchVolumeDetails();
+  }, [id, user]);
+
+  useEffect(() => {
+    const fetchStatus = async () => {
+      if (user && volume) {
+        const status = await fetchData(
+          `${apiUrl}/collection/${user.user_id}/${id}/status`
+        );
+
+        if (status.inCollection) {
+          setStatus(status.status);
+          setIsDisabled(false);
+        } else {
+          setIsDisabled(true);
+        }
+      }
+    };
+
+    fetchStatus();
+  }, [user, volume]);
+
+  useEffect(() => {
+    const fetchUserRating = async () => {
+      if (user?.user_id) {
+        try {
+          const userRating = await fetchData(
+            `${apiUrl}/volume/${id}/rating/${user.user_id}`
+          );
+          setUserRating(Number(userRating.rating));
+        } catch (error) {
+          console.error("Error fetching rating:", error);
+          setError(error.message || "Failed to fetch rating.");
+        }
+      }
+    };
+
+    fetchUserRating();
+  }, [id, user]);
+
+  const handleCollect = async () => {
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+
+    try {
+      // Fetch the volume details
+      const volumeDetails = await fetchData(`${apiUrl}/volume/${id}`);
+      const mangaId = volumeDetails.manga_id;
+
+      // Check if the manga is already in the user's collection
+      const mangaCollectionStatus = await fetchData(
+        `${apiUrl}/collection/${user.user_id}/${mangaId}`
+      );
+      const isMangaCollected = mangaCollectionStatus.inCollection === true;
+
+      // Collect the manga if it is not already collected
+      if (!isMangaCollected) {
+        await fetchData(`${apiUrl}/collection/${user.user_id}/${mangaId}`, {
+          method: "POST",
+        });
+      }
+
+      const method = inCollection ? "DELETE" : "POST";
+      await fetchData(`${apiUrl}/collection/volume/${user.user_id}/${id}`, {
+        method,
+      });
+
+      setInCollection(!inCollection);
+      setButtonText(
+        inCollection ? "Add to Collection" : "Remove from Collection"
+      );
+      setIsDisabled(inCollection ? true : false);
+      setStatus(inCollection ? "" : status);
+    } catch (error) {
+      console.error("Error updating collection:", error);
+      setError(error.message || "Failed to update collection.");
+    }
+  };
+
+  const handleRatingChange = async (newValue) => {
+    const method = newValue === null ? "DELETE" : "PUT";
+    const url = `${apiUrl}/volume/${id}/rating/${user.user_id}`;
+
+    try {
+      await updateRating(url, method, newValue);
+
+      setUserRating(newValue === null ? null : newValue);
+    } catch (error) {
+      console.error(
+        `${method === "DELETE" ? "Removing" : "Updating"} rating error:`,
+        error
+      );
+      setError(
+        error.message ||
+          `Failed to ${method === "DELETE" ? "remove" : "update"} rating.`
+      );
+    }
+  };
+
+  const handleStatusChange = async (event) => {
+    const newStatus = event.target.value;
+    setStatus(newStatus);
+
+    try {
+      await fetchData(
+        `${apiUrl}/collection/${user.user_id}/${volume.volume_id}/status`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ status: newStatus }),
+        }
+      );
+    } catch (error) {
+      console.error("Error updating status:", error);
+    }
+  };
+
+  if (!volume) return <div>Loading...</div>;
+
+  return (
+    <div className="volume-wrapper">
+      {error && <div className="error">{error}</div>}
+
+      <div className="volume-header">
+        <img
+          className="volume-cover-image"
+          src={volume.cover_image}
+          alt={volume.title}
+        />
+        <div className="volume-info">
+          <h1>{volume.title}</h1>
+          <p>
+            <b>Author:</b> {volume.author}
+          </p>
+          <p>
+            <b>Genre:</b> {volume.genre}
+          </p>
+          <p>
+            <b>Published:</b> {formatDate(volume.publish_Date)}
+          </p>
+          <p>
+            <b>Synopsis:</b> {volume.synopsis}
+          </p>
+          <div className="volume-actions">
+            <button
+              className={`collect-button ${
+                inCollection ? "collected" : "collect"
+              }`}
+              onClick={handleCollect}
+            >
+              {buttonText}
+            </button>
+            <select
+              value={status}
+              onChange={handleStatusChange}
+              disabled={isDisabled}
+              className={`status-dropdown ${isDisabled ? "disabled" : ""}`}
+            >
+              <option value="" disabled>
+                Select Status
+              </option>
+              <option value="reading">Reading</option>
+              <option value="read">Read</option>
+              <option value="plan to read">Plan to Read</option>
+            </select>
+            <button
+              className="add-new-volume"
+              onClick={() => navigate(`/manga/${volume.manga_id}`)}
+            >
+              Back to Manga
+            </button>
+          </div>
+        </div>
+
+        <div className="volume-rating-wrapper">
+          <h2>Rating</h2>
+          <div className="volume-rating">
+            <Rating
+              value={userRating}
+              onChange={(event, newValue) => handleRatingChange(newValue)}
+              disabled={!user}
+            />
+            <p>Average User Rating: {rating} / 5</p>
+          </div>
+        </div>
+      </div>
+
+      <CommentSection
+        apiUrl={apiUrl}
+        entityId={id}
+        entityType="volume"
+        user={user}
+      />
+    </div>
+  );
+};
+
+export default Volume;

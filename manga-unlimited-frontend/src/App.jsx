@@ -1,27 +1,27 @@
 import React from "react";
-import "./styles/Global.css";
+import "./Global.css";
 import { Route, Routes } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import Home from "./pages/Home";
-import Register from "./components/Register";
-import ForgotPassword from "./components/ForgotPassword";
-import Browse from "./pages/Browse";
-import Forum from "./pages/Forum";
-import CreateForumPost from "./pages/CreateForumPost";
-import ForumPost from "./pages/ForumPost";
-import Collection from "./pages/Collection";
-import Manga from "./pages/Manga";
-import Volume from "./pages/Volume";
-import Profile from "./pages/Profile";
-import EditFeaturedManga from "./pages/EditFeaturedManga";
-import AddNewManga from "./pages/AddNewManga";
-import AddNewVolume from "./pages/AddNewVolume";
-import Login from "./components/Login";
-import ResetPassword from "./components/ResetPassword";
-import NotFound from "./components/NotFound";
+import Navbar from "./components/Navbar/Navbar";
+import Home from "./components/Home/Home";
+import Register from "./components/Authentication/Register";
+import ForgotPassword from "./components/Authentication/ForgotPassword";
+import Browse from "./components/Browse/Browse";
+import Forum from "./components/Forum/Forum";
+import CreateForumPost from "./components/Forum/CreateForumPost";
+import ForumPost from "./components/Forum/ForumPost";
+import Collection from "./components/Collection/Collection";
+import Manga from "./components/Manga/Manga";
+import Volume from "./components/Volume/Volume";
+import Profile from "./components/Profile/Profile";
+import EditFeaturedManga from "./components/Manga/EditFeaturedManga";
+import AddNewManga from "./components/Manga/AddNewManga";
+import AddNewVolume from "./components/Volume/AddNewVolume";
+import Login from "./components/Authentication/Login";
+import ResetPassword from "./components/Authentication/ResetPassword";
+import NotFound from "./components/ErrorPages/NotFound";
 import PrivateRoute from "./components/PrivateRoute";
 import AdminRoute from "./components/AdminRoute";
-import NotAuthorized from "./components/NotAuthorized";
+import NotAuthorized from "./components/ErrorPages/NotAuthorized";
 
 const App = () => {
   return (
