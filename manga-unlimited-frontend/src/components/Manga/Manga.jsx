@@ -184,7 +184,7 @@ const Manga = () => {
             {user && user.isAdmin && (
               <button
                 className="add-new-volume"
-                onClick={() => navigate("/add-new-volume")}
+                onClick={() => navigate("/add-new-volume", { state: { id } })}
               >
                 Add New Volume
               </button>

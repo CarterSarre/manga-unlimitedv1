@@ -22,6 +22,7 @@ const Volume = () => {
   const [status, setStatus] = useState("");
   const [isDisabled, setIsDisabled] = useState(true);
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   useEffect(() => {
     const fetchVolumeDetails = async () => {
@@ -165,7 +166,29 @@ const Volume = () => {
         }
       );
     } catch (error) {
-      console.error("Error updating status:", error);
+      console.error("Error updating status:", error.message);
+    }
+  };
+
+  const handleDeleteVolume = async () => {
+    try {
+      const options = {
+        method: "DELETE",
+      };
+
+      const response = await fetchData(`${apiUrl}/volume/${id}`, options);
+
+      if (response.message === "Volume deleted successfully") {
+        setSuccess("Volume deleted successfully");
+        setTimeout(() => {
+          navigate(`/manga/${volume.manga_id}`);
+        }, 2000);
+      } else {
+        setError(response.message || "Failed to delete volume.");
+      }
+    } catch (error) {
+      console.error("Error deleting volume: ", error.message);
+      setError(error.message || "Failed to delete volume.");
     }
   };
 
@@ -174,10 +197,11 @@ const Volume = () => {
   return (
     <div className="volume-wrapper">
       {error && <div className="error">{error}</div>}
+      {success && <p className="success">{success}</p>}
 
       <div className="volume-header">
         <img
-          className="volume-cover-image"
+          className="volume-cover"
           src={volume.cover_image}
           alt={volume.title}
         />
@@ -217,6 +241,11 @@ const Volume = () => {
               <option value="read">Read</option>
               <option value="plan to read">Plan to Read</option>
             </select>
+            {user?.isAdmin && (
+              <button className="delete-volume" onClick={handleDeleteVolume}>
+                Delete Volume
+              </button>
+            )}
             <button
               className="add-new-volume"
               onClick={() => navigate(`/manga/${volume.manga_id}`)}

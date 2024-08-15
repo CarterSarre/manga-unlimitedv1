@@ -1,10 +1,9 @@
-/* Common Styles */
 .input-box {
     position: relative;
     margin-bottom: 1rem;
-  }
+}
   
-  .input-box input {
+.input-box input {
     width: 88%;
     padding: 0.75rem;
     padding-left: 2.5rem;
@@ -12,17 +11,17 @@
     border-radius: 4px;
     background-color: #333;
     color: white;
-  }
+}
   
-  .input-box .icon {
+.input-box .icon {
     position: absolute;
     left: 0.75rem;
     top: 50%;
     transform: translateY(-50%);
     color: white;
-  }
+}
 
-  .toggle-password-visibility {
+.toggle-password-visibility {
     position: absolute;
     text-decoration: none !important;
     background: none !important;
@@ -33,55 +32,54 @@
     cursor: pointer;
     height: 99% !important;
     width: 10% !important;
-  }
+}
   
-  /* Login Wrapper */
-  .login-wrapper {
+.login-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 80vh;
     color: white;
-  }
+}
   
-  .login-wrapper form {
+.login-wrapper form {
     background-color: #1a1a1a;
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     width: 100%;
     max-width: 400px;
-  }
+}
   
-  .login-wrapper h1 {
+.login-wrapper h1 {
     margin-bottom: 1rem;
     font-size: 2rem;
     text-align: center;
-  }
+}
   
-  .forgot {
+.forgot {
     margin: 1rem 0;
     text-align: center;
-  }
+}
   
-  .forgot a {
+.forgot a {
     color: #FFFFFF;
-  }
+}
   
-  .forgot a:hover {
+.forgot a:hover {
     text-decoration: underline;
-  }
+}
   
-  .login {
+.login {
     text-align: center;
     margin-top: 1rem;
-  }
+}
   
-  .login p {
+.login p {
     margin: 0;
-  }
+}
 
-  .login-wrapper button {
+.login-wrapper button {
     width: 102%;
     padding: 0.75rem;
     border: none;
@@ -91,60 +89,59 @@
     font-size: 1rem;
     cursor: pointer;
     transition: background-color 0.3s ease;
-  }
+}
   
-  .login-wrapper button:hover {
+.login-wrapper button:hover {
     background-color: #555;
-  }
+}
 
-  .login-wrapper button:disabled {
+.login-wrapper button:disabled {
     background-color: #222;
     cursor: not-allowed;
-  }
+}
   
-  .login-wrapper a {
+.login-wrapper a {
     color: #FFFFFF;
     text-decoration: none;
-  }
+}
   
-  .login-wrapper a:hover {
+.login-wrapper a:hover {
     text-decoration: underline;
-  }
+}
 
-  /* Register Wrapper */
-  .register-wrapper {
+.register-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 80vh;
     color: white;
-  }
+}
   
-  .register-wrapper form {
+.register-wrapper form {
     background-color: #1a1a1a;
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     width: 100%;
     max-width: 400px;
-  }
+}
   
-  .register-wrapper h1 {
+.register-wrapper h1 {
     margin-bottom: 1rem;
     font-size: 2rem;
     text-align: center;
-  }
+}
   
-  .register {
+.register {
     text-align: center;
     margin-top: 1rem;
-  }
+}
   
-  .register p {
+.register p {
     margin: 0;
-  }
+}
 
-  .register-wrapper button {
+.register-wrapper button {
     width: 102%;
     padding: 0.75rem;
     border: none;
@@ -154,51 +151,50 @@
     font-size: 1rem;
     cursor: pointer;
     transition: background-color 0.3s ease;
-  }
+}
   
-  .register-wrapper button:hover {
+.register-wrapper button:hover {
     background-color: #555;
-  }
+}
 
-  .register-wrapper button:disabled {
+.register-wrapper button:disabled {
     background-color: #222;
     cursor: not-allowed;
-  }
+}
   
-  .register-wrapper a {
+.register-wrapper a {
     color: #FFFFFF;
     text-decoration: none;
-  }
+}
   
-  .register-wrapper a:hover {
+.register-wrapper a:hover {
     text-decoration: underline;
-  }
-  
-  /* Reset Password Wrapper */
-  .reset-password-wrapper {
+}
+
+.reset-password-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 80vh;
     color: white;
-  }
+}
   
-  .reset-password-wrapper form {
+.reset-password-wrapper form {
     background-color: #1a1a1a;
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     width: 100%;
     max-width: 400px;
-  }
+}
   
-  .reset-password-wrapper h1 {
+.reset-password-wrapper h1 {
     margin-bottom: 1rem;
     font-size: 2rem;
     text-align: center;
-  }
+}
 
-  .reset-password-wrapper button {
+.reset-password-wrapper button {
     width: 102%;
     padding: 0.75rem;
     border: none;
@@ -208,42 +204,41 @@
     font-size: 1rem;
     cursor: pointer;
     transition: background-color 0.3s ease;
-  }
+}
   
-  .reset-password-wrapper button:hover {
+.reset-password-wrapper button:hover {
     background-color: #555;
-  }
+}
 
-  .reset-password-wrapper button:disabled {
+.reset-password-wrapper button:disabled {
     background-color: #222;
     cursor: not-allowed;
-  }
+}
   
-  /* Forgot Password Wrapper */
-  .forgot-password-wrapper {
+.forgot-password-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 80vh;
     color: white;
-  }
+}
   
-  .forgot-password-wrapper form {
+.forgot-password-wrapper form {
     background-color: #1a1a1a;
     padding: 2rem;
     border-radius: 8px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     width: 100%;
     max-width: 400px;
-  }
+}
   
-  .forgot-password-wrapper h1 {
+.forgot-password-wrapper h1 {
     margin-bottom: 1rem;
     font-size: 2rem;
     text-align: center;
-  }
+}
 
-  .forgot-password-wrapper button {
+.forgot-password-wrapper button {
     width: 102%;
     padding: 0.75rem;
     border: none;
@@ -253,65 +248,64 @@
     font-size: 1rem;
     cursor: pointer;
     transition: background-color 0.3s ease;
-  }
+}
   
-  .forgot-password-wrapper button:hover {
+.forgot-password-wrapper button:hover {
     background-color: #555;
-  }
+}
 
-  .forgot-password-wrapper button:disabled {
+.forgot-password-wrapper button:disabled {
     background-color: #222;
     cursor: not-allowed;
-  }
+}
 
-  .login a {
+.login a {
     color: #FFFFFF;
     text-decoration: none;
-  }
+}
 
-  .login a:hover {
+.login a:hover {
     text-decoration: underline;
-  }
+}
 
-  @media (max-width: 768px) {
-    .input-box input {
+@media (max-width: 768px) {
+  .input-box input {
       width: 88%;
-    }
+  }
   
-    .login-wrapper form, .register-wrapper form, .reset-password-wrapper form, .forgot-password-wrapper form {
+  .login-wrapper form, .register-wrapper form, .reset-password-wrapper form, .forgot-password-wrapper form {
       padding: 1rem;
       max-width: 90%;
-    }
-  
-    .login-wrapper h1, .register-wrapper h1, .reset-password-wrapper h1, .forgot-password-wrapper h1 {
-      font-size: 1.5rem;
-    }
-  
-    .login-wrapper button, .register-wrapper button, .reset-password-wrapper button, .forgot-password-wrapper button {
-      width: 100%;
-    }
   }
   
-  @media (max-width: 480px) {
-    .input-box input {
+  .login-wrapper h1, .register-wrapper h1, .reset-password-wrapper h1, .forgot-password-wrapper h1 {
+      font-size: 1.5rem;
+  }
+  
+  .login-wrapper button, .register-wrapper button, .reset-password-wrapper button, .forgot-password-wrapper button {
+      width: 100%;
+  }
+}
+  
+@media (max-width: 480px) {
+  .input-box input {
       width: 88%;
       padding: 0.5rem;
       padding-left: 2rem;
-    }
+  }
   
-    .login-wrapper form, .register-wrapper form, .reset-password-wrapper form, .forgot-password-wrapper form {
+  .login-wrapper form, .register-wrapper form, .reset-password-wrapper form, .forgot-password-wrapper form {
       padding: 0.5rem;
       max-width: 100%;
-    }
+  }
   
-    .login-wrapper h1, .register-wrapper h1, .reset-password-wrapper h1, .forgot-password-wrapper h1 {
+  .login-wrapper h1, .register-wrapper h1, .reset-password-wrapper h1, .forgot-password-wrapper h1 {
       font-size: 1.25rem;
-    }
+  }
   
-    .login-wrapper button, .register-wrapper button, .reset-password-wrapper button, .forgot-password-wrapper button {
+  .login-wrapper button, .register-wrapper button, .reset-password-wrapper button, .forgot-password-wrapper button {
       width: 100%;
       padding: 0.5rem;
       font-size: 0.875rem;
-    }
   }
-  
+}

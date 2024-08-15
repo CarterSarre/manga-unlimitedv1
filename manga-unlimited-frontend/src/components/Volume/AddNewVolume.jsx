@@ -1,9 +1,193 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
+import { fetchData } from "../../utils/apiUtils";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 const AddNewVolume = () => {
+  const apiUrl = import.meta.env.VITE_API_KEY;
+
+  const [formData, setFormData] = useState({
+    mangaId: "",
+    title: "",
+    author: "",
+    genre: "",
+    synopsis: "",
+    publishDate: "",
+    coverImage: "",
+  });
+  const [mangaList, setMangaList] = useState([]);
+  const [isMangaSelected, setIsMangaSelected] = useState(false);
+  const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
+
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchMangaList = async () => {
+      try {
+        const manga = await fetchData(`${apiUrl}/manga`);
+        setMangaList(manga);
+      } catch (error) {
+        console.error("Failed to fetch manga list:", error);
+      }
+    };
+
+    fetchMangaList();
+  }, []);
+
+  useEffect(() => {
+    if (location.state && location.state.id) {
+      setFormData({
+        ...formData,
+        mangaId: location.state.id,
+        title: "",
+        author: "",
+        genre: "",
+        synopsis: "",
+        publishDate: "",
+        coverImage: "",
+      });
+      setIsMangaSelected(true);
+    }
+  }, [location.state]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    console.log(formData);
+
+    try {
+      const options = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      };
+
+      await fetchData(`${apiUrl}/volume`, options);
+      setError("");
+      setSuccess("Volume added successfully!");
+
+      setTimeout(() => {
+        navigate(`/manga/${formData.mangaId}`);
+      }, 2000);
+
+      setFormData({
+        mangaId: isMangaSelected ? formData.mangaId : "",
+        title: "",
+        author: "",
+        genre: "",
+        synopsis: "",
+        publishDate: "",
+        coverImage: "",
+      });
+    } catch (error) {
+      console.error("An error occurred while adding the volume:", error);
+      setError("Failed to add volume.");
+    }
+  };
+
   return (
-    <div>
-      <h1>AddNewVolume</h1>
+    <div className="add-new-volume-wrapper">
+      <form onSubmit={handleSubmit}>
+        <h2>Add New Volume</h2>
+
+        <div className="volume-input-box">
+          <label>Manga:</label>
+          <select
+            name="mangaId"
+            value={formData.mangaId}
+            onChange={handleChange}
+            disabled={isMangaSelected}
+            required
+            className="manga-dropdown"
+          >
+            <option value="">Select Manga</option>
+            {mangaList.map((manga) => (
+              <option key={manga.manga_id} value={manga.manga_id}>
+                {manga.title}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="volume-input-box">
+          <label>Title:</label>
+          <input
+            type="text"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className="volume-input-box">
+          <label>Author:</label>
+          <input
+            type="text"
+            name="author"
+            value={formData.author}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className="volume-input-box">
+          <label>Genres:</label>
+          <input
+            type="text"
+            name="genre"
+            value={formData.genre}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className="volume-input-box">
+          <label>Synopsis:</label>
+          <textarea
+            name="synopsis"
+            value={formData.synopsis}
+            onChange={handleChange}
+            required
+          ></textarea>
+        </div>
+        <div className="volume-input-box">
+          <label>Publish Date:</label>
+          <input
+            type="date"
+            name="publishDate"
+            value={formData.publishDate}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className="volume-input-box">
+          <label>Cover Image URL:</label>
+          <input
+            type="url"
+            name="coverImage"
+            value={formData.coverImage}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        {success && <p className="success">{success}</p>}
+
+        {error && <p className="error">{error}</p>}
+        <button type="submit">Add Volume</button>
+        {isMangaSelected && (
+          <button
+            type="button"
+            className="back-to-manga"
+            onClick={() => navigate(`/manga/${location.state.id}`)}
+          >
+            Back to Manga Page
+          </button>
+        )}
+      </form>
     </div>
   );
 };

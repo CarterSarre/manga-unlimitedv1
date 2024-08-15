@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { FaUser } from "react-icons/fa";
+import { Link } from "react-router-dom";
 import "./Authentication.css";
 
 const ForgotPassword = () => {
@@ -81,7 +82,7 @@ const ForgotPassword = () => {
         </button>
 
         <div className="login">
-          <a href="/login">Back to login</a>
+          <Link to="/login">Back to login</Link>
         </div>
       </form>
     </div>

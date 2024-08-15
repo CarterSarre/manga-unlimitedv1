@@ -33,7 +33,7 @@
     color: #18181b;
 }
   
-.volume-cover {
+.volume-item .volume-cover {
     width: 140px;
     height: auto;
 }
@@ -57,6 +57,8 @@
 }
 
 .manga-cover-image {
+    height: 400px;
+    width: 280px;
     margin-right: 5px;
 }
 
@@ -114,6 +116,57 @@
 .manga-actions .add-new-volume:hover {
     background-color: #FFFFFF;
     color: #18181b;
+}
+
+.manga-input-box {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.manga-input-box input, .manga-input-box textarea{
+    width: 95%;
+    padding: 0.75rem;
+    border: 1px solid #333;
+    border-radius: 4px;
+    background-color: #333;
+    color: white;
+    resize: none;
+}
+
+.add-new-manga-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    color: white;
+}
+
+.add-new-manga-wrapper h1 {
+    padding: 0px !important;
+}
+
+.add-new-manga-wrapper form {
+    background-color: #1a1a1a;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.add-new-manga-wrapper button {
+    width: 102%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #333;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-new-manga-wrapper button:hover {
+    background-color: #555;
 }
 
 @media (min-width: 991px) and (max-width: 1267px) {

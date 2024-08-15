@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { FaUser, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../authContext";
 import "./Authentication.css";
 
@@ -108,12 +108,12 @@ const Login = () => {
         </button>
 
         <div className="forgot">
-          <a href="/forgot-password">Forgot password?</a>
+          <Link to="/forgot-password">Forgot password?</Link>
         </div>
 
         <div className="register">
           <p>
-            Don't have an account? <a href="/register">Register Now!</a>
+            Don't have an account? <Link to="/register">Register Now!</Link>
           </p>
         </div>
       </form>

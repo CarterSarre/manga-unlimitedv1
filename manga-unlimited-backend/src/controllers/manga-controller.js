@@ -33,18 +33,18 @@ const getMangaById = async (req, res) => {
 // Create a new manga record
 const createManga = async (req, res) => {
   try {
-    const {
-      title,
-      author,
-      genre,
-      synopsis,
-      publish_Date,
-      cover_image,
-      rating,
-    } = req.body;
+    const { title, author, genre, synopsis, publishDate, coverImage } =
+      req.body;
 
     // Check if required fields are provided
-    if (!title || !author || !genre || !cover_image) {
+    if (
+      !title ||
+      !author ||
+      !genre ||
+      !synopsis ||
+      !publishDate ||
+      !coverImage
+    ) {
       return res
         .status(400)
         .json({ error: "Please provide all required fields." });
@@ -56,12 +56,11 @@ const createManga = async (req, res) => {
       author,
       genre,
       synopsis,
-      publish_Date,
-      cover_image,
-      rating,
+      publish_Date: publishDate,
+      cover_image: coverImage,
     });
 
-    res.status(201).json(newManga);
+    res.status(201).json({ message: "Manga created successfully!", newManga });
   } catch (error) {
     console.error("Error creating manga: ", error);
     res.status(500).json({ error: "Failed to create manga" });

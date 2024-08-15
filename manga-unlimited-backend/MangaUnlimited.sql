@@ -45,7 +45,7 @@ CREATE TABLE volume (
     cover_image VARCHAR(255) NOT NULL,
     rating DECIMAL(2, 1),
     INDEX (volume_id),
-    FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
+    FOREIGN KEY (manga_id) REFERENCES manga(manga_id) ON DELETE SET NULL
 )AUTO_INCREMENT = 100;
 
 CREATE TABLE users (
@@ -63,8 +63,8 @@ CREATE TABLE manga_collection (
     user_id INT,
     manga_id INT,
     PRIMARY KEY (user_id, manga_id),
-    FOREIGN KEY (user_id) REFERENCES users(user_id),
-    FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (manga_id) REFERENCES manga(manga_id) ON DELETE CASCADE
 );
 
 CREATE TABLE volume_collection (
@@ -73,9 +73,9 @@ CREATE TABLE volume_collection (
     manga_id INT,
     status ENUM('reading', 'read', 'plan to read') NOT NULL DEFAULT 'plan to read',
     PRIMARY KEY (user_id, volume_id),
-    FOREIGN KEY (user_id) REFERENCES users(user_id),
-    FOREIGN KEY (volume_id) REFERENCES volume(volume_id),
-    FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (volume_id) REFERENCES volume(volume_id) ON DELETE CASCADE,
+    FOREIGN KEY (manga_id) REFERENCES manga(manga_id) ON DELETE CASCADE
 );
 
 CREATE TABLE user_ratings_manga (
@@ -84,8 +84,8 @@ CREATE TABLE user_ratings_manga (
     manga_id INT,
     rating DECIMAL(3, 1),
     UNIQUE (user_id, manga_id),
-    FOREIGN KEY (user_id) REFERENCES users(user_id),
-    FOREIGN KEY (manga_id) REFERENCES manga(manga_id)
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (manga_id) REFERENCES manga(manga_id) ON DELETE CASCADE
 )AUTO_INCREMENT = 100;
 
 CREATE TABLE user_ratings_volume (
@@ -94,8 +94,8 @@ CREATE TABLE user_ratings_volume (
     volume_id INT,
     rating DECIMAL(2, 1),
     UNIQUE (user_id, volume_id),
-    FOREIGN KEY (user_id) REFERENCES users(user_id),
-    FOREIGN KEY (volume_id) REFERENCES volume(volume_id)
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (volume_id) REFERENCES volume(volume_id) ON DELETE CASCADE
 )AUTO_INCREMENT = 100;
 
 CREATE TABLE manga_comments (
@@ -104,8 +104,8 @@ CREATE TABLE manga_comments (
     user_id INT,
     comment TEXT NOT NULL,
     date_posted TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (manga_id) REFERENCES manga(manga_id),
-    FOREIGN KEY (user_id) REFERENCES users(user_id)
+    FOREIGN KEY (manga_id) REFERENCES manga(manga_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 )AUTO_INCREMENT = 100;
 
 CREATE TABLE volume_comments (
@@ -114,8 +114,8 @@ CREATE TABLE volume_comments (
     user_id INT,
     comment TEXT NOT NULL,
     date_posted TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (volume_id) REFERENCES volume(volume_id),
-    FOREIGN KEY (user_id) REFERENCES users(user_id)
+    FOREIGN KEY (volume_id) REFERENCES volume(volume_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 )AUTO_INCREMENT = 100;
 
 CREATE TABLE forum_post (
@@ -124,7 +124,7 @@ CREATE TABLE forum_post (
     title VARCHAR(50) NOT NULL,
     description TEXT NOT NULL,
     date_posted TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES users(user_id)
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 )AUTO_INCREMENT = 100;
 
 CREATE TABLE forum_comment (
@@ -133,8 +133,8 @@ CREATE TABLE forum_comment (
     user_id INT,
     comment VARCHAR(300) NOT NULL,
     date_posted TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (post_id) REFERENCES forum_post(post_id),
-    FOREIGN KEY (user_id) REFERENCES users(user_id)
+    FOREIGN KEY (post_id) REFERENCES forum_post(post_id) ON DELETE CASCADE,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 )AUTO_INCREMENT = 100;
 
 -- Drop Views
