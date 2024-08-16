@@ -10,6 +10,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { formatDate } from "../../utils/formatDate";
 import { useAuth } from "../../authContext";
 import "./Manga.css";
+import MangaDeleteModal from "../../modals/MangaDeleteModal";
 import CommentSection from "../CommentSection/CommentSection";
 
 const Manga = () => {
@@ -18,12 +19,14 @@ const Manga = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [manga, setManga] = useState(null);
   const [userRating, setUserRating] = useState(0);
   const [rating, setRating] = useState(0);
   const [volumeList, setVolumeList] = useState([]);
   const [inCollection, setInCollection] = useState(false);
   const [buttonText, setButtonText] = useState("Login to add to collection");
+  const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -143,6 +146,34 @@ const Manga = () => {
     }
   };
 
+  const handleDeleteManga = async () => {
+    try {
+      const options = {
+        method: "DELETE",
+      };
+
+      await fetchData(`${apiUrl}/manga/${id}`, options);
+
+      setSuccess("Manga deleted successfully");
+      setTimeout(() => {
+        navigate(`/browse`);
+      }, 2000);
+    } catch (error) {
+      console.error("Error deleting manga: ", error.message);
+      setError(error.message || "Failed to delete manga.");
+    } finally {
+      setIsModalOpen(false);
+    }
+  };
+
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
+
   const handleVolumeClick = (manga_id, volume_id) => {
     navigate(`/manga/${manga_id}/volume/${volume_id}`);
   };
@@ -152,6 +183,7 @@ const Manga = () => {
   return (
     <div className="manga-wrapper">
       {error && <div className="error">{error}</div>}
+      {success && <div className="success">{success}</div>}
       <div className="manga-header">
         <img
           className="manga-cover-image"
@@ -182,12 +214,20 @@ const Manga = () => {
               {buttonText}
             </button>
             {user && user.isAdmin && (
-              <button
-                className="add-new-volume"
-                onClick={() => navigate("/add-new-volume", { state: { id } })}
-              >
-                Add New Volume
-              </button>
+              <>
+                <button
+                  className="add-new-volume"
+                  onClick={() => navigate("/add-new-volume", { state: { id } })}
+                >
+                  Add New Volume
+                </button>
+                <button
+                  className="delete-manga"
+                  onClick={() => handleOpenModal()}
+                >
+                  Delete Manga
+                </button>
+              </>
             )}
           </div>
         </div>
@@ -233,6 +273,12 @@ const Manga = () => {
         entityId={id}
         entityType="manga"
         user={user}
+      />
+
+      <MangaDeleteModal
+        isOpen={isModalOpen}
+        onConfirm={handleDeleteManga}
+        onCancel={handleCloseModal}
       />
     </div>
   );

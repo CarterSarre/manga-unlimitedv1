@@ -2,6 +2,13 @@ import React, { useState, useEffect } from "react";
 import { FaUser, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../authContext";
+import { fetchData } from "../../utils/apiUtils";
+import {
+  validateEmail,
+  validateUsername,
+  validatePassword,
+  validatePasswordMatch,
+} from "../../utils/validator";
 import "./Authentication.css";
 
 const Register = () => {
@@ -28,7 +35,8 @@ const Register = () => {
   }, [user, navigate]);
 
   useEffect(() => {
-    setIsButtonDisabled(!username || !email || !password || !passwordConfirm);
+    const isFormValid = username && email && password && passwordConfirm;
+    setIsButtonDisabled(!isFormValid);
   }, [username, email, password, passwordConfirm]);
 
   const handleSubmit = async (e) => {
@@ -40,36 +48,34 @@ const Register = () => {
       setLoading(false);
     };
 
-    if (username.trim().length < 1) {
-      handleValidationError("Username cannot be empty.");
+    if (!validateUsername(username)) {
+      handleValidationError(
+        "Username must be 3-15 characters long and can only contain letters, numbers, and underscores."
+      );
       return;
     }
 
-    if (email.trim().length < 1) {
-      handleValidationError("Email cannot be empty.");
-      return;
-    }
-
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
+    if (!validateEmail(email)) {
       handleValidationError("Email is invalid.");
       return;
     }
 
-    if (password !== passwordConfirm) {
-      handleValidationError("Passwords do not match.");
-      return;
-    }
-
-    if (!/^[a-zA-Z0-9_]{8,}$/.test(password)) {
+    if (!validatePassword(password)) {
       handleValidationError(
         "Password must be at least 8 characters long and can only contain letters, numbers, and underscores."
       );
       return;
     }
 
+    if (!validatePasswordMatch(password, passwordConfirm)) {
+      handleValidationError("Passwords do not match.");
+      return;
+    }
+
     try {
       setError("");
-      const response = await fetch(`${apiUrl}/register`, {
+
+      const options = {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -80,25 +86,22 @@ const Register = () => {
           password,
           password_confirm: passwordConfirm,
         }),
-      });
+      };
 
-      if (response.ok) {
-        setSuccess("Registration Successful! Redirecting...");
-        const data = await response.json();
-        setTimeout(() => {
-          login(data.token, data.user_id, data.username, data.isAdmin);
-        }, 1000);
-      } else {
-        const errorData = await response.json();
-        setError(errorData.error);
-      }
+      const user = await fetchData(`${apiUrl}/register`, options);
+
+      setSuccess("Login successful! Redirecting...");
+      setTimeout(() => {
+        login(user.token, user.user_id, user.username, user.isAdmin);
+      }, 1000);
     } catch (error) {
       console.error("Error registering: ", error);
-      setError("An error occurred. Please try again.");
+      setError(error.message || "An error occurred. Please try again.");
     } finally {
       setLoading(false);
     }
   };
+
   return (
     <div className="register-wrapper">
       <form onSubmit={handleSubmit}>

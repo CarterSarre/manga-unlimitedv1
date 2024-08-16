@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import { fetchData } from "../../utils/apiUtils";
+import { useNavigate } from "react-router-dom";
+import { validateCoverImageUrl } from "../../utils/validator";
 
 const AddNewManga = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -15,6 +17,8 @@ const AddNewManga = () => {
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
+  const navigate = useNavigate();
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
@@ -22,6 +26,11 @@ const AddNewManga = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!validateCoverImageUrl(formData.coverImage)) {
+      setError("Cover image URL must end with .jpg, .jpeg, or .png");
+      return;
+    }
 
     try {
       const options = {
@@ -32,10 +41,15 @@ const AddNewManga = () => {
         body: JSON.stringify(formData),
       };
 
-      await fetchData(`${apiUrl}/manga`, options);
+      const manga = await fetchData(`${apiUrl}/manga`, options);
 
       setError("");
       setSuccess("Manga added successfully!");
+
+      setTimeout(() => {
+        navigate(`/manga/${manga.manga.manga_id}`);
+      }, 2000);
+
       setFormData({
         title: "",
         author: "",

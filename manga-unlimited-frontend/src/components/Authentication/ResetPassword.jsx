@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
+import { validatePasswordMatch } from "../../utils/validator";
 import "./Authentication.css";
+import { fetchData } from "../../utils/apiUtils";
 
 const ResetPassword = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -17,7 +19,8 @@ const ResetPassword = () => {
   const [success, setSuccess] = useState("");
 
   useEffect(() => {
-    setIsButtonDisabled(!password || !passwordConfirm);
+    const isFormValid = password && passwordConfirm;
+    setIsButtonDisabled(!isFormValid);
   }, [password, passwordConfirm]);
 
   useEffect(() => {
@@ -34,9 +37,15 @@ const ResetPassword = () => {
     event.preventDefault();
     setLoading(true);
 
+    if (!validatePasswordMatch(password, passwordConfirm)) {
+      handleValidationError("Passwords do not match.");
+      return;
+    }
+
     try {
       setError("");
-      const response = await fetch(`${apiUrl}/reset-password`, {
+
+      const options = {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -46,18 +55,15 @@ const ResetPassword = () => {
           password,
           password_confirm: passwordConfirm,
         }),
-      });
+      };
 
-      if (response.ok) {
-        setIsButtonDisabled(true);
-        setSuccess("Password has been reset successfully.");
-      } else {
-        const errorData = await response.json();
-        setError(errorData.error);
-      }
+      await fetchData(`${apiUrl}/reset-password`, options);
+
+      setIsButtonDisabled(true);
+      setSuccess("Password has been reset successfully.");
     } catch (error) {
       console.error("Error resetting password:", error);
-      setError("An error occurred. Please try again.");
+      setError(error.message || "An error occurred. Please try again.");
     } finally {
       setLoading(false);
     }

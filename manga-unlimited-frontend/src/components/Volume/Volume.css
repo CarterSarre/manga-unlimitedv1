@@ -141,6 +141,11 @@
   margin-top: 5px;
 }
 
+.delete-volume:hover {
+    color: #ffffff;
+    background-color: #FF0000 !important;
+}
+
 @media (min-width: 991px) and (max-width: 1267px) {
     
   }

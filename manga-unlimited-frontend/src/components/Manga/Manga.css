@@ -118,6 +118,10 @@
     color: #18181b;
 }
 
+.manga-actions .delete-manga:hover {
+    background-color: #FF0000;
+}
+
 .manga-input-box {
     position: relative;
     margin-bottom: 1rem;

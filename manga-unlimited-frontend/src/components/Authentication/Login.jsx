@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { FaUser, FaLock, FaEye, FaEyeSlash } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../authContext";
+import { fetchData } from "../../utils/apiUtils";
 import "./Authentication.css";
 
 const Login = () => {
@@ -25,7 +26,8 @@ const Login = () => {
   }, [user, navigate]);
 
   useEffect(() => {
-    setIsButtonDisabled(!identifier || !password);
+    const isFormValid = identifier && password;
+    setIsButtonDisabled(!isFormValid);
   }, [identifier, password]);
 
   const handleSubmit = async (event) => {
@@ -34,24 +36,21 @@ const Login = () => {
 
     try {
       setError("");
-      const response = await fetch(`${apiUrl}/login`, {
+
+      const options = {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ identifier, password }),
-      });
+      };
 
-      if (response.ok) {
-        setSuccess("Login successful! Redirecting...");
-        const data = await response.json();
-        setTimeout(() => {
-          login(data.token, data.user_id, data.username, data.isAdmin);
-        }, 1000);
-      } else {
-        const errorData = await response.json();
-        setError(errorData.error);
-      }
+      const user = await fetchData(`${apiUrl}/login`, options);
+
+      setSuccess("Login successful! Redirecting...");
+      setTimeout(() => {
+        login(user.token, user.user_id, user.username, user.isAdmin);
+      }, 1000);
     } catch (error) {
       console.error("Error logging in:", error);
       setError("An error occurred. Please try again.");

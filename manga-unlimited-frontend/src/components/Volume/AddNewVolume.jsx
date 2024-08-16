@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { fetchData } from "../../utils/apiUtils";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { validateCoverImageUrl } from "../../utils/validator";
 
 const AddNewVolume = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -58,7 +59,11 @@ const AddNewVolume = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log(formData);
+
+    if (!validateCoverImageUrl(formData.coverImage)) {
+      setError("Cover image URL must end with .jpg, .jpeg, or .png");
+      return;
+    }
 
     try {
       const options = {

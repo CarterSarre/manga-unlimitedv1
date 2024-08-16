@@ -7,6 +7,7 @@ import { formatDate } from "../../utils/formatDate";
 import { useAuth } from "../../authContext";
 import CommentSection from "../CommentSection/CommentSection";
 import "./Volume.css";
+import VolumeDeleteModal from "../../modals/VolumeDeleteModal";
 
 const Volume = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -14,6 +15,7 @@ const Volume = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [volume, setVolume] = useState(null);
   const [userRating, setUserRating] = useState(0);
   const [rating, setRating] = useState(0);
@@ -176,20 +178,26 @@ const Volume = () => {
         method: "DELETE",
       };
 
-      const response = await fetchData(`${apiUrl}/volume/${id}`, options);
+      await fetchData(`${apiUrl}/volume/${id}`, options);
 
-      if (response.message === "Volume deleted successfully") {
-        setSuccess("Volume deleted successfully");
-        setTimeout(() => {
-          navigate(`/manga/${volume.manga_id}`);
-        }, 2000);
-      } else {
-        setError(response.message || "Failed to delete volume.");
-      }
+      setSuccess("Volume deleted successfully");
+      setTimeout(() => {
+        navigate(`/manga/${volume.manga_id}`);
+      }, 2000);
     } catch (error) {
       console.error("Error deleting volume: ", error.message);
       setError(error.message || "Failed to delete volume.");
+    } finally {
+      setIsModalOpen(false);
     }
+  };
+
+  const handleOpenModal = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
   };
 
   if (!volume) return <div>Loading...</div>;
@@ -197,7 +205,7 @@ const Volume = () => {
   return (
     <div className="volume-wrapper">
       {error && <div className="error">{error}</div>}
-      {success && <p className="success">{success}</p>}
+      {success && <div className="success">{success}</div>}
 
       <div className="volume-header">
         <img
@@ -242,7 +250,10 @@ const Volume = () => {
               <option value="plan to read">Plan to Read</option>
             </select>
             {user?.isAdmin && (
-              <button className="delete-volume" onClick={handleDeleteVolume}>
+              <button
+                className="delete-volume"
+                onClick={() => handleOpenModal()}
+              >
                 Delete Volume
               </button>
             )}
@@ -273,6 +284,11 @@ const Volume = () => {
         entityId={id}
         entityType="volume"
         user={user}
+      />
+      <VolumeDeleteModal
+        isOpen={isModalOpen}
+        onConfirm={handleDeleteVolume}
+        onCancel={handleCloseModal}
       />
     </div>
   );

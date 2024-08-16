@@ -1,0 +1,51 @@
+.confirmation-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+  
+.confirmation-modal {
+    background: #131516;
+    color: #ffffff;
+    padding: 20px;
+    border-radius: 5px;
+    text-align: center;
+    max-width: 400px;
+    width: 100%;
+    border: 1px solid #ffffff;
+}
+  
+.confirmation-modal-buttons {
+    margin-top: 20px;
+}
+  
+.confirmation-modal-buttons button {
+    width: fit-content;
+    justify-content: center;
+    padding: 8px 10px;
+    font-size: 1rem; 
+    color: #ffffff; 
+    background-color: #18181b; 
+    text-decoration: none; 
+    border-radius: 5px;
+    margin: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: 1px solid #ffffff;
+}
+
+.confirmation-modal-buttons button:hover {
+    color: #18181b;
+    background-color: #ffffff;
+}
+
+.delete:hover {
+    color: #ffffff !important;
+    background-color: #FF0000 !important;
+}

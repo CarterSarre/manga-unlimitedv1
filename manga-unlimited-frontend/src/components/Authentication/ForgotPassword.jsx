@@ -1,7 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FaUser } from "react-icons/fa";
 import { Link } from "react-router-dom";
+import { validateEmail } from "../../utils/validator";
 import "./Authentication.css";
+import { fetchData } from "../../utils/apiUtils";
 
 const ForgotPassword = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -11,41 +13,36 @@ const ForgotPassword = () => {
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    setIsButtonDisabled(!validateEmail(email));
+  }, [email]);
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     setLoading(true);
 
     try {
       setError("");
-      const response = await fetch(`${apiUrl}/forgot-password`, {
+
+      const options = {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ email }),
-      });
+      };
 
-      if (response.ok) {
-        setIsButtonDisabled(true);
-        const data = await response.json();
-        setSuccess(data.success);
-      } else {
-        const errorData = await response.json();
-        setError(errorData.error);
-        setSuccess("");
-      }
+      const data = await fetchData(`${apiUrl}/forgot-password`, options);
+
+      setIsButtonDisabled(true);
+      setSuccess(data.success);
     } catch (error) {
       console.error("Error sending password reset email:", error);
-      setError("An error occurred. Please try again.");
+      setError(error.message || "An error occurred. Please try again.");
       setSuccess("");
     } finally {
       setLoading(false);
     }
-  };
-
-  const validateEmail = (email) => {
-    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    setIsButtonDisabled(!re.test(String(email).toLowerCase()));
   };
 
   return (
@@ -65,7 +62,6 @@ const ForgotPassword = () => {
             value={email}
             onChange={(e) => {
               setEmail(e.target.value);
-              validateEmail(e.target.value);
             }}
             required
             disabled={loading}

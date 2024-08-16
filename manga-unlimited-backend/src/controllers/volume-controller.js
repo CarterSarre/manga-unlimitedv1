@@ -1,5 +1,6 @@
 const Sequelize = require("sequelize");
 const Volume = require("../models/volume-model");
+const { validateCoverImageUrl } = require("../utils/validator");
 
 // Fetch all volume records from the database
 const getAllVolume = async (req, res) => {
@@ -70,6 +71,12 @@ const createVolume = async (req, res) => {
         .json({ error: "Please provide all required fields." });
     }
 
+    if (!validateCoverImageUrl(coverImage)) {
+      return res.status(400).json({
+        error: "Cover image URL must end with .jpg, .jpeg, or .png",
+      });
+    }
+
     // Create new volume record
     const newVolume = await Volume.create({
       manga_id: mangaId,
@@ -84,7 +91,7 @@ const createVolume = async (req, res) => {
     res.status(201).json(newVolume);
   } catch (error) {
     console.error("Error creating volume: ", error);
-    res.status(500).json({ error: "Failed to create manvolumega" });
+    res.status(500).json({ error: "Failed to create volume" });
   }
 };
 

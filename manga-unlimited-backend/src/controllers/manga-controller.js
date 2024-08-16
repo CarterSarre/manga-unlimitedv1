@@ -1,5 +1,7 @@
 const Sequelize = require("sequelize");
 const Manga = require("../models/manga-model");
+const Volume = require("../models/volume-model");
+const { validateCoverImageUrl } = require("../utils/validator");
 
 // Fetch all manga records from the database
 const getAllManga = async (req, res) => {
@@ -50,8 +52,14 @@ const createManga = async (req, res) => {
         .json({ error: "Please provide all required fields." });
     }
 
+    if (!validateCoverImageUrl(coverImage)) {
+      return res.status(400).json({
+        error: "Cover image URL must end with .jpg, .jpeg, or .png",
+      });
+    }
+
     // Create new manga record
-    const newManga = await Manga.create({
+    const manga = await Manga.create({
       title,
       author,
       genre,
@@ -60,7 +68,7 @@ const createManga = async (req, res) => {
       cover_image: coverImage,
     });
 
-    res.status(201).json({ message: "Manga created successfully!", newManga });
+    res.status(201).json({ message: "Manga created successfully!", manga });
   } catch (error) {
     console.error("Error creating manga: ", error);
     res.status(500).json({ error: "Failed to create manga" });
@@ -104,6 +112,12 @@ const deleteManga = async (req, res) => {
   try {
     const result = await Manga.destroy({
       where: { manga_id: id },
+      include: [
+        {
+          model: Volume,
+          required: true,
+        },
+      ],
     });
 
     if (result > 0) {
