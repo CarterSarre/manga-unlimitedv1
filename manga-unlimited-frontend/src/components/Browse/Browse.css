@@ -9,7 +9,13 @@
     color: #FFFFFF;
     margin: 10px 0;
     border: 1px solid #ffffff;
-  }
+}
+
+.browse-wrapper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
 .manga-item{
     background-color: #18181b;

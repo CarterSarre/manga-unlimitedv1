@@ -84,7 +84,15 @@ const Browse = () => {
 
   return (
     <div className="browse-wrapper">
-      <h1>Browse Manga</h1>
+      <div className="browse-wrapper-header">
+        <h1>Browse Manga</h1>
+        {user && user.isAdmin && (
+          <Link to="/add-new-manga" className="add-new-manga">
+            Add New Manga
+          </Link>
+        )}
+      </div>
+
       {error && <p className="error">{error}</p>}
 
       <div className="filters-wrapper">
@@ -121,11 +129,6 @@ const Browse = () => {
           <option value="rating-high-to-low">Rating High to Low</option>
           <option value="rating-low-to-high">Rating Low to High</option>
         </select>
-        {user && user.isAdmin && (
-          <Link to="/add-new-manga" className="add-new-manga">
-            Add New Manga
-          </Link>
-        )}
       </div>
       {mangaList.length > 0 ? (
         <div className="manga-grid">
