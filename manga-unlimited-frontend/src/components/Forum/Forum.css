@@ -51,3 +51,7 @@
     align-items: center;
     margin-bottom: 5px;
 }
+
+.trash-icon {
+    font-size: 2rem;
+}

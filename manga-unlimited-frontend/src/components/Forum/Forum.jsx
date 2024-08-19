@@ -1,13 +1,22 @@
 import React, { useState, useEffect } from "react";
 import { fetchData } from "../../utils/apiUtils";
+import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
+import ForumPostDeleteModal from "../../modals/ForumPostDeleteModal";
+import { formatDistanceToNow } from "date-fns";
 import "./Forum.css";
-import { Navigate, useNavigate } from "react-router-dom";
+import { useAuth } from "../../authContext";
+import { FaTrash } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
 
 const Forum = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
+  const { user } = useAuth();
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [forumPosts, setForumPosts] = useState([]);
+  const [postToDelete, setPostToDelete] = useState(null);
   const [totalPages, setTotalPages] = useState(1);
+  const [currentPage, setCurrentPage] = useState(1);
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
@@ -15,8 +24,11 @@ const Forum = () => {
     const fetchForumPosts = async () => {
       try {
         // Fetch forum posts
-        const forumPosts = await fetchData(`${apiUrl}/forum-post`);
-        setForumPosts(forumPosts);
+        const response = await fetchData(
+          `${apiUrl}/forum-post?page=${currentPage}&limit=10`
+        );
+        setForumPosts(response.posts);
+        setTotalPages(response.totalPages);
       } catch (error) {
         console.error("Error fetching data:", error);
         setError(error.message || "Failed to fetch data.");
@@ -24,7 +36,47 @@ const Forum = () => {
     };
 
     fetchForumPosts();
-  }, []);
+  }, [currentPage]);
+
+  const handleDeleteForumPost = async () => {
+    if (!postToDelete) return;
+
+    try {
+      const options = {
+        method: "DELETE",
+      };
+
+      await fetchData(`${apiUrl}/forum-post/${postToDelete}`, options);
+
+      setForumPosts(forumPosts.filter((post) => post.post_id !== postToDelete));
+
+      setPostToDelete(null);
+    } catch (error) {
+      console.error("Error deleting forum post: ", error.message);
+      setError(error.message || "Failed to delete forum post.");
+    } finally {
+      setIsModalOpen(false);
+    }
+  };
+
+  const handleOpenModal = (postId) => {
+    setPostToDelete(postId);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setPostToDelete(null);
+  };
+
+  const handlePageChange = (pageNumber) => {
+    setCurrentPage(pageNumber);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <div className="forum-wrapper">
@@ -43,25 +95,28 @@ const Forum = () => {
             onClick={() => navigate(`/forum-post/${post.post_id}`)}
           >
             <div className="post-header">
-              <h2>{post.title}</h2>
-              <span className="comment-date">
-                {new Date(post.date_posted).toLocaleString("en-US", {
-                  year: "numeric",
-                  month: "short",
-                  day: "numeric",
-                  hour: "numeric",
-                  minute: "numeric",
-                  hour12: true,
+              <i>
+                {post.User.username}
+                {post.User.isAdmin && (
+                  <span className="admin-label"> (Admin) </span>
+                )}
+                {" • "}
+                {formatDistanceToNow(new Date(post.date_posted), {
+                  addSuffix: true,
                 })}
-              </span>
+              </i>
+              {(user && user.isAdmin) ||
+              (user && user.user_id == comment.user_id) ? (
+                <FaTrash
+                  className="trash-icon"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleOpenModal(post.post_id);
+                  }}
+                />
+              ) : null}
             </div>
-            <i>
-              Posted by: {post.User.username}
-              {post.User.isAdmin && (
-                <span className="admin-label"> (Admin) </span>
-              )}
-              :{" "}
-            </i>
+            <h2>{post.title}</h2>
             <p>{post.description.slice(0, 100)}...</p>
           </div>
         ))}
@@ -70,8 +125,8 @@ const Forum = () => {
         <div className="pagination-container">
           <div className="pagination">
             <button
-              onClick={() => handlePageChange(filters.page - 1)}
-              disabled={filters.page === 1}
+              onClick={() => handlePageChange(currentPage - 1)}
+              disabled={currentPage === 1}
             >
               <SlArrowLeft />
             </button>
@@ -80,21 +135,27 @@ const Forum = () => {
                 <button
                   key={pageNum}
                   onClick={() => handlePageChange(pageNum)}
-                  className={filters.page === pageNum ? "active" : ""}
+                  className={currentPage === pageNum ? "active" : ""}
                 >
                   {pageNum}
                 </button>
               )
             )}
             <button
-              onClick={() => handlePageChange(filters.page + 1)}
-              disabled={filters.page === totalPages}
+              onClick={() => handlePageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
             >
               <SlArrowRight />
             </button>
           </div>
         </div>
       )}
+
+      <ForumPostDeleteModal
+        isOpen={isModalOpen}
+        onConfirm={handleDeleteForumPost}
+        onCancel={handleCloseModal}
+      />
     </div>
   );
 };

@@ -4,10 +4,23 @@ const User = require("../models/user-model");
 
 const getAllForumPosts = async (req, res) => {
   try {
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 10;
+    const offset = (page - 1) * limit;
+
+    const totalPosts = await Forum.count();
+
     const posts = await Forum.findAll({
       include: [{ model: User, attributes: ["username", "isAdmin"] }],
+      limit: limit,
+      offset: offset,
+      order: [["date_posted", "DESC"]],
     });
-    res.status(200).json(posts);
+
+    res.status(200).json({
+      posts,
+      totalPages: Math.ceil(totalPosts / limit),
+    });
   } catch (error) {
     console.error("Error fetching forum posts:", error);
     res.status(500).json({ error: "Internal Server Error" });

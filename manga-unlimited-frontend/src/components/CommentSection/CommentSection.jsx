@@ -5,6 +5,7 @@ import {
   deleteComment,
   fetchComments,
 } from "../../utils/commentIUtils";
+import { formatDistanceToNow } from "date-fns";
 import "./CommentSection.css";
 
 const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
@@ -195,13 +196,8 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
                   )}
                 </strong>
                 <span className="comment-date">
-                  {new Date(comment.date_posted).toLocaleString("en-US", {
-                    year: "numeric",
-                    month: "short",
-                    day: "numeric",
-                    hour: "numeric",
-                    minute: "numeric",
-                    hour12: true,
+                  {formatDistanceToNow(new Date(comment.date_posted), {
+                    addSuffix: true,
                   })}
                 </span>
               </div>
