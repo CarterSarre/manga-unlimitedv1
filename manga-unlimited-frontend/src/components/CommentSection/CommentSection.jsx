@@ -6,15 +6,19 @@ import {
   fetchComments,
 } from "../../utils/commentIUtils";
 import { formatDistanceToNow } from "date-fns";
+import { useNavigate } from "react-router-dom";
 import "./CommentSection.css";
+import CommentDeleteModal from "../../modals/CommentDeleteModal";
 
 const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
   const [commentText, setCommentText] = useState("");
   const [comments, setComments] = useState([]);
-  const [confirmDelete, setConfirmDelete] = useState(null);
+  const [commentToDelete, setCommentToDelete] = useState(null);
   const [editingCommentId, setEditingCommentId] = useState(null);
   const [editedComment, setEditedComment] = useState("");
   const [error, setError] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const navigate = useNavigate();
   const deleteRef = useRef(null);
 
   useEffect(() => {
@@ -84,25 +88,22 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
     }
   };
 
-  const handleConfirmDeleteClick = async (commentId) => {
-    if (confirmDelete === commentId) {
-      try {
-        await deleteComment(apiUrl, entityId, commentId, entityType);
-        setComments((prevComments) =>
-          prevComments.filter((comment) => comment.comment_id !== commentId)
-        );
-        setConfirmDelete(null);
-      } catch (error) {
-        console.error("Error deleting comment:", error);
-        setError("An error occurred while trying to delete the comment.");
-      }
-    } else {
-      setConfirmDelete(commentId);
+  const handleDeleteClick = async () => {
+    if (!commentToDelete) return;
+    try {
+      await deleteComment(apiUrl, entityId, commentToDelete, entityType);
+      setComments(
+        comments.filter((comment) => comment.comment_id !== commentToDelete)
+      );
+    } catch (error) {
+      console.error("Error deleting comment:", error);
+      setError("An error occurred while trying to delete the comment.");
+    } finally {
+      setIsModalOpen(false);
     }
   };
 
   const handleEditClick = (comment) => {
-    setConfirmDelete(null);
     setEditingCommentId(comment.comment_id);
     setEditedComment(comment.comment);
   };
@@ -127,18 +128,14 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
     setEditingCommentId(null);
   };
 
-  const handleDeleteClick = (commentId) => {
-    if (confirmDelete === commentId) {
-      handleConfirmDeleteClick(commentId);
-      setConfirmDelete(null);
-    } else {
-      setEditingCommentId(null);
-      setConfirmDelete(commentId);
-    }
+  const handleOpenModal = (postId) => {
+    setCommentToDelete(postId);
+    setIsModalOpen(true);
   };
 
-  const handleCancelDeleteClick = () => {
-    setConfirmDelete(null);
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setCommentToDelete(null);
   };
 
   return (
@@ -218,35 +215,23 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
                       Edit
                     </button>
                   )}
-                  {confirmDelete === comment.comment_id ? (
-                    <>
-                      <button
-                        onClick={() => handleDeleteClick(comment.comment_id)}
-                        className="confirm-delete"
-                      >
-                        Confirm Delete
-                      </button>
-                      <button
-                        onClick={handleCancelDeleteClick}
-                        className="cancel-delete"
-                      >
-                        Cancel
-                      </button>
-                    </>
-                  ) : (
-                    <button
-                      onClick={() => handleDeleteClick(comment.comment_id)}
-                      className="delete"
-                    >
-                      Delete
-                    </button>
-                  )}
+                  <button
+                    onClick={() => handleOpenModal(comment.comment_id)}
+                    className="delete"
+                  >
+                    Delete
+                  </button>
                 </div>
               ) : null}
             </div>
           ))}
         </div>
       </div>
+      <CommentDeleteModal
+        isOpen={isModalOpen}
+        onConfirm={handleDeleteClick}
+        onCancel={handleCloseModal}
+      />
     </div>
   );
 };

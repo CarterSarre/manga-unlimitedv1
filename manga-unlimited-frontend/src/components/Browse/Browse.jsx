@@ -76,6 +76,11 @@ const Browse = () => {
       ...prevFilters,
       page: newPage,
     }));
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
   };
 
   const handleMangaClick = (manga_id) => {

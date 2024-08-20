@@ -78,12 +78,20 @@ const Forum = () => {
     });
   };
 
+  const handleCreatePostClick = () => {
+    if (user) {
+      navigate("/create-forum-post");
+    } else {
+      navigate("/login");
+    }
+  };
+
   return (
     <div className="forum-wrapper">
       <div className="forum-wrapper-header">
         <h1>Forum</h1>
-        <button onClick={() => navigate("/create-forum-post")}>
-          Create Forum Post
+        <button onClick={handleCreatePostClick}>
+          {user ? "Create Forum Post" : "Login to create forum post"}
         </button>
       </div>
 
