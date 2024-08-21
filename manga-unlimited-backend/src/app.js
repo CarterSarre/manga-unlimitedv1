@@ -16,6 +16,7 @@ const volumeCommentRoutes = require("./routes/volume-comment-routes");
 const userMangaRatingRoutes = require("./routes/user-manga-rating-routes");
 const userVolumeRatingRoutes = require("./routes/user-volume-rating-routes");
 const forumRoutes = require("./routes/forum-routes");
+const forumCommentRoutes = require("./routes/forum-comment-routes");
 const sequelize = require("./config/database");
 
 const app = express();
@@ -45,6 +46,7 @@ app.use("/api", userMangaRatingRoutes);
 app.use("/api", userVolumeRatingRoutes);
 app.use("/api", featuredMangaRoutes);
 app.use("/api", forumRoutes);
+app.use("/api", forumCommentRoutes);
 
 const PORT = process.env.PORT || 3000;
 

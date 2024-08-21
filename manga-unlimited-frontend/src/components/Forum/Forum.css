@@ -53,5 +53,21 @@
 }
 
 .trash-icon {
+    margin-right: 5px;
     font-size: 2rem;
+    cursor: pointer;
+}
+
+.forum-post-item {
+    padding: 15px 15px;
+    background-color: #18181b;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #FFFFFF;
+    margin: 45px 0;
+    border: 1px solid #ffffff;
+}
+
+.forum-post-item h1 {
+    margin: 0 !important;
 }
