@@ -1,0 +1,171 @@
+import React, { useState, useEffect } from "react";
+import { fetchData } from "../../utils/apiUtils";
+import { useParams, useNavigate } from "react-router-dom";
+import { validateCoverImageUrl } from "../../utils/validator";
+
+const EditManga = () => {
+  const apiUrl = import.meta.env.VITE_API_KEY;
+
+  const [formData, setFormData] = useState({
+    title: "",
+    author: "",
+    genre: "",
+    synopsis: "",
+    publishDate: "",
+    coverImage: "",
+  });
+  const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
+  const { id } = useParams();
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchMangaData = async () => {
+      try {
+        const manga = await fetchData(`${apiUrl}/manga/${id}`);
+        setFormData({
+          title: manga.title,
+          author: manga.author,
+          genre: manga.genre,
+          synopsis: manga.synopsis,
+          publishDate: manga.publish_Date,
+          coverImage: manga.cover_image,
+        });
+      } catch (error) {
+        console.error("Error fetching manga data: ", error.message);
+        setError("Failed to load manga data.");
+      }
+    };
+
+    fetchMangaData();
+  }, [id]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!validateCoverImageUrl(formData.coverImage)) {
+      setError("Cover image URL must end with .jpg, .jpeg, or .png");
+      return;
+    }
+
+    try {
+      const options = {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      };
+
+      await fetchData(`${apiUrl}/manga/${id}`, options);
+
+      setError("");
+      setSuccess("Manga updated successfully!");
+
+      setTimeout(() => {
+        navigate(`/manga/${id}`);
+      }, 2000);
+
+      setFormData({
+        title: "",
+        author: "",
+        genre: "",
+        synopsis: "",
+        publishDate: "",
+        coverImage: "",
+      });
+    } catch (error) {
+      console.error("Error:", error);
+      setError("An error occurred while adding the manga.");
+    }
+  };
+
+  return (
+    <div className="edit-manga-wrapper">
+      <form onSubmit={handleSubmit}>
+        <h1>Edit {formData.title}</h1>
+
+        <div className="manga-input-box">
+          <label>Title:</label>
+          <input
+            type="text"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className="manga-input-box">
+          <label>Author:</label>
+          <input
+            type="text"
+            name="author"
+            value={formData.author}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className="manga-input-box">
+          <label>Genres:</label>
+          <input
+            type="text"
+            name="genre"
+            value={formData.genre}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className="manga-input-box">
+          <label>Synopsis:</label>
+          <textarea
+            name="synopsis"
+            value={formData.synopsis}
+            onChange={handleChange}
+            required
+          ></textarea>
+        </div>
+        <div className="manga-input-box">
+          <label>Publish Date:</label>
+          <input
+            type="date"
+            name="publishDate"
+            value={formData.publishDate}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        <div className="manga-input-box">
+          <label>Cover Image URL:</label>
+          <input
+            type="url"
+            name="coverImage"
+            value={formData.coverImage}
+            onChange={handleChange}
+            required
+          />
+        </div>
+
+        {success && <p className="success">{success}</p>}
+
+        {error && <p className="error">{error}</p>}
+
+        <button type="submit">Update Manga</button>
+        <button
+          type="button"
+          className="back-to-manga"
+          onClick={() => navigate(`/manga/${id}`)}
+        >
+          Back to Manga Page
+        </button>
+      </form>
+    </div>
+  );
+};
+
+export default EditManga;

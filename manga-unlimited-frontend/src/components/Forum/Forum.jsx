@@ -48,7 +48,13 @@ const Forum = () => {
 
       await fetchData(`${apiUrl}/forum-post/${postToDelete}`, options);
 
-      setForumPosts(forumPosts.filter((post) => post.post_id !== postToDelete));
+      const updatedPosts = forumPosts.filter(
+        (post) => post.post_id !== postToDelete
+      );
+
+      if (updatedPosts.length === 0 && currentPage > 1) {
+        setCurrentPage((prevPage) => prevPage - 1);
+      }
 
       setPostToDelete(null);
     } catch (error) {
@@ -113,8 +119,7 @@ const Forum = () => {
                   addSuffix: true,
                 })}
               </i>
-              {(user && user.isAdmin) ||
-              (user && user.user_id == comment.user_id) ? (
+              {user?.isAdmin || user?.user_id == post.user_id ? (
                 <FaTrash
                   className="trash-icon"
                   onClick={(e) => {

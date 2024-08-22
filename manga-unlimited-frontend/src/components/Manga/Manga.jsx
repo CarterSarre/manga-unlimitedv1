@@ -213,13 +213,19 @@ const Manga = () => {
             >
               {buttonText}
             </button>
-            {user && user.isAdmin && (
+            {user?.isAdmin && (
               <>
                 <button
                   className="add-new-volume"
                   onClick={() => navigate("/add-new-volume", { state: { id } })}
                 >
                   Add New Volume
+                </button>
+                <button
+                  className="edit-manga"
+                  onClick={() => navigate(`/edit-manga/${id}`)}
+                >
+                  Edit Manga
                 </button>
                 <button
                   className="delete-manga"

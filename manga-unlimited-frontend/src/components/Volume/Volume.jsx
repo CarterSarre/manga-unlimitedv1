@@ -250,12 +250,20 @@ const Volume = () => {
               <option value="plan to read">Plan to Read</option>
             </select>
             {user?.isAdmin && (
-              <button
-                className="delete-volume"
-                onClick={() => handleOpenModal()}
-              >
-                Delete Volume
-              </button>
+              <>
+                <button
+                  className="edit-manga"
+                  onClick={() => navigate(`/edit-volume/${id}`)}
+                >
+                  Edit Volume
+                </button>
+                <button
+                  className="delete-volume"
+                  onClick={() => handleOpenModal()}
+                >
+                  Delete Volume
+                </button>
+              </>
             )}
             <button
               className="add-new-volume"

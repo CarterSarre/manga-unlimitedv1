@@ -53,7 +53,7 @@ const Login = () => {
       }, 1000);
     } catch (error) {
       console.error("Error logging in:", error);
-      setError("An error occurred. Please try again.");
+      setError(error.message || "An error occurred. Please try again.");
     } finally {
       setLoading(false);
     }

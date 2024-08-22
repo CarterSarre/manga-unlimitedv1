@@ -122,6 +122,11 @@
     background-color: #FF0000;
 }
 
+.manga-actions .edit-manga:hover {
+    background-color: #FFFFFF;
+    color: #18181b;
+}
+
 .manga-input-box {
     position: relative;
     margin-bottom: 1rem;
@@ -137,7 +142,7 @@
     resize: none;
 }
 
-.add-new-manga-wrapper {
+.add-new-manga-wrapper, .edit-manga-wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -149,7 +154,7 @@
     padding: 0px !important;
 }
 
-.add-new-manga-wrapper form {
+.add-new-manga-wrapper form, .edit-manga-wrapper form {
     background-color: #1a1a1a;
     padding: 2rem;
     border-radius: 8px;
@@ -157,7 +162,7 @@
     max-width: 400px;
 }
 
-.add-new-manga-wrapper button {
+.add-new-manga-wrapper button, .edit-manga-wrapper button {
     width: 102%;
     padding: 0.75rem;
     border: none;
@@ -169,7 +174,7 @@
     transition: background-color 0.3s ease;
 }
 
-.add-new-manga-wrapper button:hover {
+.add-new-manga-wrapper button:hover, .edit-manga-wrapper button:hover {
     background-color: #555;
 }
 

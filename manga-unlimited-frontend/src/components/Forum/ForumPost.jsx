@@ -38,6 +38,10 @@ const ForumPost = () => {
       };
 
       await fetchData(`${apiUrl}/forum-post/${id}`, options);
+      setSuccess("Forum post deleted successfully");
+      setTimeout(() => {
+        navigate(`/forum`);
+      }, 2000);
     } catch (error) {
       console.error("Error deleting forum post: ", error.message);
       setError(error.message || "Failed to delete forum post.");

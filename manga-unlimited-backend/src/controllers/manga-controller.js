@@ -78,7 +78,7 @@ const createManga = async (req, res) => {
 // Update an existing manga record
 const updateManga = async (req, res) => {
   const { id } = req.params;
-  const { title, author, genre, synopsis, publish_Date, cover_image, rating } =
+  const { title, author, genre, synopsis, publish_Date, cover_image } =
     req.body;
 
   try {
@@ -92,7 +92,6 @@ const updateManga = async (req, res) => {
       manga.synopsis = synopsis || manga.synopsis;
       manga.publish_Date = publish_Date || manga.publish_Date;
       manga.cover_image = cover_image || manga.cover_image;
-      manga.rating = rating || manga.rating;
 
       await manga.save();
       res.status(200).json(manga);

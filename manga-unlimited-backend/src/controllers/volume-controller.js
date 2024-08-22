@@ -98,7 +98,7 @@ const createVolume = async (req, res) => {
 // Update an existing volume record
 const updateVolume = async (req, res) => {
   const { id } = req.params;
-  const { title, author, genre, synopsis, publish_Date, cover_image, rating } =
+  const { title, author, genre, synopsis, publish_Date, cover_image } =
     req.body;
 
   try {
@@ -112,7 +112,6 @@ const updateVolume = async (req, res) => {
       volume.synopsis = synopsis || volume.synopsis;
       volume.publish_Date = publish_Date || volume.publish_Date;
       volume.cover_image = cover_image || volume.cover_image;
-      volume.rating = rating || volume.rating;
 
       await volume.save();
       res.status(200).json(volume);

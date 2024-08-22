@@ -22,6 +22,8 @@ import NotFound from "./components/ErrorPages/NotFound";
 import PrivateRoute from "./components/PrivateRoute";
 import AdminRoute from "./components/AdminRoute";
 import NotAuthorized from "./components/ErrorPages/NotAuthorized";
+import EditManga from "./components/Manga/EditManga";
+import EditVolume from "./components/Volume/EditVolume";
 
 const App = () => {
   return (
@@ -44,6 +46,22 @@ const App = () => {
             <PrivateRoute>
               <Collection />
             </PrivateRoute>
+          }
+        />
+        <Route
+          path="/edit-manga/:id"
+          element={
+            <AdminRoute>
+              <EditManga />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/edit-volume/:id"
+          element={
+            <AdminRoute>
+              <EditVolume />
+            </AdminRoute>
           }
         />
         <Route path="/manga/:id" element={<Manga />} />

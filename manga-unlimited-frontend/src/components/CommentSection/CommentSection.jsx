@@ -198,8 +198,7 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
                   })}
                 </span>
               </div>
-              {(user && user.isAdmin) ||
-              (user && user.user_id == comment.user_id) ? (
+              {user?.isAdmin || user?.user_id === comment.user_id ? (
                 <div className="comment-actions" ref={deleteRef}>
                   {editingCommentId === comment.comment_id ? (
                     <>
