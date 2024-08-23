@@ -24,6 +24,7 @@ import AdminRoute from "./components/AdminRoute";
 import NotAuthorized from "./components/ErrorPages/NotAuthorized";
 import EditManga from "./components/Manga/EditManga";
 import EditVolume from "./components/Volume/EditVolume";
+import EditForumPost from "./components/Forum/EditForumPost";
 
 const App = () => {
   return (
@@ -38,7 +39,22 @@ const App = () => {
         <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/browse" element={<Browse />} />
         <Route path="/forum" element={<Forum />} />
-        <Route path="/create-forum-post" element={<CreateForumPost />} />
+        <Route
+          path="/create-forum-post"
+          element={
+            <PrivateRoute>
+              <CreateForumPost />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/edit-forum-post/:id"
+          element={
+            <PrivateRoute>
+              <EditForumPost />
+            </PrivateRoute>
+          }
+        />
         <Route path="/forum-post/:id" element={<ForumPost />} />
         <Route
           path="/collection"
@@ -66,13 +82,28 @@ const App = () => {
         />
         <Route path="/manga/:id" element={<Manga />} />
         <Route path="/manga/:id/volume/:id" element={<Volume />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route
+          path="/profile"
+          element={
+            <PrivateRoute>
+              <Profile />
+            </PrivateRoute>
+          }
+        />
         <Route
           path="/edit-featured-manga"
           element={
             <AdminRoute>
               <EditFeaturedManga />
             </AdminRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <PrivateRoute>
+              <Profile />
+            </PrivateRoute>
           }
         />
         <Route

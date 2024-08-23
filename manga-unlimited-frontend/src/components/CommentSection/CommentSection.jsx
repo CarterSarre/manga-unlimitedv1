@@ -9,6 +9,7 @@ import { formatDistanceToNow } from "date-fns";
 import { useNavigate } from "react-router-dom";
 import "./CommentSection.css";
 import CommentDeleteModal from "../../modals/CommentDeleteModal";
+import { FaTrash, FaPencilAlt } from "react-icons/fa";
 
 const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
   const [commentText, setCommentText] = useState("");
@@ -210,16 +211,15 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
                       </button>
                     </>
                   ) : (
-                    <button onClick={() => handleEditClick(comment)}>
-                      Edit
-                    </button>
+                    <FaPencilAlt
+                      className="trash-icon"
+                      onClick={() => handleEditClick(comment)}
+                    />
                   )}
-                  <button
+                  <FaTrash
                     onClick={() => handleOpenModal(comment.comment_id)}
-                    className="delete"
-                  >
-                    Delete
-                  </button>
+                    className="trash-icon"
+                  />
                 </div>
               ) : null}
             </div>

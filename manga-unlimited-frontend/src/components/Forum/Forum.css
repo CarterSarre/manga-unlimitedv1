@@ -58,6 +58,13 @@
     cursor: pointer;
 }
 
+.pencil-icon {
+    margin-left: auto;
+    margin-right: 5px;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
 .forum-post-item {
     padding: 15px 15px;
     background-color: #18181b;
@@ -71,3 +78,51 @@
 .forum-post-item h1 {
     margin: 0 !important;
 }
+
+.add-new-post-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 90vh;
+    color: white;
+}
+
+.add-new-post-wrapper form{
+    background-color: #1a1a1a;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.add-new-post-wrapper button{
+    width: 102%;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #333;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.add-new-post-wrapper button:hover {
+    background-color: #555;
+}
+
+.post-input-box {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+.post-input-box input, .post-input-box textarea{
+    width: 95%;
+    padding: 0.75rem;
+    border: 1px solid #333;
+    border-radius: 4px;
+    background-color: #333;
+    color: white;
+    resize: none;
+}
+

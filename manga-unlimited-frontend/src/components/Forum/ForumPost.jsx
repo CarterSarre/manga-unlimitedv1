@@ -5,7 +5,7 @@ import { useAuth } from "../../authContext";
 import CommentSection from "../CommentSection/CommentSection";
 import ForumPostDeleteModal from "../../modals/ForumPostDeleteModal";
 import { formatDistanceToNow } from "date-fns";
-import { FaTrash } from "react-icons/fa";
+import { FaTrash, FaPencilAlt } from "react-icons/fa";
 
 const ForumPost = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -77,15 +77,23 @@ const ForumPost = () => {
               addSuffix: true,
             })}
           </i>
-          {(user && user.isAdmin) ||
-          (user && user.user_id == comment.user_id) ? (
-            <FaTrash
-              className="trash-icon"
-              onClick={(e) => {
-                e.stopPropagation();
-                handleOpenModal(id);
-              }}
-            />
+          {(user && user.isAdmin) || (user && user.user_id == post.user_id) ? (
+            <>
+              <FaPencilAlt
+                className="pencil-icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigate(`/edit-forum-post/${post.post_id}`);
+                }}
+              />
+              <FaTrash
+                className="trash-icon"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleOpenModal(id);
+                }}
+              />
+            </>
           ) : null}
         </div>
 

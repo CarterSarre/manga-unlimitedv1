@@ -5,8 +5,8 @@ import ForumPostDeleteModal from "../../modals/ForumPostDeleteModal";
 import { formatDistanceToNow } from "date-fns";
 import "./Forum.css";
 import { useAuth } from "../../authContext";
-import { FaTrash } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { FaTrash, FaPencilAlt } from "react-icons/fa";
 
 const Forum = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -120,13 +120,22 @@ const Forum = () => {
                 })}
               </i>
               {user?.isAdmin || user?.user_id == post.user_id ? (
-                <FaTrash
-                  className="trash-icon"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleOpenModal(post.post_id);
-                  }}
-                />
+                <>
+                  <FaPencilAlt
+                    className="pencil-icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate(`/edit-forum-post/${post.post_id}`);
+                    }}
+                  />
+                  <FaTrash
+                    className="trash-icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleOpenModal(post.post_id);
+                    }}
+                  />
+                </>
               ) : null}
             </div>
             <h2>{post.title}</h2>
