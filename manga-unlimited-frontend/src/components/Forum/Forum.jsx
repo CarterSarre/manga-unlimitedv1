@@ -86,7 +86,7 @@ const Forum = () => {
 
   const handleCreatePostClick = () => {
     if (user) {
-      navigate("/create-forum-post");
+      navigate("/forums/new-post");
     } else {
       navigate("/login");
     }
@@ -106,7 +106,7 @@ const Forum = () => {
           <div
             key={index}
             className="forum-post"
-            onClick={() => navigate(`/forum-post/${post.post_id}`)}
+            onClick={() => navigate(`/forums/${post.post_id}`)}
           >
             <div className="post-header">
               <i>
@@ -125,7 +125,7 @@ const Forum = () => {
                     className="pencil-icon"
                     onClick={(e) => {
                       e.stopPropagation();
-                      navigate(`/edit-forum-post/${post.post_id}`);
+                      navigate(`/forums/edit/${post.post_id}`);
                     }}
                   />
                   <FaTrash

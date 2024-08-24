@@ -29,7 +29,7 @@ const Register = () => {
   useEffect(() => {
     if (user) {
       setTimeout(() => {
-        navigate("/home");
+        navigate("/");
       }, 1000);
     }
   }, [user, navigate]);

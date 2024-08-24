@@ -11,7 +11,7 @@ import VolumeDeleteModal from "../../modals/VolumeDeleteModal";
 
 const Volume = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
-  const { id } = useParams();
+  const { volumeId } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -30,7 +30,7 @@ const Volume = () => {
     const fetchVolumeDetails = async () => {
       try {
         // Fetch volume details
-        const volumeDetails = await fetchData(`${apiUrl}/volume/${id}`);
+        const volumeDetails = await fetchData(`${apiUrl}/volume/${volumeId}`);
         setVolume(volumeDetails);
         setRating(volumeDetails.rating);
 
@@ -52,13 +52,13 @@ const Volume = () => {
     };
 
     fetchVolumeDetails();
-  }, [id, user]);
+  }, [volumeId, user]);
 
   useEffect(() => {
     const fetchStatus = async () => {
       if (user && volume) {
         const status = await fetchData(
-          `${apiUrl}/collection/${user.user_id}/${id}/status`
+          `${apiUrl}/collection/${user.user_id}/${volumeId}/status`
         );
 
         if (status.inCollection) {
@@ -78,7 +78,7 @@ const Volume = () => {
       if (user?.user_id) {
         try {
           const userRating = await fetchData(
-            `${apiUrl}/volume/${id}/rating/${user.user_id}`
+            `${apiUrl}/volume/${volumeId}/rating/${user.user_id}`
           );
           setUserRating(Number(userRating.rating));
         } catch (error) {
@@ -89,7 +89,7 @@ const Volume = () => {
     };
 
     fetchUserRating();
-  }, [id, user]);
+  }, [volumeId, user]);
 
   const handleCollect = async () => {
     if (!user) {
@@ -99,7 +99,7 @@ const Volume = () => {
 
     try {
       // Fetch the volume details
-      const volumeDetails = await fetchData(`${apiUrl}/volume/${id}`);
+      const volumeDetails = await fetchData(`${apiUrl}/volume/${volumeId}`);
       const mangaId = volumeDetails.manga_id;
 
       // Check if the manga is already in the user's collection
@@ -116,9 +116,12 @@ const Volume = () => {
       }
 
       const method = inCollection ? "DELETE" : "POST";
-      await fetchData(`${apiUrl}/collection/volume/${user.user_id}/${id}`, {
-        method,
-      });
+      await fetchData(
+        `${apiUrl}/collection/volume/${user.user_id}/${volumeId}`,
+        {
+          method,
+        }
+      );
 
       setInCollection(!inCollection);
       setButtonText(
@@ -134,7 +137,7 @@ const Volume = () => {
 
   const handleRatingChange = async (newValue) => {
     const method = newValue === null ? "DELETE" : "PUT";
-    const url = `${apiUrl}/volume/${id}/rating/${user.user_id}`;
+    const url = `${apiUrl}/volume/${volumeId}/rating/${user.user_id}`;
 
     try {
       await updateRating(url, method, newValue);
@@ -178,7 +181,7 @@ const Volume = () => {
         method: "DELETE",
       };
 
-      await fetchData(`${apiUrl}/volume/${id}`, options);
+      await fetchData(`${apiUrl}/volume/${volumeId}`, options);
 
       setSuccess("Volume deleted successfully");
       setTimeout(() => {
@@ -253,7 +256,7 @@ const Volume = () => {
               <>
                 <button
                   className="edit-manga"
-                  onClick={() => navigate(`/edit-volume/${id}`)}
+                  onClick={() => navigate(`/admin/volume/edit/${volumeId}`)}
                 >
                   Edit Volume
                 </button>
@@ -289,7 +292,7 @@ const Volume = () => {
 
       <CommentSection
         apiUrl={apiUrl}
-        entityId={id}
+        entityId={volumeId}
         entityType="volume"
         user={user}
       />

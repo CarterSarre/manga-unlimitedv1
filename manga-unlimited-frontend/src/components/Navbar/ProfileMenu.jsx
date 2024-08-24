@@ -13,7 +13,7 @@ export default function ProfileMenu({
         <>
           <ul>
             <li>
-              <Link to="/profile">Profile</Link>
+              <Link to="/user/profile">Profile</Link>
             </li>
             <li>
               <button onClick={handleCollectionClick}>Collection</button>

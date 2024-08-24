@@ -63,7 +63,7 @@ const EditManga = () => {
         body: JSON.stringify(formData),
       };
 
-      await fetchData(`${apiUrl}/manga/${id}`, options);
+      await fetchData(`${apiUrl}/manga/${mangaId}`, options);
 
       setError("");
       setSuccess("Manga updated successfully!");

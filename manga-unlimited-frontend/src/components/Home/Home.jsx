@@ -12,7 +12,6 @@ const Home = () => {
   useEffect(() => {
     const fetchFeaturedManga = async () => {
       try {
-        // Fetch featured manga
         const featuredManga = await fetchData(`${apiUrl}/featured`);
         setFeaturedManga(featuredManga);
       } catch (error) {
@@ -34,7 +33,7 @@ const Home = () => {
       <h2>Featured Manga</h2>
 
       {user && user.isAdmin && (
-        <Link to="/edit-featured-manga" className="edit-featured-manga">
+        <Link to="/admin/manga/featured/edit" className="edit-featured-manga">
           Edit
         </Link>
       )}

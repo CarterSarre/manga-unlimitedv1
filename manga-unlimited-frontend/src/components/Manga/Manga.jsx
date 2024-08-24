@@ -15,7 +15,7 @@ import CommentSection from "../CommentSection/CommentSection";
 
 const Manga = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
-  const { id } = useParams();
+  const { mangaId } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -33,14 +33,14 @@ const Manga = () => {
     const fetchMangaDetails = async () => {
       try {
         // Fetch manga details
-        const mangaDetails = await fetchData(`${apiUrl}/manga/${id}`);
+        const mangaDetails = await fetchData(`${apiUrl}/manga/${mangaId}`);
         setManga(mangaDetails);
         setRating(mangaDetails.rating);
 
         // Checks if manga is in collection
         if (user?.user_id) {
           const collectionStatus = await fetchData(
-            `${apiUrl}/collection/${user.user_id}/${id}`
+            `${apiUrl}/collection/${user.user_id}/${mangaId}`
           );
           setInCollection(collectionStatus.inCollection);
           setButtonText(
@@ -56,14 +56,14 @@ const Manga = () => {
     };
 
     fetchMangaDetails();
-  }, [id, user]);
+  }, [mangaId, user]);
 
   useEffect(() => {
     // Gets all manga volumes
     const fetchVolumes = async () => {
       const url = user?.user_id
-        ? `${apiUrl}/collection/manga/${id}/volume/${user.user_id}`
-        : `${apiUrl}/volume/manga/${id}`;
+        ? `${apiUrl}/collection/manga/${mangaId}/volume/${user.user_id}`
+        : `${apiUrl}/volume/manga/${mangaId}`;
 
       try {
         const volumes = await fetchData(url);
@@ -74,7 +74,7 @@ const Manga = () => {
     };
 
     fetchVolumes();
-  }, [id, user]);
+  }, [mangaId, user]);
 
   useEffect(() => {
     // Gets user manga rating
@@ -82,7 +82,7 @@ const Manga = () => {
       if (user?.user_id) {
         try {
           const userRating = await fetchData(
-            `${apiUrl}/manga/${id}/rating/${user.user_id}`
+            `${apiUrl}/manga/${mangaId}/rating/${user.user_id}`
           );
 
           setUserRating(Number(userRating.rating));
@@ -94,7 +94,7 @@ const Manga = () => {
     };
 
     fetchUserRating();
-  }, [id, user]);
+  }, [mangaId, user]);
 
   const handleCollect = async () => {
     if (!user) {
@@ -108,13 +108,13 @@ const Manga = () => {
       if (method === "DELETE") {
         await updateVolumesCollectionStatus(
           apiUrl,
-          id,
+          mangaId,
           user.user_id,
           setVolumeList
         );
       }
 
-      await updateMangaCollectionStatus(apiUrl, user.user_id, id, method);
+      await updateMangaCollectionStatus(apiUrl, user.user_id, mangaId, method);
 
       setInCollection(!inCollection);
       setButtonText(
@@ -128,7 +128,7 @@ const Manga = () => {
 
   const handleRatingChange = async (newValue) => {
     const method = newValue === null ? "DELETE" : "PUT";
-    const url = `${apiUrl}/manga/${id}/rating/${user.user_id}`;
+    const url = `${apiUrl}/manga/${mangaId}/rating/${user.user_id}`;
 
     try {
       await updateRating(url, method, newValue);
@@ -152,11 +152,11 @@ const Manga = () => {
         method: "DELETE",
       };
 
-      await fetchData(`${apiUrl}/manga/${id}`, options);
+      await fetchData(`${apiUrl}/manga/${mangaId}`, options);
 
       setSuccess("Manga deleted successfully");
       setTimeout(() => {
-        navigate(`/browse`);
+        navigate(`/manga/browse`);
       }, 2000);
     } catch (error) {
       console.error("Error deleting manga: ", error.message);
@@ -217,13 +217,15 @@ const Manga = () => {
               <>
                 <button
                   className="add-new-volume"
-                  onClick={() => navigate("/add-new-volume", { state: { id } })}
+                  onClick={() =>
+                    navigate("/admin/manga/new", { state: { mangaId } })
+                  }
                 >
                   Add New Volume
                 </button>
                 <button
                   className="edit-manga"
-                  onClick={() => navigate(`/edit-manga/${id}`)}
+                  onClick={() => navigate(`/admin/manga/edit/${mangaId}`)}
                 >
                   Edit Manga
                 </button>
@@ -256,7 +258,7 @@ const Manga = () => {
             <div
               key={volume.volume_id}
               className="volume-item"
-              onClick={() => handleVolumeClick(id, volume.volume_id)}
+              onClick={() => handleVolumeClick(mangaId, volume.volume_id)}
             >
               <img
                 src={volume.cover_image}
@@ -276,7 +278,7 @@ const Manga = () => {
       </div>
       <CommentSection
         apiUrl={apiUrl}
-        entityId={id}
+        entityId={mangaId}
         entityType="manga"
         user={user}
       />

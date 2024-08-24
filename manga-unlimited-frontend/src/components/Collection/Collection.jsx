@@ -134,7 +134,10 @@ const Collection = () => {
       filters.genre === "" ? (
         <div className="no-manga-message">
           <p>No manga in your collection yet.</p>
-          <button onClick={() => navigate("/browse")} className="browse-button">
+          <button
+            onClick={() => navigate("/manga/browse")}
+            className="browse-button"
+          >
             Browse Manga
           </button>
         </div>

@@ -17,6 +17,25 @@ const getAllFeaturedManga = async (req, res) => {
   }
 };
 
+const updateFeaturedManga = async (req, res) => {
+  try {
+    const { featuredManga } = req.body;
+
+    for (let i = 0; i < featuredManga.length; i++) {
+      await FeaturedManga.update(
+        { manga_id: featuredManga[i] },
+        { where: { order: i + 1 } }
+      );
+    }
+
+    res.status(200).json({ message: "Featured manga updated successfully" });
+  } catch (error) {
+    console.error("Error updating featured manga:", error);
+    res.status(500).json({ error: "Internal Server Error" });
+  }
+};
+
 module.exports = {
   getAllFeaturedManga,
+  updateFeaturedManga,
 };

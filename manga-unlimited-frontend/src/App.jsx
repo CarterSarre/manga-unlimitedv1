@@ -32,15 +32,14 @@ const App = () => {
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/home" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
-        <Route path="/browse" element={<Browse />} />
-        <Route path="/forum" element={<Forum />} />
+        <Route path="/manga/browse" element={<Browse />} />
+        <Route path="/forums" element={<Forum />} />
         <Route
-          path="/create-forum-post"
+          path="/forums/new-post"
           element={
             <PrivateRoute>
               <CreateForumPost />
@@ -48,16 +47,16 @@ const App = () => {
           }
         />
         <Route
-          path="/edit-forum-post/:id"
+          path="/forums/edit/:id"
           element={
             <PrivateRoute>
               <EditForumPost />
             </PrivateRoute>
           }
         />
-        <Route path="/forum-post/:id" element={<ForumPost />} />
+        <Route path="/forums/:id" element={<ForumPost />} />
         <Route
-          path="/collection"
+          path="/user/collection"
           element={
             <PrivateRoute>
               <Collection />
@@ -65,7 +64,7 @@ const App = () => {
           }
         />
         <Route
-          path="/edit-manga/:id"
+          path="/admin/manga/edit/:id"
           element={
             <AdminRoute>
               <EditManga />
@@ -73,17 +72,17 @@ const App = () => {
           }
         />
         <Route
-          path="/edit-volume/:id"
+          path="/admin/volume/edit/:id"
           element={
             <AdminRoute>
               <EditVolume />
             </AdminRoute>
           }
         />
-        <Route path="/manga/:id" element={<Manga />} />
-        <Route path="/manga/:id/volume/:id" element={<Volume />} />
+        <Route path="/manga/:mangaId" element={<Manga />} />
+        <Route path="/manga/:mangaId/volume/:volumeId" element={<Volume />} />
         <Route
-          path="/profile"
+          path="/user/profile"
           element={
             <PrivateRoute>
               <Profile />
@@ -91,7 +90,7 @@ const App = () => {
           }
         />
         <Route
-          path="/edit-featured-manga"
+          path="/admin/manga/featured/edit"
           element={
             <AdminRoute>
               <EditFeaturedManga />
@@ -99,15 +98,7 @@ const App = () => {
           }
         />
         <Route
-          path="/profile"
-          element={
-            <PrivateRoute>
-              <Profile />
-            </PrivateRoute>
-          }
-        />
-        <Route
-          path="/add-new-manga"
+          path="/admin/manga/new"
           element={
             <AdminRoute>
               <AddNewManga />
@@ -115,7 +106,7 @@ const App = () => {
           }
         />
         <Route
-          path="/add-new-volume"
+          path="/admin/volume/new"
           element={
             <AdminRoute>
               <AddNewVolume />

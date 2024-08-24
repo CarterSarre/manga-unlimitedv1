@@ -33,7 +33,7 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem("isAdmin", isAdmin.toString());
 
     setUser({ token, username, user_id: userId, isAdmin });
-    navigate("/home");
+    navigate("/");
   };
 
   const logout = () => {
@@ -42,7 +42,7 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem("username");
     localStorage.removeItem("isAdmin");
     setUser(null);
-    navigate("/home");
+    navigate("/");
   };
 
   if (loading) {

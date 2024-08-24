@@ -9,13 +9,13 @@ export default function BurgerMenu({ isLoggedIn, handleCollectionClick }) {
         <>
           <ul>
             <li>
-              <Link to="/home">Manga Unlimited</Link>
+              <Link to="/">Manga Unlimited</Link>
             </li>
             <li>
-              <Link to="/browse">Browse</Link>
+              <Link to="/manga/browse">Browse</Link>
             </li>
             <li>
-              <Link to="/forum">Forum</Link>
+              <Link to="/forums">Forum</Link>
             </li>
             <li>
               <button onClick={handleCollectionClick}>Collection</button>
@@ -26,13 +26,13 @@ export default function BurgerMenu({ isLoggedIn, handleCollectionClick }) {
         <>
           <ul>
             <li>
-              <Link to="/home">Manga Unlimited</Link>
+              <Link to="/">Manga Unlimited</Link>
             </li>
             <li>
-              <Link to="/browse">Browse</Link>
+              <Link to="/manga/browse">Browse</Link>
             </li>
             <li>
-              <Link to="/forum">Forum</Link>
+              <Link to="/forums">Forum</Link>
             </li>
           </ul>
         </>

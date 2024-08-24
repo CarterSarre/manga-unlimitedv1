@@ -39,7 +39,7 @@ const CreateForumPost = () => {
       setSuccess("Forum post created successfully!");
 
       setTimeout(() => {
-        navigate(`/forum-post/${post.post.post_id}`);
+        navigate(`/forums/${post.post.post_id}`);
       }, 2000);
     } catch (error) {
       console.error("Error:", error);

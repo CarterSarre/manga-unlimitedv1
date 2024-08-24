@@ -40,7 +40,7 @@ const ForumPost = () => {
       await fetchData(`${apiUrl}/forum-post/${id}`, options);
       setSuccess("Forum post deleted successfully");
       setTimeout(() => {
-        navigate(`/forum`);
+        navigate(`/forums`);
       }, 2000);
     } catch (error) {
       console.error("Error deleting forum post: ", error.message);
@@ -83,7 +83,7 @@ const ForumPost = () => {
                 className="pencil-icon"
                 onClick={(e) => {
                   e.stopPropagation();
-                  navigate(`/edit-forum-post/${post.post_id}`);
+                  navigate(`/forums/edit/${post.post_id}`);
                 }}
               />
               <FaTrash

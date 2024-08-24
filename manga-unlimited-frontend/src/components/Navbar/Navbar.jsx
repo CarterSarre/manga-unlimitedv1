@@ -95,7 +95,7 @@ export default function Navbar() {
 
   const handleCollectionClick = () => {
     if (user && user.user_id) {
-      navigate("/collection");
+      navigate("/user/collection");
     }
   };
 
@@ -131,16 +131,16 @@ export default function Navbar() {
             />
           )}
         </div>
-        <div className={`links`}>
+        <div className="links">
           <ul>
             <li>
-              <Link to="/home">Manga Unlimited</Link>
+              <Link to="/">Manga Unlimited</Link>
             </li>
             <li>
-              <Link to="/browse">Browse</Link>
+              <Link to="/manga/browse">Browse</Link>
             </li>
             <li>
-              <Link to="/forum">Forum</Link>
+              <Link to="/forums">Forum</Link>
             </li>
             {isLoggedIn && (
               <li>
@@ -215,7 +215,7 @@ export default function Navbar() {
               </button>
               {profileDropdown && (
                 <div className="profile-dropdown">
-                  <Link to="/profile">Profile</Link>
+                  <Link to="/user/profile">Profile</Link>
                   <button onClick={handleCollectionClick}>Collection</button>
                   <button onClick={logout}>Logout</button>
                 </div>

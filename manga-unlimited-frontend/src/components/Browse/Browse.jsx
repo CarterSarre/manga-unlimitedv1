@@ -92,7 +92,7 @@ const Browse = () => {
       <div className="browse-wrapper-header">
         <h1>Browse Manga</h1>
         {user && user.isAdmin && (
-          <Link to="/add-new-manga" className="add-new-manga">
+          <Link to="/admin/manga/new" className="add-new-manga">
             Add New Manga
           </Link>
         )}
