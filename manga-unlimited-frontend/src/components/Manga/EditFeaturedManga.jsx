@@ -30,7 +30,7 @@ const EditFeaturedManga = () => {
         setLoading(false);
       } catch (error) {
         console.error("Failed to fetch manga data:", error);
-        setError("Failed to load manga data.");
+        setError(error.message || "Failed to load manga data.");
       }
     };
 

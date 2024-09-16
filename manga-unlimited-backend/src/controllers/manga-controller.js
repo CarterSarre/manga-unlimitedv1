@@ -3,18 +3,18 @@ const Manga = require("../models/manga-model");
 const Volume = require("../models/volume-model");
 const { validateCoverImageUrl } = require("../utils/validator");
 
-// Fetch all manga records from the database
 const getAllManga = async (req, res) => {
   try {
     const manga = await Manga.findAll();
     res.status(200).json(manga);
   } catch (error) {
     console.error("Error fetching manga:", error);
-    res.status(500).json({ error: "Internal Server Error" });
+    res
+      .status(500)
+      .json({ error: "An error has occurred when fetching all manga." });
   }
 };
 
-// Fetch a manga record by its ID
 const getMangaById = async (req, res) => {
   const { id } = req.params;
 
@@ -28,17 +28,17 @@ const getMangaById = async (req, res) => {
     }
   } catch (error) {
     console.error("Error fetching manga by ID: ", error);
-    res.status(500).json({ error: "Internal Server Error" });
+    res
+      .status(500)
+      .json({ error: "An error has occurred when fetching for manga by id." });
   }
 };
 
-// Create a new manga record
 const createManga = async (req, res) => {
   try {
     const { title, author, genre, synopsis, publishDate, coverImage } =
       req.body;
 
-    // Check if required fields are provided
     if (
       !title ||
       !author ||
@@ -58,7 +58,6 @@ const createManga = async (req, res) => {
       });
     }
 
-    // Create new manga record
     const manga = await Manga.create({
       title,
       author,
@@ -71,11 +70,12 @@ const createManga = async (req, res) => {
     res.status(201).json({ message: "Manga created successfully!", manga });
   } catch (error) {
     console.error("Error creating manga: ", error);
-    res.status(500).json({ error: "Failed to create manga" });
+    res
+      .status(500)
+      .json({ error: "An error has occurred when creating a manga" });
   }
 };
 
-// Update an existing manga record
 const updateManga = async (req, res) => {
   const { id } = req.params;
   const { title, author, genre, synopsis, publish_Date, cover_image } =
@@ -85,7 +85,6 @@ const updateManga = async (req, res) => {
     const manga = await Manga.findByPk(id);
 
     if (manga) {
-      // Update manga details
       manga.title = title || manga.title;
       manga.author = author || manga.author;
       manga.genre = genre || manga.genre;
@@ -100,11 +99,12 @@ const updateManga = async (req, res) => {
     }
   } catch (error) {
     console.error("Error updating manga:", error);
-    res.status(500).json({ error: "Failed to update manga" });
+    res
+      .status(500)
+      .json({ error: "An error has occurred when updating manga." });
   }
 };
 
-// Delete a manga record
 const deleteManga = async (req, res) => {
   const { id } = req.params;
 
@@ -126,11 +126,12 @@ const deleteManga = async (req, res) => {
     }
   } catch (error) {
     console.error("Error deleting manga: ", error);
-    res.status(500).json({ error: "Failed to delete manga" });
+    res
+      .status(500)
+      .json({ error: "An error has occurred when deleting manga." });
   }
 };
 
-// Fetch manga records with filters and sorting options
 const getFilteredManga = async (req, res) => {
   const { genre, title, sortBy, page = 1, limit = 8 } = req.query;
 
@@ -139,7 +140,6 @@ const getFilteredManga = async (req, res) => {
     if (genre) filters.genre = { [Sequelize.Op.like]: `%${genre}%` };
     if (title) filters.title = { [Sequelize.Op.like]: `${title}%` };
 
-    // Define sort options based on the sortBy query parameter
     let sortOptions;
     switch (sortBy) {
       case "title-asc":
@@ -182,11 +182,14 @@ const getFilteredManga = async (req, res) => {
     });
   } catch (error) {
     console.error("Error fetching manga:", error);
-    res.status(500).json({ error: "Failed to fetch manga" });
+    res
+      .status(500)
+      .json({
+        error: "An error has occurred when fetching manga using filters.",
+      });
   }
 };
 
-// Search manga records by title with a limit of 5 results
 const searchManga = async (req, res) => {
   try {
     const query = req.query.title.toLowerCase();
@@ -200,8 +203,10 @@ const searchManga = async (req, res) => {
     });
     res.json(results);
   } catch (error) {
-    console.error(error);
-    res.status(500).send("Server Error");
+    console.error("Error searching for manga: ", error);
+    res
+      .status(500)
+      .json({ error: "An error has occured when searching for manga." });
   }
 };
 

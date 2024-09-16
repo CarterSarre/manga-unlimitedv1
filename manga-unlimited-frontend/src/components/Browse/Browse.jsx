@@ -4,6 +4,7 @@ import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
 import { formatDate } from "../../utils/formatDate";
 import { useAuth } from "../../authContext";
 import "./Browse.css";
+import { fetchData } from "../../utils/apiUtils";
 
 const Browse = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -24,18 +25,12 @@ const Browse = () => {
   const fetchManga = async () => {
     try {
       const query = new URLSearchParams(filters).toString();
-      const response = await fetch(`${apiUrl}/browse?${query}`);
-      if (response.ok) {
-        const data = await response.json();
-        setMangaList(data.manga);
-        setTotalPages(data.totalPages);
-      } else {
-        const errorData = await response.json();
-        setError(errorData.error);
-      }
+      const mangaData = await fetchData(`${apiUrl}/browse?${query}`);
+      setMangaList(mangaData.manga);
+      setTotalPages(mangaData.totalPages);
     } catch (error) {
       console.error("Error fetching manga:", error);
-      setError("Failed to fetch manga.");
+      setError(error.message || "Failed to fetch manga.");
     }
   };
 

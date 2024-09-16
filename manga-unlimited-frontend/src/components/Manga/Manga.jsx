@@ -50,8 +50,8 @@ const Manga = () => {
           );
         }
       } catch (error) {
-        console.error("Error fetching data:", error);
-        setError(error.message || "Failed to fetch data.");
+        console.error("Error fetching manga details:", error);
+        setError(error.message || "Failed to fetch manga details.");
       }
     };
 
@@ -70,6 +70,7 @@ const Manga = () => {
         setVolumeList(volumes);
       } catch (error) {
         console.error("Error fetching volumes:", error);
+        setError(error.message || "Failed to fetch volumes.");
       }
     };
 
@@ -218,7 +219,7 @@ const Manga = () => {
                 <button
                   className="add-new-volume"
                   onClick={() =>
-                    navigate("/admin/manga/new", { state: { mangaId } })
+                    navigate("/admin/volume/new", { state: { mangaId } })
                   }
                 >
                   Add New Volume

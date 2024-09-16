@@ -171,57 +171,57 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
                   {comment.User.isAdmin && (
                     <span className="admin-label"> (Admin) </span>
                   )}
-                  :{" "}
-                  {editingCommentId === comment.comment_id ? (
-                    <>
-                      <textarea
-                        type="text"
-                        value={editedComment}
-                        onChange={(e) => {
-                          if (e.target.value.length <= 255) {
-                            setEditedComment(e.target.value);
-                            setError("");
-                          }
-                        }}
-                        rows="4"
-                        className="comment-input"
-                        maxLength={255}
-                      />
-                      {error && <p className="error">{error}</p>}
-                    </>
-                  ) : (
-                    <strong>{comment.comment}</strong>
-                  )}
+                  {" • "}
+                  <span className="comment-date">
+                    {formatDistanceToNow(new Date(comment.date_posted), {
+                      addSuffix: true,
+                    })}
+                  </span>
                 </strong>
-                <span className="comment-date">
-                  {formatDistanceToNow(new Date(comment.date_posted), {
-                    addSuffix: true,
-                  })}
-                </span>
-              </div>
-              {user?.isAdmin || user?.user_id === comment.user_id ? (
-                <div className="comment-actions" ref={deleteRef}>
-                  {editingCommentId === comment.comment_id ? (
-                    <>
-                      <button onClick={() => handleSaveClick(comment)}>
-                        Save
-                      </button>
-                      <button onClick={() => handleCancelEditClick(comment)}>
-                        Cancel
-                      </button>
-                    </>
-                  ) : (
-                    <FaPencilAlt
+                {user?.isAdmin || user?.user_id === comment.user_id ? (
+                  <div className="comment-actions" ref={deleteRef}>
+                    {editingCommentId === comment.comment_id ? (
+                      <>
+                        <button onClick={() => handleSaveClick(comment)}>
+                          Save
+                        </button>
+                        <button onClick={() => handleCancelEditClick(comment)}>
+                          Cancel
+                        </button>
+                      </>
+                    ) : (
+                      <FaPencilAlt
+                        className="trash-icon"
+                        onClick={() => handleEditClick(comment)}
+                      />
+                    )}
+                    <FaTrash
+                      onClick={() => handleOpenModal(comment.comment_id)}
                       className="trash-icon"
-                      onClick={() => handleEditClick(comment)}
                     />
-                  )}
-                  <FaTrash
-                    onClick={() => handleOpenModal(comment.comment_id)}
-                    className="trash-icon"
+                  </div>
+                ) : null}
+              </div>
+              {editingCommentId === comment.comment_id ? (
+                <>
+                  <textarea
+                    type="text"
+                    value={editedComment}
+                    onChange={(e) => {
+                      if (e.target.value.length <= 255) {
+                        setEditedComment(e.target.value);
+                        setError("");
+                      }
+                    }}
+                    rows="4"
+                    className="comment-input"
+                    maxLength={255}
                   />
-                </div>
-              ) : null}
+                  {error && <p className="error">{error}</p>}
+                </>
+              ) : (
+                <p>{comment.comment}</p>
+              )}
             </div>
           ))}
         </div>

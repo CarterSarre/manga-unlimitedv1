@@ -1,9 +1,149 @@
-import React from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { fetchData } from "../../utils/apiUtils";
+import { useAuth } from "../../authContext";
+import { Link } from "react-router-dom";
 
 const Profile = () => {
+  const apiUrl = import.meta.env.VITE_API_KEY;
+  const [userStats, setUserStats] = useState(null);
+  const { user, updateUser } = useAuth();
+  const [username, setUsername] = useState(user.username);
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [passwordConfirm, setPasswordConfirm] = useState("");
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null);
+
+  useEffect(() => {
+    const fetchUserStats = async () => {
+      try {
+        const userStats = await fetchData(`${apiUrl}/stats/${user.user_id}`);
+        setUserStats(userStats);
+      } catch (error) {
+        console.error("Error fetching user stats:", error);
+      }
+    };
+
+    fetchUserStats();
+  }, [user.user_id]);
+
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+
+    const options = {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+      body: JSON.stringify({
+        username,
+        current_password: currentPassword,
+        new_password: newPassword,
+        password_confirm: passwordConfirm,
+      }),
+    };
+
+    try {
+      await fetchData(`${apiUrl}/update-user-details`, options);
+      updateUser({ ...user, username });
+      setSuccess("User details updated successfully");
+      setError(null);
+    } catch (error) {
+      console.error("Error updating collection:", error);
+      setError(error.message || "Failed to update collection.");
+    }
+  };
+
+  const handleToggleChangePassword = () => {
+    if (isChangingPassword) {
+      setCurrentPassword("");
+      setNewPassword("");
+      setPasswordConfirm("");
+    }
+
+    setIsChangingPassword(!isChangingPassword);
+  };
+
+  if (!userStats) return <p>Loading...</p>;
+
   return (
-    <div>
-      <h1>Profile</h1>
+    <div className="profile-wrapper">
+      <div className="profile-details">
+        <h2 className="">Profile</h2>
+        {user?.isAdmin && <h3 className="admin-badge">Admin</h3>}
+
+        <form className="profile-form" onSubmit={handleFormSubmit}>
+          <label>Email:</label>
+          <input type="email" value={user.email} readOnly />
+
+          <div>
+            <label>Username:</label>
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+            />
+          </div>
+
+          <button type="button" onClick={handleToggleChangePassword}>
+            Change Password
+          </button>
+
+          {isChangingPassword && (
+            <>
+              <div>
+                <label>Current Password:</label>
+                <input
+                  type="password"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                />
+              </div>
+              <div>
+                <label>New Password:</label>
+                <input
+                  type="password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                />
+              </div>
+              <div>
+                <label>Confirm New Password:</label>
+                <input
+                  type="password"
+                  value={passwordConfirm}
+                  onChange={(e) => setPasswordConfirm(e.target.value)}
+                />
+              </div>
+            </>
+          )}
+
+          {error && <p className="error">{error}</p>}
+          {success && <p className="success">{success}</p>}
+
+          <button type="submit" className="update-button">
+            Update Profile
+          </button>
+        </form>
+      </div>
+
+      <div className="profile-stats">
+        <h3>Profile Stats:</h3>
+        <p>Total Manga Collected: {userStats.mangaCount}</p>
+        <p>Total Volumes Collected: {userStats.volumeCount}</p>
+        {user?.isAdmin && (
+          <div className="admin-tools">
+            <h3>Admin Tools</h3>
+            <Link to={"/admin/manga/featured/edit"}>
+              Edit Weekly Featured Manga
+            </Link>
+            <Link to={"/admin/manga/new"}>Add Manga</Link>
+            <Link to={"/admin/volume/new"}>Add Volume</Link>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

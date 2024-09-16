@@ -1,4 +1,3 @@
-// src/context/authContext.jsx
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -13,26 +12,39 @@ export const AuthProvider = ({ children }) => {
     const token = localStorage.getItem("token");
     const storedUsername = localStorage.getItem("username");
     const storedUserId = localStorage.getItem("user_id");
+    const storedEmail = localStorage.getItem("email");
     const storedIsAdmin = localStorage.getItem("isAdmin");
 
-    if (token && storedUsername && storedUserId && storedIsAdmin !== null) {
+    if (
+      token &&
+      storedUsername &&
+      storedUserId &&
+      storedEmail &&
+      storedIsAdmin !== null
+    ) {
       setUser({
         token: token,
         username: storedUsername,
         user_id: storedUserId,
+        email: storedEmail,
         isAdmin: storedIsAdmin === "true",
       });
     }
     setLoading(false);
   }, []);
 
-  const login = (token, userId, username, isAdmin) => {
+  const updateUser = (newUser) => {
+    setUser(newUser);
+  };
+
+  const login = (token, userId, username, email, isAdmin) => {
     localStorage.setItem("token", token);
     localStorage.setItem("user_id", userId);
     localStorage.setItem("username", username);
+    localStorage.setItem("email", email);
     localStorage.setItem("isAdmin", isAdmin.toString());
 
-    setUser({ token, username, user_id: userId, isAdmin });
+    setUser({ token, username, user_id: userId, email, isAdmin });
     navigate("/");
   };
 
@@ -40,6 +52,7 @@ export const AuthProvider = ({ children }) => {
     localStorage.removeItem("token");
     localStorage.removeItem("user_id");
     localStorage.removeItem("username");
+    localStorage.removeItem("email");
     localStorage.removeItem("isAdmin");
     setUser(null);
     navigate("/");
@@ -50,7 +63,7 @@ export const AuthProvider = ({ children }) => {
   }
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, login, logout, updateUser }}>
       {children}
     </AuthContext.Provider>
   );

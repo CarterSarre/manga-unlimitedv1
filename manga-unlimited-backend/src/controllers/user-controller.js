@@ -1,4 +1,8 @@
+const Sequelize = require("sequelize");
 const User = require("../models/user-model");
+const Manga = require("../models/manga-model");
+const MangaCollection = require("../models/manga-collection-model");
+const VolumeCollection = require("../models/volumecollection-model");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
@@ -143,6 +147,7 @@ const login = async (req, res) => {
       token,
       user_id: user.user_id,
       username: user.username,
+      email: user.email,
       isAdmin: user.isAdmin,
     });
   } catch (error) {
@@ -295,9 +300,100 @@ const resetPassword = async (req, res) => {
   }
 };
 
+const updateUserDetails = async (req, res) => {
+  const { user_id } = req.user;
+  const { username, current_password, new_password, password_confirm } =
+    req.body;
+
+  try {
+    const user = await User.findOne({ where: { user_id } });
+
+    if (!user) {
+      return res.status(404).json({ error: "User not found." });
+    }
+
+    if (username && username !== user.username) {
+      const usernameExists = await User.findOne({ where: { username } });
+      if (usernameExists) {
+        return res.status(400).json({ error: "Username is already taken." });
+      }
+      user.username = username;
+    }
+
+    if (current_password || new_password || password_confirm) {
+      if (!current_password || !new_password || !password_confirm) {
+        return res.status(400).json({
+          error:
+            "Please provide current password, new password, and password confirmation.",
+        });
+      }
+
+      const isPasswordValid = await bcrypt.compare(
+        current_password,
+        user.password
+      );
+      if (!isPasswordValid) {
+        return res
+          .status(401)
+          .json({ error: "Current password is incorrect." });
+      }
+
+      if (new_password !== password_confirm) {
+        return res
+          .status(400)
+          .json({ error: "New password and confirmation do not match." });
+      }
+
+      const isSameAsCurrent = await bcrypt.compare(new_password, user.password);
+      if (isSameAsCurrent) {
+        return res.status(400).json({
+          error: "New password cannot be the same as the current password.",
+        });
+      }
+
+      const hashedPassword = await bcrypt.hash(new_password, 10);
+      user.password = hashedPassword;
+    }
+
+    await user.save();
+
+    res.status(200).json({ success: "User details updated successfully." });
+  } catch (error) {
+    console.error("Error updating user details:", error.message);
+    res.status(500).json({
+      error: "An internal server error occurred. Please try again.",
+    });
+  }
+};
+
+const getUserStats = async (req, res) => {
+  const { id } = req.params;
+
+  try {
+    const mangaCount = await MangaCollection.count({
+      where: {
+        user_id: id,
+      },
+    });
+
+    const volumeCount = await VolumeCollection.count({
+      where: {
+        user_id: id,
+      },
+    });
+
+    res.status(200).json({ mangaCount, volumeCount });
+  } catch (error) {
+    console.error("Error fetching user stats:", error);
+    res.status(500).json({ message: "Error fetching user stats" });
+  }
+};
+
 module.exports = {
   register,
   login,
   forgotPassword,
   resetPassword,
+  updateUserDetails,
+  getUserStats,
 };

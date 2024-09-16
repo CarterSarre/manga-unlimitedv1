@@ -13,7 +13,9 @@ const getAllFeaturedManga = async (req, res) => {
     res.status(200).json(featuredManga);
   } catch (error) {
     console.error("Error fetching manga:", error);
-    res.status(500).json({ error: "Internal Server Error" });
+    res
+      .status(500)
+      .json({ error: "An Error has occurred while fetching manga." });
   }
 };
 
@@ -31,7 +33,11 @@ const updateFeaturedManga = async (req, res) => {
     res.status(200).json({ message: "Featured manga updated successfully" });
   } catch (error) {
     console.error("Error updating featured manga:", error);
-    res.status(500).json({ error: "Internal Server Error" });
+    res
+      .status(500)
+      .json({
+        error: "An Error has occurred while updating the featured manga.",
+      });
   }
 };
 

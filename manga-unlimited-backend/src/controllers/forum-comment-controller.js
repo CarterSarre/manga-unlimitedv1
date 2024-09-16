@@ -13,8 +13,10 @@ const getPostComments = async (req, res) => {
 
     res.status(200).json(comments);
   } catch (error) {
-    console.error("Error fetching manga comments:", error);
-    res.status(500).json({ error: "Failed to fetch manga comments" });
+    console.error("Error fetching forum post comments:", error);
+    res.status(500).json({
+      error: "An error has occurred while fetching forum post comments.",
+    });
   }
 };
 
@@ -35,7 +37,10 @@ const postPostComment = async (req, res) => {
 
     res.status(201).json(newComment);
   } catch (error) {
-    res.status(500).json({ error: "Failed to post comment" });
+    console.error("Error when posting forum comment :", error);
+    res
+      .status(500)
+      .json({ error: "An error has occurred while posting forum comment." });
   }
 };
 
@@ -60,7 +65,10 @@ const updatePostComment = async (req, res) => {
       res.status(404).json({ error: "Comment not found" });
     }
   } catch (error) {
-    res.status(500).json({ error: "Failed to update comment" });
+    console.error("Error when updating forum comment :", error);
+    res.status(500).json({
+      error: "An error has occurred while updating forum post comment.",
+    });
   }
 };
 
@@ -78,7 +86,12 @@ const deletePostComment = async (req, res) => {
       res.status(404).json({ error: "Comment not found" });
     }
   } catch (error) {
-    res.status(500).json({ error: "Failed to delete comment" });
+    console.error("Error when deleting forum comment :", error);
+    res
+      .status(500)
+      .json({
+        error: "An error has occurred while deleting forum post comment.",
+      });
   }
 };
 

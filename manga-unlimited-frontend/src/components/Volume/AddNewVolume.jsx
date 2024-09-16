@@ -30,6 +30,7 @@ const AddNewVolume = () => {
         setMangaList(manga);
       } catch (error) {
         console.error("Failed to fetch manga list:", error);
+        setError(error.message || "Failed to fetch manga list.");
       }
     };
 
@@ -37,10 +38,10 @@ const AddNewVolume = () => {
   }, []);
 
   useEffect(() => {
-    if (location.state && location.state.id) {
+    if (location.state && location.state.mangaId) {
       setFormData({
         ...formData,
-        mangaId: location.state.id,
+        mangaId: location.state.mangaId,
         title: "",
         author: "",
         genre: "",
@@ -93,7 +94,7 @@ const AddNewVolume = () => {
       });
     } catch (error) {
       console.error("An error occurred while adding the volume:", error);
-      setError("Failed to add volume.");
+      setError(error.message || "Failed to add volume.");
     }
   };
 
@@ -187,7 +188,7 @@ const AddNewVolume = () => {
           <button
             type="button"
             className="back-to-manga"
-            onClick={() => navigate(`/manga/${location.state.id}`)}
+            onClick={() => navigate(`/manga/${location.state.mangaId}`)}
           >
             Back to Manga Page
           </button>

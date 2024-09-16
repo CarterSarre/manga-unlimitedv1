@@ -3,7 +3,7 @@
 body {
   margin: 0;
   padding: 70px 11vw;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Roboto', sans-serif !important;
   background-color: #0b0c0d;
   color: #FFFFFF;
   line-height: 1.6;

@@ -82,7 +82,7 @@ const EditManga = () => {
       });
     } catch (error) {
       console.error("Error:", error);
-      setError("An error occurred while adding the manga.");
+      setError(error.message || "An error occurred while adding the manga.");
     }
   };
 

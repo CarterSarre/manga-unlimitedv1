@@ -14,7 +14,9 @@ const getMangaComments = async (req, res) => {
     res.status(200).json(comments);
   } catch (error) {
     console.error("Error fetching manga comments:", error);
-    res.status(500).json({ error: "Failed to fetch manga comments" });
+    res.status(500).json({
+      error: "An error has occurred while getting all manga comments.",
+    });
   }
 };
 
@@ -35,7 +37,10 @@ const postMangaComment = async (req, res) => {
 
     res.status(201).json(newComment);
   } catch (error) {
-    res.status(500).json({ error: "Failed to post comment" });
+    console.error("Error creating manga comment:", error);
+    res
+      .status(500)
+      .json({ error: "An error has occurred while creating manga comment." });
   }
 };
 
@@ -60,7 +65,10 @@ const updateMangaComment = async (req, res) => {
       res.status(404).json({ error: "Comment not found" });
     }
   } catch (error) {
-    res.status(500).json({ error: "Failed to update comment" });
+    console.error("Error updating manga comment:", error);
+    res
+      .status(500)
+      .json({ error: "An error has occurred while updating manga comment." });
   }
 };
 
@@ -78,7 +86,10 @@ const deleteMangaComment = async (req, res) => {
       res.status(404).json({ error: "Comment not found" });
     }
   } catch (error) {
-    res.status(500).json({ error: "Failed to delete comment" });
+    console.error("Error deleting manga comment:", error);
+    res
+      .status(500)
+      .json({ error: "An error has occurred while deleting manga." });
   }
 };
 

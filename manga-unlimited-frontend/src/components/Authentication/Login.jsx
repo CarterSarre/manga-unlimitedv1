@@ -49,7 +49,13 @@ const Login = () => {
 
       setSuccess("Login successful! Redirecting...");
       setTimeout(() => {
-        login(user.token, user.user_id, user.username, user.isAdmin);
+        login(
+          user.token,
+          user.user_id,
+          user.username,
+          user.email,
+          user.isAdmin
+        );
       }, 1000);
     } catch (error) {
       console.error("Error logging in:", error);

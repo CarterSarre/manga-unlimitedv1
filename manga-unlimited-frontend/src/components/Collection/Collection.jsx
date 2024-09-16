@@ -3,6 +3,7 @@ import { formatDate } from "../../utils/formatDate";
 import { useAuth } from "../../authContext";
 import { useNavigate } from "react-router-dom";
 import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
+import { fetchData } from "../../utils/apiUtils";
 
 const Collection = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -23,20 +24,14 @@ const Collection = () => {
   const fetchCollection = async () => {
     try {
       const query = new URLSearchParams(filters).toString();
-      const response = await fetch(
+      const collectionData = await fetchData(
         `${apiUrl}/collection/${user.user_id}?${query}`
       );
-      if (response.ok) {
-        const data = await response.json();
-        setMangaCollection(data.manga);
-        setTotalPages(data.totalPages);
-      } else {
-        const errorData = await response.json();
-        setError(errorData.error);
-      }
+      setMangaCollection(collectionData.manga);
+      setTotalPages(collectionData.totalPages);
     } catch (error) {
       console.error("Error fetching collection:", error);
-      setError("Error fetching collection");
+      setError(error.message || "Error fetching collection");
     }
   };
 

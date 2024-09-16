@@ -23,7 +23,9 @@ const getAllForumPosts = async (req, res) => {
     });
   } catch (error) {
     console.error("Error fetching forum posts:", error);
-    res.status(500).json({ error: "Internal Server Error" });
+    res
+      .status(500)
+      .json({ error: "An error has occurred while fetching all forum posts." });
   }
 };
 
@@ -45,7 +47,9 @@ const getForumPostById = async (req, res) => {
     }
   } catch (error) {
     console.error("Error fetching forum post by ID: ", error);
-    res.status(500).json({ error: "Internal Server Error" });
+    res
+      .status(500)
+      .json({ error: "An error has occurred when fetching forum post by id." });
   }
 };
 
@@ -68,7 +72,9 @@ const createForumPost = async (req, res) => {
     res.status(201).json({ message: "Forum post created successfully", post });
   } catch (error) {
     console.error("Error creating forum post: ", error);
-    res.status(500).json({ error: "Failed to create forum post" });
+    res
+      .status(500)
+      .json({ error: "An error has occurred while creating the forum post." });
   }
 };
 
@@ -90,7 +96,9 @@ const updateForumPost = async (req, res) => {
     }
   } catch (error) {
     console.error("Error updating forum post: ", error);
-    res.status(500).json({ error: "Failed to update forum post" });
+    res
+      .status(500)
+      .json({ error: "An error has occurred while updating the forum post." });
   }
 };
 
@@ -109,7 +117,9 @@ const deleteForumPost = async (req, res) => {
     }
   } catch (error) {
     console.error("Error deleting forum post: ", error);
-    res.status(500).json({ error: "Failed to delete forum post" });
+    res
+      .status(500)
+      .json({ error: "An error has occured while deleting the forum post." });
   }
 };
 

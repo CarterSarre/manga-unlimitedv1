@@ -35,7 +35,7 @@ const EditVolume = () => {
         });
       } catch (error) {
         console.error("Failed to fetch volume data:", error);
-        setError("Failed to load volume data.");
+        setError(error.message || "Failed to load volume data.");
       }
     };
 
@@ -74,7 +74,7 @@ const EditVolume = () => {
       }, 2000);
     } catch (error) {
       console.error("Error:", error);
-      setError("An error occurred while adding the manga.");
+      setError(error.message || "An error occurred while adding the manga.");
     }
   };
 

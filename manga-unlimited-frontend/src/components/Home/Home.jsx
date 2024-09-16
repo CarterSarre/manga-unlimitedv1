@@ -21,6 +21,7 @@ const Home = () => {
     };
 
     fetchFeaturedManga();
+    console.log(user);
   }, []);
 
   const handleMangaClick = (manga_id) => {

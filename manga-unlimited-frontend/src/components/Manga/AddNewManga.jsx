@@ -49,18 +49,9 @@ const AddNewManga = () => {
       setTimeout(() => {
         navigate(`/manga/${manga.manga.manga_id}`);
       }, 2000);
-
-      setFormData({
-        title: "",
-        author: "",
-        genre: "",
-        synopsis: "",
-        publishDate: "",
-        coverImage: "",
-      });
     } catch (error) {
       console.error("Error:", error);
-      setError("An error occurred while adding the manga.");
+      setError(error.message || "An error occurred while adding the manga.");
     }
   };
 

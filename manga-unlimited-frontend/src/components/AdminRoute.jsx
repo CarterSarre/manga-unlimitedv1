@@ -9,7 +9,7 @@ const AdminRoute = ({ children }) => {
     return <Navigate to="/login" />;
   }
 
-  if (!user.isAdmin) {
+  if (!user?.isAdmin) {
     return <Navigate to="/not-authorized" />;
   }
 
