@@ -93,6 +93,7 @@ const Register = () => {
       setSuccess("Login successful! Redirecting...");
       setTimeout(() => {
         login(user.token, user.user_id, user.username, user.isAdmin);
+        navigate("/");
       }, 1000);
     } catch (error) {
       console.error("Error registering: ", error);

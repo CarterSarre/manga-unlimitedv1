@@ -6,6 +6,7 @@ import { useAuth } from "../../authContext";
 const Home = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
   const [featuredManga, setFeaturedManga] = useState([]);
+  const [error, setError] = useState(null);
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -21,7 +22,6 @@ const Home = () => {
     };
 
     fetchFeaturedManga();
-    console.log(user);
   }, []);
 
   const handleMangaClick = (manga_id) => {

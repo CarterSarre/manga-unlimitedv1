@@ -78,6 +78,7 @@ const CreateForumPost = () => {
         {error && <p className="error">{error}</p>}
 
         <button type="submit">Create Forum Post</button>
+        <button onClick={() => navigate("/forums")}>Back to Forums</button>
       </form>
     </div>
   );

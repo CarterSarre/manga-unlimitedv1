@@ -38,7 +38,8 @@ const ResetPassword = () => {
     setLoading(true);
 
     if (!validatePasswordMatch(password, passwordConfirm)) {
-      handleValidationError("Passwords do not match.");
+      setError("Passwords do not match.");
+      setLoading(false);
       return;
     }
 

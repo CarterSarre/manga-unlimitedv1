@@ -37,8 +37,8 @@ export default function Navbar() {
 
   const handleChange = (value) => {
     setInput(value);
-    if (value) {
-      fetchManga(value);
+    if (value.trim()) {
+      fetchManga(value.trim());
     } else {
       setSearchResults([]);
       setSearchDropdown(false);
@@ -46,15 +46,15 @@ export default function Navbar() {
   };
 
   const toggleProfileDropdown = () => {
-    setProfileDropdown(!profileDropdown);
+    setProfileDropdown((prev) => !prev);
   };
 
   const toggleBurgerMenu = () => {
-    setShowBurgerMenu(!showBurgerMenu);
+    setShowBurgerMenu((prev) => !prev);
   };
 
   const toggleProfileIconDropdown = () => {
-    setProfileIconDropdown(!profileIconDropdown);
+    setProfileIconDropdown((prev) => !prev);
   };
 
   const handleClickOutside = (event) => {
@@ -140,7 +140,7 @@ export default function Navbar() {
               <Link to="/manga/browse">Browse</Link>
             </li>
             <li>
-              <Link to="/forums">Forum</Link>
+              <Link to="/forums">Forums</Link>
             </li>
             {isLoggedIn && (
               <li>

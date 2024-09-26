@@ -42,10 +42,9 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem("user_id", userId);
     localStorage.setItem("username", username);
     localStorage.setItem("email", email);
-    localStorage.setItem("isAdmin", isAdmin.toString());
+    localStorage.setItem("isAdmin", (isAdmin || false).toString());
 
     setUser({ token, username, user_id: userId, email, isAdmin });
-    navigate("/");
   };
 
   const logout = () => {

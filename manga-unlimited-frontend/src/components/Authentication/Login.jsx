@@ -19,9 +19,7 @@ const Login = () => {
 
   useEffect(() => {
     if (user) {
-      setTimeout(() => {
-        navigate("/");
-      }, 1000);
+      navigate("/");
     }
   }, [user, navigate]);
 
@@ -56,6 +54,7 @@ const Login = () => {
           user.email,
           user.isAdmin
         );
+        navigate("/");
       }, 1000);
     } catch (error) {
       console.error("Error logging in:", error);

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { useAuth } from "../../authContext";
 import { Link } from "react-router-dom";
+import "./Profile.css";
 
 const Profile = () => {
   const apiUrl = import.meta.env.VITE_API_KEY;
@@ -121,6 +122,7 @@ const Profile = () => {
           )}
 
           {error && <p className="error">{error}</p>}
+
           {success && <p className="success">{success}</p>}
 
           <button type="submit" className="update-button">
