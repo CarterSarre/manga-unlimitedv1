@@ -10,22 +10,22 @@ import "./Volume.css";
 import VolumeDeleteModal from "../../modals/VolumeDeleteModal";
 
 const Volume = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const { volumeId } = useParams();
-  const { user } = useAuth();
-  const navigate = useNavigate();
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const { volumeId } = useParams(); // Get the volumeId from the URL params
+  const { user } = useAuth(); // Get the user from the auth context
+  const navigate = useNavigate(); // Use navigate hook to navigate to the volume page
+  const [isModalOpen, setIsModalOpen] = useState(false); // State for modal open/close
+  const [volume, setVolume] = useState(null); // State for volume data
+  const [userRating, setUserRating] = useState(0); // State for user rating
+  const [rating, setRating] = useState(0); // State for average rating
+  const [inCollection, setInCollection] = useState(false); // State for in collection status
+  const [buttonText, setButtonText] = useState("Login to add to collection"); // State for button text
+  const [status, setStatus] = useState(""); // State for status
+  const [isDisabled, setIsDisabled] = useState(true); // State for disabled status
+  const [error, setError] = useState(""); // State for error message
+  const [success, setSuccess] = useState(""); // State for success message
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [volume, setVolume] = useState(null);
-  const [userRating, setUserRating] = useState(0);
-  const [rating, setRating] = useState(0);
-  const [inCollection, setInCollection] = useState(false);
-  const [buttonText, setButtonText] = useState("Login to add to collection");
-  const [status, setStatus] = useState("");
-  const [isDisabled, setIsDisabled] = useState(true);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-
+  // Fetch volume data
   useEffect(() => {
     const fetchVolumeDetails = async () => {
       try {
@@ -54,6 +54,7 @@ const Volume = () => {
     fetchVolumeDetails();
   }, [volumeId, user]);
 
+  // Fetch status
   useEffect(() => {
     const fetchStatus = async () => {
       if (user && volume) {
@@ -73,6 +74,7 @@ const Volume = () => {
     fetchStatus();
   }, [user, volume]);
 
+  // Fetch user rating
   useEffect(() => {
     const fetchUserRating = async () => {
       if (user?.user_id) {
@@ -91,6 +93,7 @@ const Volume = () => {
     fetchUserRating();
   }, [volumeId, user]);
 
+  // Handle collect button click
   const handleCollect = async () => {
     if (!user) {
       navigate("/login");
@@ -135,6 +138,7 @@ const Volume = () => {
     }
   };
 
+  // Handle rating change
   const handleRatingChange = async (newValue) => {
     const method = newValue === null ? "DELETE" : "PUT";
     const url = `${apiUrl}/volume/${volumeId}/rating/${user.user_id}`;
@@ -155,6 +159,7 @@ const Volume = () => {
     }
   };
 
+  // Handle status change
   const handleStatusChange = async (event) => {
     const newStatus = event.target.value;
     setStatus(newStatus);
@@ -175,6 +180,7 @@ const Volume = () => {
     }
   };
 
+  // Handle delete volume button click
   const handleDeleteVolume = async () => {
     try {
       const options = {
@@ -195,14 +201,23 @@ const Volume = () => {
     }
   };
 
+  // Handle open modal
   const handleOpenModal = () => {
     setIsModalOpen(true);
   };
 
+  // Handle close modal
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
 
+  // Handle image error
+  const onImageError = (e) => {
+    e.target.src =
+      "https://mangaunlimitedimages.blob.core.windows.net/manga-covers/no-image-available.png";
+  };
+
+  // if volume is not loaded, return loading message
   if (!volume) return <div>Loading...</div>;
 
   return (
@@ -214,20 +229,21 @@ const Volume = () => {
         <img
           className="volume-cover"
           src={volume.cover_image}
+          onError={onImageError}
           alt={volume.title}
         />
         <div className="volume-info">
-          <h1>{volume.title}</h1>
-          <p>
+          <h1 className="volume-item-title">{volume.title}</h1>
+          <p className="volume-item-author">
             <b>Author:</b> {volume.author}
           </p>
-          <p>
+          <p className="volume-item-genres">
             <b>Genre:</b> {volume.genre}
           </p>
-          <p>
+          <p className="volume-item-publish-date">
             <b>Published:</b> {formatDate(volume.publish_Date)}
           </p>
-          <p>
+          <p className="volume-item-synopsis">
             <b>Synopsis:</b> {volume.synopsis}
           </p>
           <div className="volume-actions">

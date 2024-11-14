@@ -37,7 +37,7 @@ const App = () => {
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
         <Route path="/manga/browse" element={<Browse />} />
-        <Route path="/forumS" element={<Forum />} />
+        <Route path="/forums" element={<Forum />} />
         <Route
           path="/forums/new-post"
           element={

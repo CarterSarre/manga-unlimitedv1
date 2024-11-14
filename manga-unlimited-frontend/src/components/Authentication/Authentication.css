@@ -1,3 +1,4 @@
+/* Input Box Styles */
 .input-box {
     position: relative;
     margin-bottom: 1rem;
@@ -21,6 +22,7 @@
     color: white;
 }
 
+/* Toggle Password Visibility Button Styles */
 .toggle-password-visibility {
     position: absolute;
     text-decoration: none !important;
@@ -33,7 +35,8 @@
     height: 99% !important;
     width: 10% !important;
 }
-  
+
+/* Login Wrapper Styles */
 .login-wrapper {
     display: flex;
     justify-content: center;
@@ -56,7 +59,8 @@
     font-size: 2rem;
     text-align: center;
 }
-  
+
+/* Forgot Password Styles */
 .forgot {
     margin: 1rem 0;
     text-align: center;
@@ -70,6 +74,7 @@
     text-decoration: underline;
 }
   
+/* Login Styles */
 .login {
     text-align: center;
     margin-top: 1rem;
@@ -77,6 +82,15 @@
   
 .login p {
     margin: 0;
+}
+
+.login a {
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.login a:hover {
+    text-decoration: underline;
 }
 
 .login-wrapper button {
@@ -109,6 +123,7 @@
     text-decoration: underline;
 }
 
+/* Register Wrapper Styles */
 .register-wrapper {
     display: flex;
     justify-content: center;
@@ -171,6 +186,7 @@
     text-decoration: underline;
 }
 
+/* Reset Password Wrapper Styles */
 .reset-password-wrapper {
     display: flex;
     justify-content: center;
@@ -214,7 +230,8 @@
     background-color: #222;
     cursor: not-allowed;
 }
-  
+
+/* Forgot Password Wrapper Styles */
 .forgot-password-wrapper {
     display: flex;
     justify-content: center;
@@ -259,15 +276,8 @@
     cursor: not-allowed;
 }
 
-.login a {
-    color: #FFFFFF;
-    text-decoration: none;
-}
 
-.login a:hover {
-    text-decoration: underline;
-}
-
+/* Responsive Styles */
 @media (max-width: 768px) {
   .input-box input {
       width: 88%;

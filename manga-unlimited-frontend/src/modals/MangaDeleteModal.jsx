@@ -1,6 +1,10 @@
 import React from "react";
 import "./Modal.css";
 
+/**
+ * Manga Delete Modal Component
+ * @returns {JSX.Element} Manga Delete Modal Component
+ */
 const MangaDeleteModal = ({ isOpen, onConfirm, onCancel }) => {
   if (!isOpen) return null;
 

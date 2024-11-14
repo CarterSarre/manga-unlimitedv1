@@ -2,7 +2,6 @@ const express = require("express");
 const cors = require("cors");
 const morgan = require("morgan");
 const helmet = require("helmet");
-const cookieParser = require("cookie-parser");
 const session = require("express-session");
 const compression = require("compression");
 const bodyParser = require("body-parser");
@@ -22,6 +21,7 @@ const sequelize = require("./config/database");
 
 const app = express();
 
+// Set up middleware
 app.use(bodyParser.json());
 app.use(cors());
 app.use(morgan("dev"));
@@ -36,6 +36,7 @@ app.use(
   })
 );
 
+// Set up routes
 app.use("/api", mangaRoutes);
 app.use("/api", mangaCommentRoutes);
 app.use("/api", volumeCommentRoutes);
@@ -51,6 +52,7 @@ app.use("/api", forumCommentRoutes);
 
 const PORT = process.env.PORT || 3000;
 
+// Connect to the database
 sequelize
   .sync()
   .then(() => {

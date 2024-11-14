@@ -2,14 +2,22 @@ const Sequelize = require("sequelize");
 const Forum = require("../models/forum-model");
 const User = require("../models/user-model");
 
+/**
+ * Get all forum posts
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns JSON Array of forum posts
+ * @throws {Error} 500 - Internal Server Error
+ */
 const getAllForumPosts = async (req, res) => {
   try {
-    const page = parseInt(req.query.page) || 1;
-    const limit = parseInt(req.query.limit) || 10;
-    const offset = (page - 1) * limit;
+    const page = parseInt(req.query.page) || 1; // Default to first page
+    const limit = parseInt(req.query.limit) || 10; // Default to 10 posts per page
+    const offset = (page - 1) * limit; // Calculate offset
 
-    const totalPosts = await Forum.count();
+    const totalPosts = await Forum.count(); // Get total number of posts
 
+    // Get all posts from the database
     const posts = await Forum.findAll({
       include: [{ model: User, attributes: ["username", "isAdmin"] }],
       limit: limit,
@@ -17,6 +25,7 @@ const getAllForumPosts = async (req, res) => {
       order: [["date_posted", "DESC"]],
     });
 
+    // return all posts and the total number of pages
     res.status(200).json({
       posts,
       totalPages: Math.ceil(totalPosts / limit),
@@ -29,6 +38,13 @@ const getAllForumPosts = async (req, res) => {
   }
 };
 
+/**
+ * Get a forum post by ID
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns JSON Forum post
+ * @throws {Error} 500 - Internal Server Error
+ */
 const getForumPostById = async (req, res) => {
   const { id } = req.params;
 
@@ -53,14 +69,34 @@ const getForumPostById = async (req, res) => {
   }
 };
 
+/**
+ * Create a new forum post
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 201 - Successfully created forum post
+ * @throws {Error} 500 - Internal Server Error
+ */
 const createForumPost = async (req, res) => {
   try {
     const { user_id, title, description } = req.body;
 
+    // Check if all required fields are present
     if (!user_id || !title || !description) {
       return res
         .status(400)
         .json({ error: "Please provide all required fields." });
+    }
+
+    if (title.length > 50) {
+      return res
+        .status(400)
+        .json({ error: "Title must be less than 50 characters." });
+    }
+
+    if (description.length > 500) {
+      return res
+        .status(400)
+        .json({ error: "Description must be less than 500 characters." });
     }
 
     const post = await Forum.create({
@@ -78,9 +114,34 @@ const createForumPost = async (req, res) => {
   }
 };
 
+/**
+ * Update a forum post
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully updated forum post
+ * @throws {Error} 500 - Internal Server Error
+ */
 const updateForumPost = async (req, res) => {
   const { id } = req.params;
-  const { title, description } = req.body;
+  const { user_id, title, description } = req.body;
+
+  if (!user_id || !title || !description) {
+    return res
+      .status(400)
+      .json({ error: "Please provide all required fields." });
+  }
+
+  if (title.length > 50) {
+    return res
+      .status(400)
+      .json({ error: "Title must be less than 50 characters." });
+  }
+
+  if (description.length > 500) {
+    return res
+      .status(400)
+      .json({ error: "Description must be less than 500 characters." });
+  }
 
   try {
     const post = await Forum.findByPk(id);
@@ -102,6 +163,13 @@ const updateForumPost = async (req, res) => {
   }
 };
 
+/**
+ * Delete a forum post
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully deleted forum post
+ * @throws {Error} 500 - Internal Server Error
+ */
 const deleteForumPost = async (req, res) => {
   const { id } = req.params;
 
@@ -123,6 +191,7 @@ const deleteForumPost = async (req, res) => {
   }
 };
 
+// Export all functions
 module.exports = {
   getAllForumPosts,
   getForumPostById,

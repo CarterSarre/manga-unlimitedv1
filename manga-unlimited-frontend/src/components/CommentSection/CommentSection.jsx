@@ -11,17 +11,22 @@ import "./CommentSection.css";
 import CommentDeleteModal from "../../modals/CommentDeleteModal";
 import { FaTrash, FaPencilAlt } from "react-icons/fa";
 
+/**
+ * Comment Section component
+ * @returns {JSX.Element}
+ */
 const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
-  const [commentText, setCommentText] = useState("");
-  const [comments, setComments] = useState([]);
-  const [commentToDelete, setCommentToDelete] = useState(null);
-  const [editingCommentId, setEditingCommentId] = useState(null);
-  const [editedComment, setEditedComment] = useState("");
-  const [error, setError] = useState("");
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const navigate = useNavigate();
-  const deleteRef = useRef(null);
+  const [commentText, setCommentText] = useState(""); // State for comment text
+  const [comments, setComments] = useState([]); // State for comments
+  const [commentToDelete, setCommentToDelete] = useState(null); // State for comment to delete
+  const [editingCommentId, setEditingCommentId] = useState(null); // State for editing comment ID
+  const [editedComment, setEditedComment] = useState(""); // State for edited comment
+  const [error, setError] = useState(""); // State for error message
+  const [isModalOpen, setIsModalOpen] = useState(false); // State for modal open state
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
+  const deleteRef = useRef(null); // Reference for delete button
 
+  // Fetch comments
   useEffect(() => {
     const loadComments = async () => {
       try {
@@ -39,6 +44,7 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
     loadComments();
   }, [apiUrl, entityId, entityType]);
 
+  // Handle comment submission
   const handleCommentSubmit = async (e) => {
     e.preventDefault();
 
@@ -69,6 +75,7 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
     }
   };
 
+  // Handle comment edit
   const handleSaveEdit = async (commentId, updatedComment) => {
     try {
       const updatedCommentData = await updateComment(
@@ -89,6 +96,7 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
     }
   };
 
+  // Handle comment deletion
   const handleDeleteClick = async () => {
     if (!commentToDelete) return;
     try {
@@ -104,16 +112,19 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
     }
   };
 
+  // Handle comment edit click
   const handleEditClick = (comment) => {
     setEditingCommentId(comment.comment_id);
     setEditedComment(comment.comment);
   };
 
+  // Handle comment edit cancel click
   const handleCancelEditClick = (comment) => {
     setEditingCommentId(null);
     setEditedComment(comment.comment);
   };
 
+  // Handle comment save click
   const handleSaveClick = (comment) => {
     if (editedComment.trim() === "") {
       setError("Comment cannot be empty!");
@@ -129,11 +140,13 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
     setEditingCommentId(null);
   };
 
+  // Handle comment delete modal open
   const handleOpenModal = (postId) => {
     setCommentToDelete(postId);
     setIsModalOpen(true);
   };
 
+  // Handle comment delete modal close
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setCommentToDelete(null);
@@ -148,18 +161,21 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
           <textarea
             value={commentText}
             onChange={(e) => {
-              if (e.target.value.length <= 255) {
-                setCommentText(e.target.value);
-              }
+              // if (e.target.value.length <= 255) {
+              //   setCommentText(e.target.value);
+              // }
+              setCommentText(e.target.value);
             }}
             placeholder="Write a comment..."
             rows="4"
             className="comment-input"
-            maxLength={255}
+            //maxLength={255} // disabled just for testing
           />
           <button type="submit" className="comment-submit-button">
             {user ? "Post Comment" : "Login to post comment"}
           </button>
+
+          {error && <p className="error">{error}</p>}
         </form>
 
         <div className="comments-list">
@@ -182,16 +198,22 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
                   <div className="comment-actions" ref={deleteRef}>
                     {editingCommentId === comment.comment_id ? (
                       <>
-                        <button onClick={() => handleSaveClick(comment)}>
+                        <button
+                          className="save-button"
+                          onClick={() => handleSaveClick(comment)}
+                        >
                           Save
                         </button>
-                        <button onClick={() => handleCancelEditClick(comment)}>
+                        <button
+                          className="cancel-button"
+                          onClick={() => handleCancelEditClick(comment)}
+                        >
                           Cancel
                         </button>
                       </>
                     ) : (
                       <FaPencilAlt
-                        className="trash-icon"
+                        className="pencil-icon"
                         onClick={() => handleEditClick(comment)}
                       />
                     )}
@@ -214,7 +236,7 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
                       }
                     }}
                     rows="4"
-                    className="comment-input"
+                    className="comment-edit-input"
                     maxLength={255}
                   />
                   {error && <p className="error">{error}</p>}

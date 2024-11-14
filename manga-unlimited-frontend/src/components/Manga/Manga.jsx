@@ -14,30 +14,29 @@ import MangaDeleteModal from "../../modals/MangaDeleteModal";
 import CommentSection from "../CommentSection/CommentSection";
 
 const Manga = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const { mangaId } = useParams();
-  const { user } = useAuth();
-  const navigate = useNavigate();
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const { mangaId } = useParams(); // Get manga ID from URL params
+  const { user } = useAuth(); // Get user from auth context
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [manga, setManga] = useState(null);
-  const [userRating, setUserRating] = useState(0);
-  const [rating, setRating] = useState(0);
-  const [volumeList, setVolumeList] = useState([]);
-  const [inCollection, setInCollection] = useState(false);
-  const [buttonText, setButtonText] = useState("Login to add to collection");
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState(false); // State for modal open state
+  const [manga, setManga] = useState(null); // State for manga data
+  const [userRating, setUserRating] = useState(0); // State for user rating
+  const [rating, setRating] = useState(0); // State for average user rating
+  const [volumeList, setVolumeList] = useState([]); // State for volume list
+  const [inCollection, setInCollection] = useState(false); // State for in collection status
+  const [buttonText, setButtonText] = useState("Login to add to collection"); // State for button text
+  const [success, setSuccess] = useState(""); // State for success message
+  const [error, setError] = useState(""); // State for error message
 
+  // Fetch manga details and user rating
   useEffect(() => {
     const fetchMangaDetails = async () => {
       try {
-        // Fetch manga details
         const mangaDetails = await fetchData(`${apiUrl}/manga/${mangaId}`);
         setManga(mangaDetails);
         setRating(mangaDetails.rating);
 
-        // Checks if manga is in collection
         if (user?.user_id) {
           const collectionStatus = await fetchData(
             `${apiUrl}/collection/${user.user_id}/${mangaId}`
@@ -58,8 +57,8 @@ const Manga = () => {
     fetchMangaDetails();
   }, [mangaId, user]);
 
+  // Fetch volumes and in collection status
   useEffect(() => {
-    // Gets all manga volumes
     const fetchVolumes = async () => {
       const url = user?.user_id
         ? `${apiUrl}/collection/manga/${mangaId}/volume/${user.user_id}`
@@ -67,7 +66,12 @@ const Manga = () => {
 
       try {
         const volumes = await fetchData(url);
-        setVolumeList(volumes);
+        if (volumes.length === 0) {
+          setVolumeList([]);
+          setError("");
+        } else {
+          setVolumeList(volumes);
+        }
       } catch (error) {
         console.error("Error fetching volumes:", error);
         setError(error.message || "Failed to fetch volumes.");
@@ -77,8 +81,8 @@ const Manga = () => {
     fetchVolumes();
   }, [mangaId, user]);
 
+  // Fetch user rating
   useEffect(() => {
-    // Gets user manga rating
     const fetchUserRating = async () => {
       if (user?.user_id) {
         try {
@@ -97,6 +101,7 @@ const Manga = () => {
     fetchUserRating();
   }, [mangaId, user]);
 
+  // Handle collection click
   const handleCollect = async () => {
     if (!user) {
       navigate("/login");
@@ -127,6 +132,7 @@ const Manga = () => {
     }
   };
 
+  // Handle rating change
   const handleRatingChange = async (newValue) => {
     const method = newValue === null ? "DELETE" : "PUT";
     const url = `${apiUrl}/manga/${mangaId}/rating/${user.user_id}`;
@@ -147,6 +153,7 @@ const Manga = () => {
     }
   };
 
+  // Handle delete manga click
   const handleDeleteManga = async () => {
     try {
       const options = {
@@ -167,18 +174,28 @@ const Manga = () => {
     }
   };
 
+  // Handle open modal
   const handleOpenModal = () => {
     setIsModalOpen(true);
   };
 
+  // Handle close modal
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
 
+  // Handle volume click
   const handleVolumeClick = (manga_id, volume_id) => {
     navigate(`/manga/${manga_id}/volume/${volume_id}`);
   };
 
+  // Handle image error
+  const onImageError = (e) => {
+    e.target.src =
+      "https://mangaunlimitedimages.blob.core.windows.net/manga-covers/no-image-available.png";
+  };
+
+  // if manga is not found, return loading message
   if (!manga) return <div>Loading...</div>;
 
   return (
@@ -188,21 +205,22 @@ const Manga = () => {
       <div className="manga-header">
         <img
           className="manga-cover-image"
+          onError={onImageError}
           src={manga.cover_image}
           alt={manga.title}
         />
         <div className="manga-info">
-          <h1>{manga.title}</h1>
-          <p>
+          <h1 className="manga-item-title">{manga.title}</h1>
+          <p className="manga-item-author">
             <b>Author:</b> {manga.author}
           </p>
-          <p>
+          <p className="manga-item-genres">
             <b>Genre:</b> {manga.genre}
           </p>
-          <p>
+          <p className="manga-item-publish-date">
             <b>Published:</b> {formatDate(manga.publish_Date)}
           </p>
-          <p>
+          <p className="manga-item-synopsis">
             <b>Synopsis:</b> {manga.synopsis}
           </p>
           <div className="manga-actions">
@@ -255,26 +273,33 @@ const Manga = () => {
       <div className="manga-volumes">
         <h2>Volumes</h2>
         <div className="volume-grid">
-          {volumeList.map((volume) => (
-            <div
-              key={volume.volume_id}
-              className="volume-item"
-              onClick={() => handleVolumeClick(mangaId, volume.volume_id)}
-            >
-              <img
-                src={volume.cover_image}
-                alt={volume.title}
-                className={`volume-cover ${
-                  user
-                    ? volume.isCollected
-                      ? "in-collection"
-                      : "not-in-collection"
-                    : ""
-                }`}
-              />
-              <p className="volume-title">{volume.title}</p>
-            </div>
-          ))}
+          {volumeList.length === 0 ? (
+            <p>No volumes available for this manga.</p>
+          ) : (
+            <>
+              {volumeList.map((volume) => (
+                <div
+                  key={volume.volume_id}
+                  className="volume-item"
+                  onClick={() => handleVolumeClick(mangaId, volume.volume_id)}
+                >
+                  <img
+                    src={volume.cover_image}
+                    onError={onImageError}
+                    alt={volume.title}
+                    className={`volume-cover ${
+                      user
+                        ? volume.isCollected
+                          ? "in-collection"
+                          : "not-in-collection"
+                        : ""
+                    }`}
+                  />
+                  <p className="volume-title">{volume.title}</p>
+                </div>
+              ))}
+            </>
+          )}
         </div>
       </div>
       <CommentSection

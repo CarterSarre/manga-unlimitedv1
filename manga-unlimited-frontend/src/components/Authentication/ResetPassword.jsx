@@ -5,24 +5,30 @@ import { validatePasswordMatch } from "../../utils/validator";
 import "./Authentication.css";
 import { fetchData } from "../../utils/apiUtils";
 
+/**
+ * Reset Password Component
+ * @returns {JSX.Element} Reset Password Component
+ */
 const ResetPassword = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const { token } = useParams();
-  const navigate = useNavigate();
-  const [password, setPassword] = useState("");
-  const [passwordConfirm, setPasswordConfirm] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
-  const [isButtonDisabled, setIsButtonDisabled] = useState(true);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const { token } = useParams(); // Get token from URL params
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
+  const [password, setPassword] = useState(""); // State for password input
+  const [passwordConfirm, setPasswordConfirm] = useState(""); // State for password confirmation input
+  const [showPassword, setShowPassword] = useState(false); // State for password visibility
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false); // State for password confirmation visibility
+  const [isButtonDisabled, setIsButtonDisabled] = useState(true); // State for button disabled state
+  const [loading, setLoading] = useState(false); // State for loading state
+  const [error, setError] = useState(""); // State for error message
+  const [success, setSuccess] = useState(""); // State for success message
 
+  // Validate form inputs
   useEffect(() => {
     const isFormValid = password && passwordConfirm;
     setIsButtonDisabled(!isFormValid);
   }, [password, passwordConfirm]);
 
+  // Redirect to login page if success message is present
   useEffect(() => {
     if (success) {
       const timer = setTimeout(() => {
@@ -33,10 +39,12 @@ const ResetPassword = () => {
     }
   }, [success, navigate]);
 
+  // Handle form submission
   const handleSubmit = async (event) => {
     event.preventDefault();
     setLoading(true);
 
+    // Validate password confirmation
     if (!validatePasswordMatch(password, passwordConfirm)) {
       setError("Passwords do not match.");
       setLoading(false);
@@ -78,7 +86,7 @@ const ResetPassword = () => {
         <div className="input-box">
           <input
             type={showPassword ? "text" : "password"}
-            placeholder="Password"
+            placeholder="New Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
@@ -97,7 +105,7 @@ const ResetPassword = () => {
         <div className="input-box">
           <input
             type={showPasswordConfirm ? "text" : "password"}
-            placeholder="Confirm Password"
+            placeholder="Confirm New Password"
             value={passwordConfirm}
             onChange={(e) => setPasswordConfirm(e.target.value)}
             required

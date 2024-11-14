@@ -3,10 +3,14 @@ import { useNavigate } from "react-router-dom";
 
 const AuthContext = createContext();
 
+/**
+ * Auth Context Provider
+ * @returns {JSX.Element} Auth Context Provider
+ */
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
+  const [user, setUser] = useState(null); // State for user
+  const [loading, setLoading] = useState(true); // State for loading
+  const navigate = useNavigate(); // Use navigate hook to navigate to the login page
 
   useEffect(() => {
     const token = localStorage.getItem("token");

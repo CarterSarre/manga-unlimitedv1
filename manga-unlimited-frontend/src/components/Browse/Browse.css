@@ -1,3 +1,4 @@
+/* Manga Styles */
 .manga-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -9,12 +10,6 @@
     color: #FFFFFF;
     margin: 10px 0;
     border: 1px solid #ffffff;
-}
-
-.browse-wrapper-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
 }
 
 .manga-item{
@@ -93,7 +88,8 @@
 .pagination button[disabled] {
     display: none;
 }
-  
+
+/* Filters Styles */
 .filters-wrapper {
     display: flex;
     gap: 30px;
@@ -134,6 +130,13 @@
     border: 1px solid #ffffff;
 }
 
+/* Browse Styles */
+.browse-wrapper-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .browse-button {
     margin-top: 20px;
     padding: 10px 20px;
@@ -171,6 +174,7 @@
     color: #18181b;
 }
 
+/* Responsive Styles */
 @media (min-width: 991px) and (max-width: 1267px) {
     .manga-grid {
       grid-template-columns: repeat(3, 1fr);

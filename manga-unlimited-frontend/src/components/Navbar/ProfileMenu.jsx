@@ -2,6 +2,10 @@ import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import "./Navbar.css";
 
+/**
+ * Profile Menu Component
+ * @returns {JSX.Element} Profile Menu Component
+ */
 export default function ProfileMenu({
   isLoggedIn,
   handleCollectionClick,

@@ -3,6 +3,7 @@ const sequelize = require("../config/database");
 const Forum = require("./forum-model");
 const User = require("./user-model");
 
+// Define the forum comment model with its attributes: comment_id, post_id, user_id, comment, and date_posted
 const ForumComment = sequelize.define(
   "ForumComment",
   {
@@ -42,7 +43,9 @@ const ForumComment = sequelize.define(
   }
 );
 
+// Associate the forum comment with the user and forum tables
 ForumComment.belongsTo(User, { foreignKey: "user_id" });
 ForumComment.belongsTo(Forum, { foreignKey: "post_id" });
 
+// Export the forum comment model
 module.exports = ForumComment;

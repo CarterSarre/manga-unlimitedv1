@@ -5,29 +5,36 @@ import { useAuth } from "../../authContext";
 import { fetchData } from "../../utils/apiUtils";
 import "./Authentication.css";
 
+/**
+ * Login Component
+ * @returns {JSX.Element} Login Component
+ */
 const Login = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const navigate = useNavigate();
-  const [identifier, setIdentifier] = useState("");
-  const [password, setPassword] = useState("");
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [isButtonDisabled, setIsButtonDisabled] = useState(true);
-  const [loading, setLoading] = useState(false);
-  const { user, login } = useAuth();
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
+  const [identifier, setIdentifier] = useState(""); // State for identifier input
+  const [password, setPassword] = useState(""); // State for password input
+  const [success, setSuccess] = useState(""); // State for success message
+  const [error, setError] = useState(""); // State for error message
+  const [showPassword, setShowPassword] = useState(false); // State for password visibility
+  const [isButtonDisabled, setIsButtonDisabled] = useState(true); // State for button disabled state
+  const [loading, setLoading] = useState(false); // State for loading state
+  const { user, login } = useAuth(); // Use auth context from authContext.js
 
+  // Redirect to home page if user is already logged in
   useEffect(() => {
     if (user) {
       navigate("/");
     }
   }, [user, navigate]);
 
+  // Validate form inputs
   useEffect(() => {
     const isFormValid = identifier && password;
     setIsButtonDisabled(!isFormValid);
   }, [identifier, password]);
 
+  // Handle form submission
   const handleSubmit = async (event) => {
     event.preventDefault();
     setLoading(true);

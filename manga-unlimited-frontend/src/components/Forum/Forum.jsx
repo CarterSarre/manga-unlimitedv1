@@ -2,28 +2,32 @@ import React, { useState, useEffect } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
 import ForumPostDeleteModal from "../../modals/ForumPostDeleteModal";
-import { formatDistanceToNow } from "date-fns";
+import { formatDistanceToNow, set } from "date-fns";
 import "./Forum.css";
 import { useAuth } from "../../authContext";
 import { useNavigate } from "react-router-dom";
 import { FaTrash, FaPencilAlt } from "react-icons/fa";
 
+/**
+ * Forum Component
+ * @returns {JSX.Element} Forum Component
+ */
 const Forum = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const { user } = useAuth();
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const { user } = useAuth(); // Get user from auth context
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [forumPosts, setForumPosts] = useState([]);
-  const [postToDelete, setPostToDelete] = useState(null);
-  const [totalPages, setTotalPages] = useState(1);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [error, setError] = useState("");
-  const navigate = useNavigate();
+  const [isModalOpen, setIsModalOpen] = useState(false); // State for modal open state
+  const [forumPosts, setForumPosts] = useState([]); // State for forum posts
+  const [postToDelete, setPostToDelete] = useState(null); // State for post to delete
+  const [totalPages, setTotalPages] = useState(1); // State for total number of pages
+  const [currentPage, setCurrentPage] = useState(1); // State for current page
+  const [error, setError] = useState(""); // State for error message
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
 
+  // Fetch forum posts
   useEffect(() => {
     const fetchForumPosts = async () => {
       try {
-        // Fetch forum posts
         const response = await fetchData(
           `${apiUrl}/forum-post?page=${currentPage}&limit=10`
         );
@@ -38,6 +42,7 @@ const Forum = () => {
     fetchForumPosts();
   }, [currentPage]);
 
+  // Handle forum post delete
   const handleDeleteForumPost = async () => {
     if (!postToDelete) return;
 
@@ -52,6 +57,8 @@ const Forum = () => {
         (post) => post.post_id !== postToDelete
       );
 
+      setForumPosts(updatedPosts);
+
       if (updatedPosts.length === 0 && currentPage > 1) {
         setCurrentPage((prevPage) => prevPage - 1);
       }
@@ -65,16 +72,19 @@ const Forum = () => {
     }
   };
 
+  // Handle forum post delete modal open
   const handleOpenModal = (postId) => {
     setPostToDelete(postId);
     setIsModalOpen(true);
   };
 
+  // Handle forum post delete modal close
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setPostToDelete(null);
   };
 
+  // Handle page change
   const handlePageChange = (pageNumber) => {
     setCurrentPage(pageNumber);
 
@@ -84,6 +94,7 @@ const Forum = () => {
     });
   };
 
+  // Handle create post click
   const handleCreatePostClick = () => {
     if (user) {
       navigate("/forums/new-post");
@@ -95,7 +106,7 @@ const Forum = () => {
   return (
     <div className="forum-wrapper">
       <div className="forum-wrapper-header">
-        <h1>Forum</h1>
+        <h1>Forums</h1>
         <button onClick={handleCreatePostClick}>
           {user ? "Create Forum Post" : "Login to create forum post"}
         </button>
@@ -139,7 +150,7 @@ const Forum = () => {
               ) : null}
             </div>
             <h2>{post.title}</h2>
-            <p>{post.description.slice(0, 100)}...</p>
+            <p>{post.description.slice(0, 100)}</p>
           </div>
         ))}
       </div>

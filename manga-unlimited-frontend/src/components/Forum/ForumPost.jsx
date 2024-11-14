@@ -7,16 +7,21 @@ import ForumPostDeleteModal from "../../modals/ForumPostDeleteModal";
 import { formatDistanceToNow } from "date-fns";
 import { FaTrash, FaPencilAlt } from "react-icons/fa";
 
+/**
+ * Forum Post Component
+ * @returns {JSX.Element} Forum Post Component
+ */
 const ForumPost = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const { id } = useParams();
-  const { user } = useAuth();
-  const navigate = useNavigate();
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [post, setPost] = useState(null);
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const { id } = useParams(); // Get post ID from URL params
+  const { user } = useAuth(); // Get user from auth context
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
+  const [isModalOpen, setIsModalOpen] = useState(false); // State for modal open state
+  const [post, setPost] = useState(null); // State for post
+  const [success, setSuccess] = useState(""); // State for success message
+  const [error, setError] = useState(""); // State for error message
 
+  // Fetch post data
   useEffect(() => {
     const fetchForumPostDetails = async () => {
       try {
@@ -31,6 +36,7 @@ const ForumPost = () => {
     fetchForumPostDetails();
   }, [id]);
 
+  // Handle forum post delete
   const handleDeleteForumPost = async () => {
     try {
       const options = {
@@ -40,7 +46,7 @@ const ForumPost = () => {
       await fetchData(`${apiUrl}/forum-post/${id}`, options);
       setSuccess("Forum post deleted successfully");
       setTimeout(() => {
-        navigate(`/forum`);
+        navigate(`/forums`);
       }, 2000);
     } catch (error) {
       console.error("Error deleting forum post: ", error.message);
@@ -50,14 +56,17 @@ const ForumPost = () => {
     }
   };
 
+  // Handle forum post delete modal open
   const handleOpenModal = () => {
     setIsModalOpen(true);
   };
 
+  // Handle forum post delete modal close
   const handleCloseModal = () => {
     setIsModalOpen(false);
   };
 
+  // if post is not found, return loading message
   if (!post) return <div>Loading...</div>;
 
   return (

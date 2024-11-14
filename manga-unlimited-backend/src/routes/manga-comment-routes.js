@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const mangaCommentController = require("../controllers/manga-comment-controller");
 
+// Routes for manga comments
 router.get(
   "/manga/:manga_id/comments",
   mangaCommentController.getMangaComments

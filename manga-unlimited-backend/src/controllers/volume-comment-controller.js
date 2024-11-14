@@ -1,6 +1,13 @@
 const VolumeComments = require("../models/volume-comment-model");
 const User = require("../models/user-model");
 
+/**
+ * Get all comments for a volume
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns JSON Array of comments for a volume
+ * @throws {Error} 500 - Internal Server Error
+ */
 const getVolumeComments = async (req, res) => {
   const { volume_id } = req.params;
 
@@ -18,10 +25,18 @@ const getVolumeComments = async (req, res) => {
   }
 };
 
+/**
+ * Post a comment on a volume
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 201 - Successfully posted comment
+ * @throws {Error} 500 - Internal Server Error
+ */
 const postVolumeComment = async (req, res) => {
   const { user_id, comment } = req.body;
   const { volume_id } = req.params;
 
+  // Validate comment length
   if (comment.length > 255) {
     return res.status(400).json({ error: "Comment exceeds 255 characters" });
   }
@@ -39,10 +54,18 @@ const postVolumeComment = async (req, res) => {
   }
 };
 
+/**
+ * Update a comment on a volume
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully updated comment
+ * @throws {Error} 500 - Internal Server Error
+ */
 const updateVolumeComment = async (req, res) => {
   const { comment_id } = req.params;
   const { comment } = req.body;
 
+  // Validate comment length
   if (comment.length > 255) {
     return res.status(400).json({ error: "Comment exceeds 255 characters" });
   }
@@ -64,6 +87,13 @@ const updateVolumeComment = async (req, res) => {
   }
 };
 
+/**
+ * Delete a comment on a volume
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully deleted comment
+ * @throws {Error} 500 - Internal Server Error
+ */
 const deleteVolumeComment = async (req, res) => {
   const { comment_id } = req.params;
 
@@ -82,6 +112,7 @@ const deleteVolumeComment = async (req, res) => {
   }
 };
 
+// Export all functions
 module.exports = {
   getVolumeComments,
   postVolumeComment,

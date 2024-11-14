@@ -1,6 +1,13 @@
 const MangaComments = require("../models/manga-comment-model");
 const User = require("../models/user-model");
 
+/**
+ * Get all comments for a manga
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns JSON Array of comments for a manga
+ * @throws {Error} 500 - Internal Server Error
+ */
 const getMangaComments = async (req, res) => {
   const { manga_id } = req.params;
 
@@ -20,6 +27,13 @@ const getMangaComments = async (req, res) => {
   }
 };
 
+/**
+ * Post a comment on a manga
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 201 - Successfully posted comment
+ * @throws {Error} 500 - Internal Server Error
+ */
 const postMangaComment = async (req, res) => {
   const { user_id, comment } = req.body;
   const { manga_id } = req.params;
@@ -44,6 +58,13 @@ const postMangaComment = async (req, res) => {
   }
 };
 
+/**
+ * Update a comment on a manga
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully updated comment
+ * @throws {Error} 500 - Internal Server Error
+ */
 const updateMangaComment = async (req, res) => {
   const { comment_id } = req.params;
   const { comment } = req.body;
@@ -72,6 +93,13 @@ const updateMangaComment = async (req, res) => {
   }
 };
 
+/*
+ * Delete a comment on a manga
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully deleted comment
+ * @throws {Error} 500 - Internal Server Error
+ */
 const deleteMangaComment = async (req, res) => {
   const { comment_id } = req.params;
 
@@ -93,6 +121,7 @@ const deleteMangaComment = async (req, res) => {
   }
 };
 
+// Export all functions
 module.exports = {
   getMangaComments,
   postMangaComment,

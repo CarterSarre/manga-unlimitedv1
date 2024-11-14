@@ -7,25 +7,30 @@ import { formatDate } from "../../utils/formatDate";
 import { useAuth } from "../../authContext";
 import "./Navbar.css";
 
+/**
+ * Navbar Component
+ * @returns {JSX.Element} Navbar Component
+ */
 export default function Navbar() {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const navigate = useNavigate();
-  const location = useLocation();
-  const { user, logout } = useAuth();
-  const [input, setInput] = useState("");
-  const [searchResults, setSearchResults] = useState([]);
-  const [profileDropdown, setProfileDropdown] = useState(false);
-  const [profileIconDropdown, setProfileIconDropdown] = useState(false);
-  const [searchDropdown, setSearchDropdown] = useState(false);
-  const [showBurgerMenu, setShowBurgerMenu] = useState(false);
-  const searchWrapperRef = useRef(null);
-  const searchDropdownRef = useRef(null);
-  const profileDropdownRef = useRef(null);
-  const profileIconDropdownRef = useRef(null);
-  const burgerDropdownRef = useRef(null);
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
+  const location = useLocation(); // Use location hook from react-router-dom
+  const { user, logout } = useAuth(); // Get user from auth context
+  const [input, setInput] = useState(""); // State for search input
+  const [searchResults, setSearchResults] = useState([]); // State for search results
+  const [profileDropdown, setProfileDropdown] = useState(false); // State for profile dropdown
+  const [profileIconDropdown, setProfileIconDropdown] = useState(false); // State for profile icon dropdown
+  const [searchDropdown, setSearchDropdown] = useState(false); // State for search dropdown
+  const [showBurgerMenu, setShowBurgerMenu] = useState(false); // State for burger menu
+  const searchWrapperRef = useRef(null); // Reference for search wrapper
+  const searchDropdownRef = useRef(null); // Reference for search dropdown
+  const profileDropdownRef = useRef(null); // Reference for profile dropdown
+  const profileIconDropdownRef = useRef(null); // Reference for profile icon dropdown
+  const burgerDropdownRef = useRef(null); // Reference for burger dropdown
 
-  const isLoggedIn = !!user;
+  const isLoggedIn = !!user; // Check if user is logged in
 
+  // Fetch search results
   const fetchManga = (value) => {
     fetch(`${apiUrl}/search?title=${value}`)
       .then((response) => response.json())
@@ -35,6 +40,7 @@ export default function Navbar() {
       });
   };
 
+  // Handle search input change
   const handleChange = (value) => {
     setInput(value);
     if (value.trim()) {
@@ -45,18 +51,22 @@ export default function Navbar() {
     }
   };
 
+  // Handle profile dropdown toggle
   const toggleProfileDropdown = () => {
     setProfileDropdown((prev) => !prev);
   };
 
+  // Handle burger menu toggle
   const toggleBurgerMenu = () => {
     setShowBurgerMenu((prev) => !prev);
   };
 
+  // Handle profile icon dropdown toggle
   const toggleProfileIconDropdown = () => {
     setProfileIconDropdown((prev) => !prev);
   };
 
+  // Handle click outside of dropdowns
   const handleClickOutside = (event) => {
     if (
       searchDropdownRef.current &&
@@ -88,23 +98,27 @@ export default function Navbar() {
     }
   };
 
+  // Handle search result click
   const handleSearchResultClick = () => {
     setSearchDropdown(false);
     setInput("");
   };
 
+  // Handle collection click
   const handleCollectionClick = () => {
     if (user && user.user_id) {
       navigate("/user/collection");
     }
   };
 
+  // Handle input focus
   const handleInputFocus = () => {
     if (input) {
       setSearchDropdown(true);
     }
   };
 
+  // Handle document click outside
   useEffect(() => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
@@ -112,12 +126,19 @@ export default function Navbar() {
     };
   }, []);
 
+  // Handle location change
   useEffect(() => {
     setProfileDropdown(false);
     setSearchDropdown(false);
     setShowBurgerMenu(false);
     setProfileIconDropdown(false);
   }, [location]);
+
+  // Handle image error
+  const onImageError = (e) => {
+    e.target.src =
+      "https://mangaunlimitedimages.blob.core.windows.net/manga-covers/no-image-available.png";
+  };
 
   return (
     <nav className="nav">
@@ -144,7 +165,7 @@ export default function Navbar() {
             </li>
             {isLoggedIn && (
               <li>
-                <button onClick={handleCollectionClick}>Collection</button>
+                <Link to="/user/collection">Collection</Link>
               </li>
             )}
           </ul>
@@ -172,6 +193,7 @@ export default function Navbar() {
                 >
                   <img
                     src={result.cover_image}
+                    onError={onImageError}
                     alt={result.title}
                     className="result-cover"
                   />

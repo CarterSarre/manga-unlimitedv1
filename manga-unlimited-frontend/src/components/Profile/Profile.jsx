@@ -4,18 +4,23 @@ import { useAuth } from "../../authContext";
 import { Link } from "react-router-dom";
 import "./Profile.css";
 
+/**
+ * Profile Component
+ * @returns {JSX.Element} Profile Component
+ */
 const Profile = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const [userStats, setUserStats] = useState(null);
-  const { user, updateUser } = useAuth();
-  const [username, setUsername] = useState(user.username);
-  const [isChangingPassword, setIsChangingPassword] = useState(false);
-  const [currentPassword, setCurrentPassword] = useState("");
-  const [newPassword, setNewPassword] = useState("");
-  const [passwordConfirm, setPasswordConfirm] = useState("");
-  const [error, setError] = useState(null);
-  const [success, setSuccess] = useState(null);
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const [userStats, setUserStats] = useState(null); // State for user stats
+  const { user, updateUser } = useAuth(); // Get user from auth context
+  const [username, setUsername] = useState(user.username); // State for username
+  const [isChangingPassword, setIsChangingPassword] = useState(false); // State for changing password
+  const [currentPassword, setCurrentPassword] = useState(""); // State for current password
+  const [newPassword, setNewPassword] = useState(""); // State for new password
+  const [passwordConfirm, setPasswordConfirm] = useState(""); // State for password confirm
+  const [error, setError] = useState(null); // State for error message
+  const [success, setSuccess] = useState(null); // State for success message
 
+  // Fetch user stats
   useEffect(() => {
     const fetchUserStats = async () => {
       try {
@@ -29,6 +34,7 @@ const Profile = () => {
     fetchUserStats();
   }, [user.user_id]);
 
+  // Handle form submission
   const handleFormSubmit = async (e) => {
     e.preventDefault();
 
@@ -57,6 +63,7 @@ const Profile = () => {
     }
   };
 
+  // Handle toggling password change form
   const handleToggleChangePassword = () => {
     if (isChangingPassword) {
       setCurrentPassword("");
@@ -67,6 +74,7 @@ const Profile = () => {
     setIsChangingPassword(!isChangingPassword);
   };
 
+  // If user stats are not loaded, return loading message
   if (!userStats) return <p>Loading...</p>;
 
   return (

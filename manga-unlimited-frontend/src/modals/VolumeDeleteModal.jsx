@@ -1,6 +1,10 @@
 import React from "react";
 import "./Modal.css";
 
+/**
+ * Volume Delete Modal Component
+ * @returns {JSX.Element} Volume Delete Modal Component
+ */
 const VolumeDeleteModal = ({ isOpen, onConfirm, onCancel }) => {
   if (!isOpen) return null;
 

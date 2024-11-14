@@ -1,12 +1,7 @@
 const { Builder, By, until } = require("selenium-webdriver");
 const chrome = require("selenium-webdriver/chrome");
 
-(async function forgotPasswordTest() {
-  let driver = await new Builder()
-    .forBrowser("chrome")
-    .setChromeOptions(new chrome.Options())
-    .build();
-
+async function forgotPasswordTest(driver) {
   try {
     await driver.get("http://localhost:5173/forgot-password");
 
@@ -31,8 +26,9 @@ const chrome = require("selenium-webdriver/chrome");
 
     console.log("Forgot Password test passed!");
   } catch (error) {
-    console.error(`Test failed: ${error}`);
-  } finally {
-    await driver.quit();
+    console.error(`Forgot Password test failed: ${error}`);
+    throw error;
   }
-})();
+}
+
+module.exports = { forgotPasswordTest };

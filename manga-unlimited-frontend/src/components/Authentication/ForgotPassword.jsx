@@ -5,18 +5,24 @@ import { validateEmail } from "../../utils/validator";
 import "./Authentication.css";
 import { fetchData } from "../../utils/apiUtils";
 
+/**
+ * Forgot Password Component
+ * @returns {JSX.Element} Forgot Password Component
+ */
 const ForgotPassword = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const [email, setEmail] = useState("");
-  const [isButtonDisabled, setIsButtonDisabled] = useState(true);
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const [email, setEmail] = useState(""); // State for email input
+  const [isButtonDisabled, setIsButtonDisabled] = useState(true); // State for button disabled state
+  const [loading, setLoading] = useState(false); // State for loading state
+  const [success, setSuccess] = useState(""); // State for success message
+  const [error, setError] = useState(""); // State for error message
 
+  // Validate email input
   useEffect(() => {
     setIsButtonDisabled(!validateEmail(email));
   }, [email]);
 
+  // Handle form submission
   const handleSubmit = async (event) => {
     event.preventDefault();
     setLoading(true);

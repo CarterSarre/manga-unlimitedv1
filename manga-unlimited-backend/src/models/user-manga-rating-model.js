@@ -3,6 +3,7 @@ const sequelize = require("../config/database");
 const Manga = require("./manga-model");
 const User = require("./user-model");
 
+// Define the user manga rating model with its attributes: rating_id, user_id, manga_id, and rating
 const UserRatingManga = sequelize.define(
   "UserRatingManga",
   {
@@ -31,7 +32,9 @@ const UserRatingManga = sequelize.define(
   }
 );
 
+// Associate the user manga rating with the user and manga tables
 UserRatingManga.belongsTo(User, { foreignKey: "user_id" });
 UserRatingManga.belongsTo(Manga, { foreignKey: "manga_id" });
 
+// Export the user manga rating model
 module.exports = UserRatingManga;

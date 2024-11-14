@@ -3,20 +3,24 @@ import { fetchData } from "../../utils/apiUtils";
 import { useParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../../authContext";
 
+/**
+ * Edit Forum Post Component
+ * @returns {JSX.Element} Edit Forum Post Component
+ */
 const EditForumPost = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const { user } = useAuth();
-  const { id } = useParams();
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
-  const navigate = useNavigate();
-
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const { user } = useAuth(); // Get user from auth context
+  const { id } = useParams(); // Get post ID from URL params
+  const [success, setSuccess] = useState(""); // State for success message
+  const [error, setError] = useState(""); // State for error message
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
   const [formData, setFormData] = useState({
     user_id: user.user_id,
     title: "",
     description: "",
-  });
+  }); // State for form data
 
+  // Fetch post data
   useEffect(() => {
     const fetchPostData = async () => {
       try {
@@ -41,11 +45,13 @@ const EditForumPost = () => {
     fetchPostData();
   }, [id, apiUrl, user.user_id, user.isAdmin, navigate]);
 
+  // Handle form change
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -58,17 +64,17 @@ const EditForumPost = () => {
         body: JSON.stringify(formData),
       };
 
-      const post = await fetchData(`${apiUrl}/forum-post`, options);
+      await fetchData(`${apiUrl}/forum-post/${id}`, options);
 
       setError("");
-      setSuccess("Forum post created successfully!");
+      setSuccess("Forum post edited successfully!");
 
       setTimeout(() => {
         navigate(`/forums/${id}`);
       }, 2000);
     } catch (error) {
       console.error("Error:", error);
-      setError("An error occurred while adding the manga.");
+      setError(error.message || "An error occurred while editting forum post.");
     }
   };
 

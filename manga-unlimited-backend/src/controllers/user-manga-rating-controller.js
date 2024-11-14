@@ -1,6 +1,13 @@
 const Sequelize = require("sequelize");
 const UserRatingManga = require("../models/user-manga-rating-model");
 
+/**
+ * Get a user's rating for a manga
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns JSON Object of user's rating for a manga
+ * @throws {Error} 500 - Internal Server Error
+ */
 const getRating = async (req, res) => {
   const { mangaId, userId } = req.params;
   try {
@@ -17,6 +24,13 @@ const getRating = async (req, res) => {
   }
 };
 
+/**
+ * Add or update a user's rating for a manga
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully added or updated rating
+ * @throws {Error} 500 - Internal Server Error
+ */
 const addOrUpdateRating = async (req, res) => {
   const { mangaId, userId } = req.params;
   const { rating } = req.body;
@@ -37,6 +51,13 @@ const addOrUpdateRating = async (req, res) => {
   }
 };
 
+/**
+ * Delete a user's rating for a manga
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully deleted rating
+ * @throws {Error} 500 - Internal Server Error
+ */
 const deleteRating = async (req, res) => {
   const { mangaId, userId } = req.params;
 
@@ -58,6 +79,7 @@ const deleteRating = async (req, res) => {
   }
 };
 
+// Export all functions
 module.exports = {
   getRating,
   addOrUpdateRating,

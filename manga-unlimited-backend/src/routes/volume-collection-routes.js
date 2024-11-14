@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const volumeCollectionController = require("../controllers/volume-collection-controller");
 
+// Routes for volume collection
 router.post(
   "/collection/volume/:userId/:volumeId",
   volumeCollectionController.addVolumeToCollection

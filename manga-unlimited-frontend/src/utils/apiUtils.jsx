@@ -1,3 +1,9 @@
+/**
+ * Fetch data from the API
+ * @param {string} url - The URL to fetch data from
+ * @param {object} options - The options for the fetch request
+ * @returns {Promise<object>} The fetched data
+ */
 export const fetchData = async (url, options) => {
   try {
     const response = await fetch(url, options);

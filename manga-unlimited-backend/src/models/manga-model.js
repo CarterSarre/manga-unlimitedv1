@@ -1,6 +1,7 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
 
+// Define the manga model with its attributes: manga_id, title, author, genre, synopsis, publish_Date, cover_image, and rating
 const Manga = sequelize.define(
   "Manga",
   {
@@ -45,6 +46,7 @@ const Manga = sequelize.define(
   }
 );
 
+// Associate the manga with the volume, manga collection, volume collection, user ratings manga, featured manga, manga comments, and user ratings manga tables
 Manga.associate = (models) => {
   Manga.hasMany(models.Volume, { foreignKey: "manga_id" });
   Manga.hasMany(models.MangaCollection, {
@@ -57,4 +59,5 @@ Manga.associate = (models) => {
   Manga.hasMany(models.UserRatingsManga, { foreignKey: "manga_id" });
 };
 
+// Export the manga model
 module.exports = Manga;

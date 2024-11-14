@@ -2,12 +2,7 @@ const { Builder, By, until } = require("selenium-webdriver");
 const chrome = require("selenium-webdriver/chrome");
 const assert = require("assert");
 
-(async function loginTest() {
-  let driver = await new Builder()
-    .forBrowser("chrome")
-    .setChromeOptions(new chrome.Options())
-    .build();
-
+async function loginTest(driver) {
   try {
     await driver.get("http://localhost:5173/login");
 
@@ -41,7 +36,8 @@ const assert = require("assert");
     );
   } catch (error) {
     console.error("Login test failed:", error);
-  } finally {
-    await driver.quit();
+    throw error;
   }
-})();
+}
+
+module.exports = { loginTest };

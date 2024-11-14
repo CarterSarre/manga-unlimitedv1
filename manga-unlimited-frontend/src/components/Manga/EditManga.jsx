@@ -4,8 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { validateCoverImageUrl } from "../../utils/validator";
 
 const EditManga = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
   const [formData, setFormData] = useState({
     title: "",
     author: "",
@@ -13,13 +12,14 @@ const EditManga = () => {
     synopsis: "",
     publishDate: "",
     coverImage: "",
-  });
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
-  const { id } = useParams();
+  }); // State for form data
+  const [mangaTitle, setMangaTitle] = useState(""); // State for manga title
+  const [success, setSuccess] = useState(""); // State for success message
+  const [error, setError] = useState(""); // State for error message
+  const { id } = useParams(); // Get manga ID from URL params
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
 
-  const navigate = useNavigate();
-
+  // Fetch manga data
   useEffect(() => {
     const fetchMangaData = async () => {
       try {
@@ -32,6 +32,7 @@ const EditManga = () => {
           publishDate: manga.publish_Date,
           coverImage: manga.cover_image,
         });
+        setMangaTitle(manga.title);
       } catch (error) {
         console.error("Error fetching manga data: ", error.message);
         setError("Failed to load manga data.");
@@ -41,14 +42,17 @@ const EditManga = () => {
     fetchMangaData();
   }, [id]);
 
+  // Handle form change
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Validate cover image URL
     if (!validateCoverImageUrl(formData.coverImage)) {
       setError("Cover image URL must end with .jpg, .jpeg, or .png");
       return;
@@ -63,7 +67,7 @@ const EditManga = () => {
         body: JSON.stringify(formData),
       };
 
-      await fetchData(`${apiUrl}/manga/${mangaId}`, options);
+      await fetchData(`${apiUrl}/manga/${id}`, options);
 
       setError("");
       setSuccess("Manga updated successfully!");
@@ -89,7 +93,7 @@ const EditManga = () => {
   return (
     <div className="edit-manga-wrapper">
       <form onSubmit={handleSubmit}>
-        <h1>Edit {formData.title}</h1>
+        <h1>Edit {mangaTitle}</h1>
 
         <div className="manga-input-box">
           <label>Title:</label>

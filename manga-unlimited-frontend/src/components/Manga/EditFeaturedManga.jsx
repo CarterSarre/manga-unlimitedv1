@@ -4,15 +4,16 @@ import { useNavigate } from "react-router-dom";
 import "./FeaturedManga.css";
 
 const EditFeaturedManga = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const [featuredManga, setFeaturedManga] = useState([]);
-  const [allManga, setAllManga] = useState([]);
-  const [updatedFeaturedManga, setUpdatedFeaturedManga] = useState([]);
-  const navigate = useNavigate();
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const [featuredManga, setFeaturedManga] = useState([]); // State for featured manga
+  const [allManga, setAllManga] = useState([]); // State for all manga
+  const [updatedFeaturedManga, setUpdatedFeaturedManga] = useState([]); // State for updated featured manga
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
+  const [success, setSuccess] = useState(""); // State for success message
+  const [error, setError] = useState(""); // State for error message
+  const [loading, setLoading] = useState(true); // State for loading state
 
+  // Fetch featured manga and all manga data
   useEffect(() => {
     const fetchFeaturedMangaData = async () => {
       setLoading(true);
@@ -37,12 +38,14 @@ const EditFeaturedManga = () => {
     fetchFeaturedMangaData();
   }, [apiUrl]);
 
+  // Handle manga change
   const handleMangaChange = (index, mangaId) => {
     const updatedList = [...updatedFeaturedManga];
     updatedList[index] = mangaId;
     setUpdatedFeaturedManga(updatedList);
   };
 
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 

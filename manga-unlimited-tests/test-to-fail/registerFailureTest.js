@@ -2,12 +2,7 @@ const { Builder, By, until } = require("selenium-webdriver");
 const chrome = require("selenium-webdriver/chrome");
 const assert = require("assert");
 
-(async function registerFailureTest() {
-  let driver = await new Builder()
-    .forBrowser("chrome")
-    .setChromeOptions(new chrome.Options())
-    .build();
-
+async function registerFailureTest(driver) {
   try {
     await driver.get("http://localhost:5173/register");
 
@@ -168,7 +163,8 @@ const assert = require("assert");
     console.log("Register Failure test passed: Correct error messages found.");
   } catch (error) {
     console.error("Test failed: ", error);
-  } finally {
-    await driver.quit();
+    throw error;
   }
-})();
+}
+
+module.exports = { registerFailureTest };

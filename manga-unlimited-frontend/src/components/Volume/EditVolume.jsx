@@ -3,9 +3,12 @@ import { fetchData } from "../../utils/apiUtils";
 import { useParams, useNavigate } from "react-router-dom";
 import { validateCoverImageUrl } from "../../utils/validator";
 
+/**
+ * Edit Volume Component
+ * @returns {JSX.Element} Edit Volume Component
+ */
 const EditVolume = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
   const [formData, setFormData] = useState({
     title: "",
     author: "",
@@ -13,13 +16,14 @@ const EditVolume = () => {
     synopsis: "",
     publishDate: "",
     coverImage: "",
-  });
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
-  const { id } = useParams();
+  }); // state for form data
+  const [volumeTitle, setVolumeTitle] = useState(""); // state for volume title
+  const [success, setSuccess] = useState(""); // state for success message
+  const [error, setError] = useState(""); // // State for error message
+  const { id } = useParams(); // Get the id from the URL params
+  const navigate = useNavigate(); // Use navigate hook to navigate to the volume page
 
-  const navigate = useNavigate();
-
+  // Fetch volume data
   useEffect(() => {
     const fetchVolumeData = async () => {
       try {
@@ -33,6 +37,7 @@ const EditVolume = () => {
           publishDate: volume.publish_Date,
           coverImage: volume.cover_image,
         });
+        setVolumeTitle(volume.title);
       } catch (error) {
         console.error("Failed to fetch volume data:", error);
         setError(error.message || "Failed to load volume data.");
@@ -42,11 +47,13 @@ const EditVolume = () => {
     fetchVolumeData();
   }, [id]);
 
+  // Handle form change
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -81,7 +88,7 @@ const EditVolume = () => {
   return (
     <div className="add-new-manga-wrapper">
       <form onSubmit={handleSubmit}>
-        <h1>Edit {formData.title}</h1>
+        <h1>Edit {volumeTitle}</h1>
 
         <div className="manga-input-box">
           <label>Title:</label>

@@ -3,13 +3,19 @@ import { Link, useNavigate } from "react-router-dom";
 import { fetchData } from "../../utils/apiUtils";
 import "./Home.css";
 import { useAuth } from "../../authContext";
-const Home = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const [featuredManga, setFeaturedManga] = useState([]);
-  const [error, setError] = useState(null);
-  const { user } = useAuth();
-  const navigate = useNavigate();
 
+/**
+ * Home Component
+ * @returns {JSX.Element} Home Component
+ */
+const Home = () => {
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const [featuredManga, setFeaturedManga] = useState([]); // State for featured manga
+  const [error, setError] = useState(null); // State for error message
+  const { user } = useAuth(); // Get user from auth context
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
+
+  // Fetch featured manga
   useEffect(() => {
     const fetchFeaturedManga = async () => {
       try {
@@ -24,6 +30,7 @@ const Home = () => {
     fetchFeaturedManga();
   }, []);
 
+  // Handle manga click
   const handleMangaClick = (manga_id) => {
     navigate(`/manga/${manga_id}`);
   };
@@ -33,6 +40,7 @@ const Home = () => {
       <h1>Welcome to Manga Unlimited!</h1>
       <h2>Featured Manga</h2>
 
+      {error && <p className="error">{error}</p>}
       {user && user.isAdmin && (
         <Link to="/admin/manga/featured/edit" className="edit-featured-manga">
           Edit

@@ -2,6 +2,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./ErrorPages.css";
 
+/**
+ * Not Found Component
+ * @returns {JSX.Element} Not Found Component
+ */
 const NotFound = () => {
   return (
     <div className="not-found-wrapper">

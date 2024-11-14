@@ -1,6 +1,13 @@
 const ForumComment = require("../models/forum-comment-model");
 const User = require("../models/user-model");
 
+/**
+ * Get all comments for a post
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns JSON Array of comments for a post
+ * @throws {Error} 500 - Internal Server Error
+ */
 const getPostComments = async (req, res) => {
   const { post_id } = req.params;
 
@@ -20,6 +27,13 @@ const getPostComments = async (req, res) => {
   }
 };
 
+/**
+ * Post a comment on a forum post
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 201 - Successfully posted comment
+ * @throws {Error} 500 - Internal Server Error
+ */
 const postPostComment = async (req, res) => {
   const { user_id, comment } = req.body;
   const { post_id } = req.params;
@@ -44,6 +58,13 @@ const postPostComment = async (req, res) => {
   }
 };
 
+/**
+ * Update a comment on a forum post
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully updated comment
+ * @throws {Error} 500 - Internal Server Error
+ */
 const updatePostComment = async (req, res) => {
   const { comment_id } = req.params;
   const { comment } = req.body;
@@ -72,6 +93,13 @@ const updatePostComment = async (req, res) => {
   }
 };
 
+/**
+ * Delete a comment on a forum post
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully deleted comment
+ * @throws {Error} 500 - Internal Server Error
+ */
 const deletePostComment = async (req, res) => {
   const { comment_id } = req.params;
 
@@ -87,14 +115,13 @@ const deletePostComment = async (req, res) => {
     }
   } catch (error) {
     console.error("Error when deleting forum comment :", error);
-    res
-      .status(500)
-      .json({
-        error: "An error has occurred while deleting forum post comment.",
-      });
+    res.status(500).json({
+      error: "An error has occurred while deleting forum post comment.",
+    });
   }
 };
 
+// Export all functions
 module.exports = {
   getPostComments,
   postPostComment,

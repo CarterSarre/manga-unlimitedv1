@@ -1,3 +1,4 @@
+/* Forum Styles */
 .forum-wrapper-header {
     display: flex;
     justify-content: space-between;
@@ -92,7 +93,7 @@
     padding: 2rem;
     border-radius: 8px;
     width: 100%;
-    max-width: 400px;
+    max-width: 600px;
 }
 
 .add-new-post-wrapper button{
@@ -118,7 +119,7 @@
 }
 
 .post-input-box input, .post-input-box textarea{
-    width: 95%;
+    width: 97%;
     padding: 0.75rem;
     border: 1px solid #333;
     border-radius: 4px;

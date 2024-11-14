@@ -5,11 +5,16 @@ import { useNavigate } from "react-router-dom";
 import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
 import { fetchData } from "../../utils/apiUtils";
 
+/**
+ * Collection component
+ * @returns {JSX.Element}
+ */
 const Collection = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const [mangaCollection, setMangaCollection] = useState([]);
-  const [error, setError] = useState(null);
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const [mangaCollection, setMangaCollection] = useState([]); // State for manga collection
+  const [error, setError] = useState(null); // State for error message
   const [filters, setFilters] = useState({
+    // State for filters
     title: "",
     genre: "",
     sortBy: "title",
@@ -17,10 +22,11 @@ const Collection = () => {
     page: 1,
     limit: 8,
   });
-  const [totalPages, setTotalPages] = useState(1);
-  const navigate = useNavigate();
-  const { user } = useAuth();
+  const [totalPages, setTotalPages] = useState(1); // State for total pages
+  const navigate = useNavigate(); // Navigate function from react-router-dom
+  const { user } = useAuth(); // Use auth context from authContext.js
 
+  // Fetch collection data
   const fetchCollection = async () => {
     try {
       const query = new URLSearchParams(filters).toString();
@@ -35,6 +41,7 @@ const Collection = () => {
     }
   };
 
+  // Update filters based on URL parameters
   useEffect(() => {
     const query = new URLSearchParams(navigate.search);
     const title = query.get("title") || "";
@@ -54,10 +61,12 @@ const Collection = () => {
     });
   }, [navigate.search]);
 
+  // Fetch collection data when filters change
   useEffect(() => {
     fetchCollection();
   }, [filters]);
 
+  // Handle filter change
   const handleFilterChange = (e) => {
     const { name, value } = e.target;
     setFilters((prevFilters) => ({
@@ -67,6 +76,7 @@ const Collection = () => {
     }));
   };
 
+  // Handle page change
   const handlePageChange = (newPage) => {
     setFilters((prevFilters) => ({
       ...prevFilters,
@@ -79,8 +89,15 @@ const Collection = () => {
     });
   };
 
+  // Handle manga click
   const handleMangaClick = (manga_id) => {
     navigate(`/manga/${manga_id}`);
+  };
+
+  // Handle image error
+  const onImageError = (e) => {
+    e.target.src =
+      "https://mangaunlimitedimages.blob.core.windows.net/manga-covers/no-image-available.png";
   };
 
   return (
@@ -151,6 +168,7 @@ const Collection = () => {
               >
                 <img
                   src={manga.cover_image}
+                  onError={onImageError}
                   alt={manga.title}
                   className="manga-cover"
                 />
@@ -169,6 +187,7 @@ const Collection = () => {
             <div className="pagination-container">
               <div className="pagination">
                 <button
+                  className="pagination-button-left"
                   onClick={() => handlePageChange(filters.page - 1)}
                   disabled={filters.page === 1}
                 >
@@ -186,6 +205,7 @@ const Collection = () => {
                   )
                 )}
                 <button
+                  className="pagination-button-right"
                   onClick={() => handlePageChange(filters.page + 1)}
                   disabled={filters.page === totalPages}
                 >

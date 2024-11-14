@@ -1,8 +1,8 @@
 const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
-const Volume = require("./volume-model");
 const User = require("./user-model");
 
+// Define the volume comment model with its attributes: comment_id, volume_id, user_id, comment, and date_posted
 const VolumeComments = sequelize.define(
   "VolumeComments",
   {
@@ -42,6 +42,8 @@ const VolumeComments = sequelize.define(
   }
 );
 
+// Associate the volume comment with the user and volume tables
 VolumeComments.belongsTo(User, { foreignKey: "user_id" });
 
+// Export the volume comment model
 module.exports = VolumeComments;

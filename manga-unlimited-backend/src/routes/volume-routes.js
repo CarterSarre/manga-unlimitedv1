@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const VolumeController = require("../controllers/volume-controller");
 
+// Routes for volume
 router.get("/volume", VolumeController.getAllVolume);
 router.get("/volume/:id", VolumeController.getVolumeById);
 router.get("/volume/manga/:id", VolumeController.getAllVolumesByMangaId);

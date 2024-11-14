@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const volumeCommentController = require("../controllers/volume-comment-controller");
 
+// Routes for volume comments
 router.get(
   "/volume/:volume_id/comments",
   volumeCommentController.getVolumeComments

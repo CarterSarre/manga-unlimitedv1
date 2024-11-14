@@ -1,3 +1,4 @@
+/* Comments Section Styles */
 .comments-wrapper {
     overflow-y: scroll;
     overflow-x: hidden;
@@ -11,7 +12,7 @@
     border: 1px solid #ffffff;
 }
   
-.comment-input {
+.comment-input, .comment-edit-input {
     width: 100%;
     border: 1px solid #ffffff;
     border-radius: 8px;
@@ -95,6 +96,7 @@
     background-color: #FF0000;
 }
 
+/* Responsive Styles */
 @media (max-width: 575px) {
   
     .comment-input {

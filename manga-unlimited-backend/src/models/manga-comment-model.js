@@ -3,6 +3,7 @@ const sequelize = require("../config/database");
 const Manga = require("./manga-model");
 const User = require("./user-model");
 
+// Define the manga comment model with its attributes: comment_id, manga_id, user_id, comment, and date_posted
 const MangaComments = sequelize.define(
   "MangaComments",
   {
@@ -42,7 +43,9 @@ const MangaComments = sequelize.define(
   }
 );
 
+// Associate the manga comment with the user and manga tables
 MangaComments.belongsTo(User, { foreignKey: "user_id" });
 MangaComments.belongsTo(Manga, { foreignKey: "manga_id" });
 
+// Export the manga comment model
 module.exports = MangaComments;

@@ -2,6 +2,10 @@ import React from "react";
 import { Link } from "react-router-dom";
 import "./Navbar.css";
 
+/**
+ * Burger Menu Component
+ * @returns {JSX.Element} Burger Menu Component
+ */
 export default function BurgerMenu({ isLoggedIn, handleCollectionClick }) {
   return (
     <div className="burger-menu-content">

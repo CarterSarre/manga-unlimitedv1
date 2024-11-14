@@ -2,6 +2,7 @@ const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
 const User = require("./user-model");
 
+// Define the forum model with its attributes: post_id, user_id, title, description, and date_posted
 const Forum = sequelize.define(
   "Forum",
   {
@@ -38,6 +39,8 @@ const Forum = sequelize.define(
   }
 );
 
+// Associate the forum with the user table
 Forum.belongsTo(User, { foreignKey: "user_id" });
 
+// Export the forum model
 module.exports = Forum;

@@ -2,8 +2,8 @@ const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
 const Manga = require("./manga-model");
 const User = require("./user-model");
-const Volume = require("./volume-model");
 
+// Define the volume collection model with its attributes: user_id, volume_id, manga_id, and status
 const VolumeCollection = sequelize.define(
   "VolumeCollection",
   {
@@ -42,7 +42,9 @@ const VolumeCollection = sequelize.define(
   }
 );
 
+// Associate the volume collection with the user, manga, and volume tables
 VolumeCollection.belongsTo(User, { foreignKey: "user_id" });
 VolumeCollection.belongsTo(Manga, { foreignKey: "manga_id" });
 
+// Export the volume collection model
 module.exports = VolumeCollection;

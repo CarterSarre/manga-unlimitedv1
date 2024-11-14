@@ -1,6 +1,10 @@
 import React from "react";
 import "./Modal.css";
 
+/**
+ * Comment Delete Modal Component
+ * @returns {JSX.Element} Comment Delete Modal Component
+ */
 const CommentDeleteModal = ({ isOpen, onConfirm, onCancel }) => {
   if (!isOpen) return null;
 

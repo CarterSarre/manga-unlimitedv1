@@ -1,12 +1,7 @@
 const { Builder, By, until } = require("selenium-webdriver");
 const chrome = require("selenium-webdriver/chrome");
 
-(async function testNavbarOnAllPages() {
-  let driver = await new Builder()
-    .forBrowser("chrome")
-    .setChromeOptions(new chrome.Options())
-    .build();
-
+async function navbarTest(driver) {
   const routes = [
     "/",
     "/login",
@@ -45,7 +40,7 @@ const chrome = require("selenium-webdriver/chrome");
     console.log("Navbar test passed: Navbar is displayed on all pages.");
   } catch (error) {
     console.error(`Test failed: ${error}`);
-  } finally {
-    await driver.quit();
   }
-})();
+}
+
+module.exports = { navbarTest };

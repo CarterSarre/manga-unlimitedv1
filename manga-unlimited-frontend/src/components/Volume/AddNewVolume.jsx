@@ -3,9 +3,12 @@ import { fetchData } from "../../utils/apiUtils";
 import { useLocation, useNavigate } from "react-router-dom";
 import { validateCoverImageUrl } from "../../utils/validator";
 
+/**
+ * Add new volume form
+ * @returns {JSX.Element}
+ */
 const AddNewVolume = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
   const [formData, setFormData] = useState({
     mangaId: "",
     title: "",
@@ -14,15 +17,15 @@ const AddNewVolume = () => {
     synopsis: "",
     publishDate: "",
     coverImage: "",
-  });
-  const [mangaList, setMangaList] = useState([]);
-  const [isMangaSelected, setIsMangaSelected] = useState(false);
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
+  }); // Form data state
+  const [mangaList, setMangaList] = useState([]); // Manga list state
+  const [isMangaSelected, setIsMangaSelected] = useState(false); // Manga selection state
+  const [success, setSuccess] = useState(""); // Success message state
+  const [error, setError] = useState(""); // Error message state
+  const location = useLocation(); // Use location hook to get the current URL
+  const navigate = useNavigate(); // Use navigate hook to navigate to the manga page
 
-  const location = useLocation();
-  const navigate = useNavigate();
-
+  // Fetch manga list
   useEffect(() => {
     const fetchMangaList = async () => {
       try {
@@ -37,6 +40,7 @@ const AddNewVolume = () => {
     fetchMangaList();
   }, []);
 
+  // Set form data based on if there is a mangaId in the URL state
   useEffect(() => {
     if (location.state && location.state.mangaId) {
       setFormData({
@@ -53,11 +57,13 @@ const AddNewVolume = () => {
     }
   }, [location.state]);
 
+  // Handle form change
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 

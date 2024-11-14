@@ -3,24 +3,29 @@ import { fetchData } from "../../utils/apiUtils";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../authContext";
 
+/**
+ * Create Forum Post Component
+ * @returns {JSX.Element} Create Forum Post Component
+ */
 const CreateForumPost = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const { user } = useAuth();
-
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const { user } = useAuth(); // Get user from auth context
   const [formData, setFormData] = useState({
     user_id: user.user_id,
     title: "",
     description: "",
-  });
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
-  const navigate = useNavigate();
+  }); // State for form data
+  const [success, setSuccess] = useState(""); // State for success message
+  const [error, setError] = useState(""); // State for error message
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
 
+  // Handle form change
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -43,7 +48,7 @@ const CreateForumPost = () => {
       }, 2000);
     } catch (error) {
       console.error("Error:", error);
-      setError("An error occurred while adding the manga.");
+      setError(error.message || "An error occurred while creating forum post.");
     }
   };
 

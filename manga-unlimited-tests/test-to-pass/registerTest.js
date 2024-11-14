@@ -1,14 +1,8 @@
 const { Builder, By, until } = require("selenium-webdriver");
 const chrome = require("selenium-webdriver/chrome");
 const assert = require("assert");
-const { timeStamp } = require("console");
 
-(async function registerTest() {
-  let driver = await new Builder()
-    .forBrowser("chrome")
-    .setChromeOptions(new chrome.Options())
-    .build();
-
+async function registerTest(driver) {
   try {
     await driver.get("http://localhost:5173/register");
 
@@ -48,7 +42,7 @@ const { timeStamp } = require("console");
     console.log("Register test passed: User successfully registered.");
   } catch (error) {
     console.error("Register test failed: ", error);
-  } finally {
-    await driver.quit();
   }
-})();
+}
+
+module.exports = { registerTest };

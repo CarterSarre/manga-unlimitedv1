@@ -11,21 +11,26 @@ import {
 } from "../../utils/validator";
 import "./Authentication.css";
 
+/**
+ * Register Component
+ * @returns {JSX.Element} Register Component
+ */
 const Register = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-  const navigate = useNavigate();
-  const [username, setUsername] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [passwordConfirm, setPasswordConfirm] = useState("");
-  const [showPassword, setShowPassword] = useState(false);
-  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
-  const [isButtonDisabled, setIsButtonDisabled] = useState(true);
-  const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
-  const [loading, setLoading] = useState(false);
-  const { user, login } = useAuth();
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
+  const [username, setUsername] = useState(""); // State for username input
+  const [email, setEmail] = useState(""); // State for email input
+  const [password, setPassword] = useState(""); // State for password input
+  const [passwordConfirm, setPasswordConfirm] = useState(""); // State for password confirmation input
+  const [showPassword, setShowPassword] = useState(false); // State for password visibility
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false); // State for password confirmation visibility
+  const [isButtonDisabled, setIsButtonDisabled] = useState(true); // State for button disabled state
+  const [error, setError] = useState(""); // State for error message
+  const [success, setSuccess] = useState(""); // State for success message
+  const [loading, setLoading] = useState(false); // State for loading state
+  const { user, login } = useAuth(); // Use auth context from authContext.js
 
+  // Use useEffect hook to check if user is logged in
   useEffect(() => {
     if (user) {
       setTimeout(() => {
@@ -34,6 +39,7 @@ const Register = () => {
     }
   }, [user, navigate]);
 
+  // Validate form inputs
   useEffect(() => {
     const isFormValid = username && email && password && passwordConfirm;
     setIsButtonDisabled(!isFormValid);
@@ -43,11 +49,13 @@ const Register = () => {
     e.preventDefault();
     setLoading(true);
 
+    // Handle validation error
     const handleValidationError = (errorMessage) => {
       setError(errorMessage);
       setLoading(false);
     };
 
+    // Validate username
     if (!validateUsername(username)) {
       handleValidationError(
         "Username must be 3-15 characters long and can only contain letters, numbers, and underscores."
@@ -55,11 +63,13 @@ const Register = () => {
       return;
     }
 
+    // Validate email
     if (!validateEmail(email)) {
       handleValidationError("Email is invalid.");
       return;
     }
 
+    // Validate password
     if (!validatePassword(password)) {
       handleValidationError(
         "Password must be at least 8 characters long and can only contain letters, numbers, and underscores."
@@ -67,6 +77,7 @@ const Register = () => {
       return;
     }
 
+    // Validate password confirmation
     if (!validatePasswordMatch(password, passwordConfirm)) {
       handleValidationError("Passwords do not match.");
       return;

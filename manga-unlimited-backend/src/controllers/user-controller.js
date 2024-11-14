@@ -14,8 +14,9 @@ const {
   validatePassword,
 } = require("../utils/validator");
 
-const secret = process.env.JWT_SECRET;
+const secret = process.env.JWT_SECRET; // Get JWT secret from environment variable
 
+// Create transporter for sending emails
 const transporter = nodemailer.createTransport({
   service: "Gmail",
   auth: {
@@ -24,20 +25,31 @@ const transporter = nodemailer.createTransport({
   },
 });
 
+/**
+ * Register a new user
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 201 - Successfully registered user
+ * @throws {Error} 500 - Internal Server Error
+ */
 const register = async (req, res) => {
   const { username, email, password, password_confirm } = req.body;
 
   try {
+    // Check if email is valid
     if (!validateEmail(email)) {
       return res.status(400).json({ error: "Invalid email format." });
     }
 
+    // Check if username is valid
     if (!validateUsername(username)) {
       return res.status(400).json({
         error:
           "Username must be between 3 and 15 characters long and can only contain letters, numbers, and underscores.",
       });
     }
+
+    // Check if a user with the same username or email already exists
     const existingUser = await User.findOne({
       where: {
         [Op.or]: [{ username: username }, { email: email }],
@@ -54,10 +66,12 @@ const register = async (req, res) => {
       }
     }
 
+    // Check if passwords match
     if (password !== password_confirm) {
       return res.status(400).json({ error: "Passwords do not match." });
     }
 
+    // Check if password is valid
     if (!validatePassword(password)) {
       return res.status(400).json({
         error:
@@ -65,18 +79,22 @@ const register = async (req, res) => {
       });
     }
 
+    // Hash password
     const hashedPassword = await bcrypt.hash(password, 10);
 
+    // Create new user
     const newUser = await User.create({
       username,
       email,
       password: hashedPassword,
     });
 
+    // Generate JWT token for the new user
     const token = jwt.sign({ user_id: newUser.user_id }, secret, {
       expiresIn: "1h",
     });
 
+    // Send welcome email to new user
     await transporter.sendMail({
       to: email,
       from: `Manga Unlimited <${process.env.MAIL_EMAIL}>`,
@@ -98,7 +116,7 @@ const register = async (req, res) => {
                   <p style="color: #555555; font-size: 16px;">Thank you for registering with Manga Unlimited! We’re excited to have you join our community of manga enthusiasts.</p>
                   <p style="color: #555555; font-size: 16px;">Here are a few things to get you started:</p>
                   <ul style="color: #555555; font-size: 16px;">
-                      <li><a href="${process.env.FRONTEND_URL}/browse" style="color: #444; text-decoration: none;">Browse our manga collection</a></li>
+                      <li><a href="${process.env.FRONTEND_URL}/manga/browse" style="color: #444; text-decoration: none;">Browse our manga collection</a></li>
                       <li><a href="${process.env.FRONTEND_URL}/forums" style="color: #444; text-decoration: none;">Join the discussion in our forums</a></li>
                   </ul>
                   <p style="color: #555555; font-size: 16px; margin-top: 20px;">Happy Collecting!</p>
@@ -109,6 +127,7 @@ const register = async (req, res) => {
     `,
     });
 
+    // Return success message and JWT token
     res.status(201).json({
       token,
       user_id: newUser.user_id,
@@ -123,26 +142,37 @@ const register = async (req, res) => {
   }
 };
 
+/**
+ * Login a user
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully logged in user
+ * @throws {Error} 500 - Internal Server Error
+ */
 const login = async (req, res) => {
   const { identifier, password } = req.body;
 
   try {
+    // Find user by email or username
     const user = await User.findOne({
       where: {
         [Op.or]: [{ email: identifier }, { username: identifier }],
       },
     });
 
+    // Check if user exists and password is correct
     if (!user || !(await bcrypt.compare(password, user.password))) {
       return res
         .status(401)
         .json({ error: "Invalid email/username or password" });
     }
 
+    // Generate JWT token for the user
     const token = jwt.sign({ user_id: user.user_id }, secret, {
       expiresIn: "1h",
     });
 
+    // Return success message and JWT token
     res.json({
       token,
       user_id: user.user_id,
@@ -158,18 +188,30 @@ const login = async (req, res) => {
   }
 };
 
+/**
+ * Send a password reset email to a user
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully sent password reset email
+ * @throws {Error} 500 - Internal Server Error
+ */
 const forgotPassword = async (req, res) => {
   const { email } = req.body;
 
   try {
+    // Find user by email
     const user = await User.findOne({ where: { email } });
+
+    // Check if user exists
     if (user) {
       const token = crypto.randomBytes(20).toString("hex");
       user.reset_password_token = token;
       user.reset_password_expires = Date.now() + 3600000;
       await user.save();
 
-      const resetURL = `${process.env.FRONTEND_URL}/reset-password/${token}`;
+      const resetURL = `${process.env.FRONTEND_URL}/reset-password/${token}`; // Generate reset URL
+
+      // Send password reset email to user
       await transporter.sendMail({
         to: email,
         from: `Manga Unlimited <${process.env.MAIL_EMAIL}>`,
@@ -204,6 +246,7 @@ const forgotPassword = async (req, res) => {
       });
     }
 
+    // Return success message
     res.status(200).json({
       success:
         "If an account with that email exists, a password reset link has been sent to it.",
@@ -216,24 +259,35 @@ const forgotPassword = async (req, res) => {
   }
 };
 
+/**
+ * Reset a user's password
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully reset password
+ * @throws {Error} 500 - Internal Server Error
+ */
 const resetPassword = async (req, res) => {
   const { token, password, password_confirm } = req.body;
 
   try {
+    // Check if all required fields are present
     if (!token || !password || !password_confirm) {
       return res.status(400).json({ error: "Missing required field(s)." });
     }
 
+    // Check if passwords match
     if (password !== password_confirm) {
       return res.status(400).json({ error: "Passwords do not match." });
     }
 
+    // Check if password is valid
     if (password.length < 8) {
       return res
         .status(400)
         .json({ error: "Password must be at least 8 characters long." });
     }
 
+    // Find user by reset password token and check if it has expired
     const user = await User.findOne({
       where: {
         reset_password_token: token,
@@ -241,12 +295,14 @@ const resetPassword = async (req, res) => {
       },
     });
 
+    // Check if user exists
     if (!user) {
       return res
         .status(400)
         .json({ error: "Password reset token is invalid or has expired." });
     }
 
+    // Check if new password is the same as the current password
     const isSameAsCurrent = await bcrypt.compare(password, user.password);
     if (isSameAsCurrent) {
       return res.status(400).json({
@@ -254,6 +310,7 @@ const resetPassword = async (req, res) => {
       });
     }
 
+    // Hash new password and update user
     const hashedPassword = await bcrypt.hash(password, 10);
     user.password = hashedPassword;
     user.reset_password_token = null;
@@ -261,6 +318,8 @@ const resetPassword = async (req, res) => {
     await user.save();
 
     const loginURL = `${process.env.FRONTEND_URL}/login`;
+
+    // Send password reset confirmation email to user
     await transporter.sendMail({
       to: user.email,
       from: `Manga Unlimited <${process.env.MAIL_EMAIL}>`,
@@ -300,6 +359,13 @@ const resetPassword = async (req, res) => {
   }
 };
 
+/**
+ * Update a user's details
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns 200 - Successfully updated user details
+ * @throws {Error} 500 - Internal Server Error
+ */
 const updateUserDetails = async (req, res) => {
   const { user_id } = req.user;
   const { username, current_password, new_password, password_confirm } =
@@ -308,10 +374,12 @@ const updateUserDetails = async (req, res) => {
   try {
     const user = await User.findOne({ where: { user_id } });
 
+    // Check if user exists
     if (!user) {
       return res.status(404).json({ error: "User not found." });
     }
 
+    // Check if username is valid
     if (username && username !== user.username) {
       const usernameExists = await User.findOne({ where: { username } });
       if (usernameExists) {
@@ -320,6 +388,7 @@ const updateUserDetails = async (req, res) => {
       user.username = username;
     }
 
+    // Check if current password, new password, or password confirmation are present
     if (current_password || new_password || password_confirm) {
       if (!current_password || !new_password || !password_confirm) {
         return res.status(400).json({
@@ -328,22 +397,27 @@ const updateUserDetails = async (req, res) => {
         });
       }
 
+      // Check if current password is correct
       const isPasswordValid = await bcrypt.compare(
         current_password,
         user.password
       );
+
+      // Check if new password and confirmation match
       if (!isPasswordValid) {
         return res
           .status(401)
           .json({ error: "Current password is incorrect." });
       }
 
+      // Check if new password and confirmation match
       if (new_password !== password_confirm) {
         return res
           .status(400)
           .json({ error: "New password and confirmation do not match." });
       }
 
+      // Check if new password is the same as the current password
       const isSameAsCurrent = await bcrypt.compare(new_password, user.password);
       if (isSameAsCurrent) {
         return res.status(400).json({
@@ -366,6 +440,13 @@ const updateUserDetails = async (req, res) => {
   }
 };
 
+/**
+ * Get a user's stats
+ * @param {Object} req - Request object
+ * @param {Object} res - Response object
+ * @returns JSON Object of user manga count and volume count
+ * @throws {Error} 500 - Internal Server Error
+ */
 const getUserStats = async (req, res) => {
   const { id } = req.params;
 
@@ -389,6 +470,7 @@ const getUserStats = async (req, res) => {
   }
 };
 
+// Export all functions
 module.exports = {
   register,
   login,

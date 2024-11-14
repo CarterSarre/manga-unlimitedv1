@@ -1,6 +1,10 @@
 import React from "react";
 import "./Modal.css";
 
+/**
+ * Forum Post Delete Modal Component
+ * @returns {JSX.Element} Forum Post Delete Modal Component
+ */
 const ForumPostDeleteModal = ({ isOpen, onConfirm, onCancel }) => {
   if (!isOpen) return null;
 

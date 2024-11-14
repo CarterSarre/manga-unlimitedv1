@@ -1,3 +1,10 @@
+/**
+ * Fetch comments for an entity
+ * @param {string} apiUrl - The API URL
+ * @param {string} entityId - The entity ID
+ * @param {string} entityType - The entity type
+ * @returns {Promise<object[]>} An array of comments
+ */
 export const fetchComments = async (apiUrl, entityId, entityType) => {
   try {
     const response = await fetch(
@@ -13,6 +20,15 @@ export const fetchComments = async (apiUrl, entityId, entityType) => {
   }
 };
 
+/**
+ * Post a comment for an entity
+ * @param {string} apiUrl - The API URL
+ * @param {string} entityId - The entity ID
+ * @param {string} userId - The user ID
+ * @param {string} commentText - The comment text
+ * @param {string} entityType - The entity type
+ * @returns {Promise<object>} The posted comment
+ */
 export const postComment = async (
   apiUrl,
   entityId,

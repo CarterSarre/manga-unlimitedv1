@@ -2,6 +2,7 @@ const { DataTypes } = require("sequelize");
 const sequelize = require("../config/database");
 const Manga = require("./manga-model");
 
+// Define the featured manga model with its attributes: id, manga_id, and order
 const FeaturedManga = sequelize.define(
   "FeaturedManga",
   {
@@ -25,6 +26,8 @@ const FeaturedManga = sequelize.define(
   }
 );
 
+// Associate the featured manga with the manga table
 FeaturedManga.belongsTo(Manga, { foreignKey: "manga_id" });
 
+// Export the featured manga model
 module.exports = FeaturedManga;

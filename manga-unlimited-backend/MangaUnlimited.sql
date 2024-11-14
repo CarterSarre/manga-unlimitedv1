@@ -137,14 +137,9 @@ CREATE TABLE forum_comment (
     FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
 )AUTO_INCREMENT = 100;
 
--- Drop Views
 DROP VIEW IF EXISTS user_total_manga;
 DROP VIEW IF EXISTS user_total_volumes;
-DROP VIEW IF EXISTS user_top_genre;
-DROP VIEW IF EXISTS user_top_author;
-DROP VIEW IF EXISTS user_stats;
 
--- Create Views
 CREATE VIEW user_total_manga AS
 SELECT 
     u.user_id,
@@ -171,7 +166,6 @@ LEFT JOIN
 GROUP BY 
     u.user_id, u.username;
 
--- Create Triggers
 DELIMITER //
 
 CREATE TRIGGER update_manga_rating

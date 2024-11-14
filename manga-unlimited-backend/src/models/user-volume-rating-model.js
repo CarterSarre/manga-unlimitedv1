@@ -3,6 +3,7 @@ const sequelize = require("../config/database");
 const Volume = require("./volume-model");
 const User = require("./user-model");
 
+// Define the user volume rating model with its attributes: rating_id, user_id, volume_id, and rating
 const UserRatingVolume = sequelize.define(
   "UserRatingVolume",
   {
@@ -31,7 +32,9 @@ const UserRatingVolume = sequelize.define(
   }
 );
 
+// Associate the user volume rating with the user and volume tables
 UserRatingVolume.belongsTo(User, { foreignKey: "user_id" });
 UserRatingVolume.belongsTo(Volume, { foreignKey: "volume_id" });
 
+// Export the user volume rating model
 module.exports = UserRatingVolume;

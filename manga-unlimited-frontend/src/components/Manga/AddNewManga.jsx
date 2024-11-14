@@ -4,8 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { validateCoverImageUrl } from "../../utils/validator";
 
 const AddNewManga = () => {
-  const apiUrl = import.meta.env.VITE_API_KEY;
-
+  const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
   const [formData, setFormData] = useState({
     title: "",
     author: "",
@@ -13,20 +12,22 @@ const AddNewManga = () => {
     synopsis: "",
     publishDate: "",
     coverImage: "",
-  });
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
+  }); // State for form data
+  const [success, setSuccess] = useState(""); // State for success message
+  const [error, setError] = useState(""); // State for error message
+  const navigate = useNavigate(); // Use navigate hook from react-router-dom
 
-  const navigate = useNavigate();
-
+  // Handle form change
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
+  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Validate cover image URL
     if (!validateCoverImageUrl(formData.coverImage)) {
       setError("Cover image URL must end with .jpg, .jpeg, or .png");
       return;

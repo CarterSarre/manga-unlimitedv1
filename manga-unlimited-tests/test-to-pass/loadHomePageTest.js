@@ -1,12 +1,7 @@
 const { Builder, By, until } = require("selenium-webdriver");
 const chrome = require("selenium-webdriver/chrome");
 
-(async function loadHomePageTest() {
-  let driver = await new Builder()
-    .forBrowser("chrome")
-    .setChromeOptions(new chrome.Options())
-    .build();
-
+async function loadHomePageTest(driver) {
   try {
     await driver.get("http://localhost:5173/");
 
@@ -24,8 +19,9 @@ const chrome = require("selenium-webdriver/chrome");
       "Load Home Page test passed: Featured manga appears on homepage."
     );
   } catch (error) {
-    console.error(`Test failed: ${error}`);
-  } finally {
-    await driver.quit();
+    console.error(`Load Home Page test failed: ${error}`);
+    throw error;
   }
-})();
+}
+
+module.exports = { loadHomePageTest };
