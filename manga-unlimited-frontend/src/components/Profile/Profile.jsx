@@ -57,6 +57,9 @@ const Profile = () => {
       updateUser({ ...user, username });
       setSuccess("User details updated successfully");
       setError(null);
+      setTimeout(() => {
+        navigate("/user/profile");
+      }, 2000);
     } catch (error) {
       console.error("Error updating collection:", error);
       setError(error.message || "Failed to update collection.");

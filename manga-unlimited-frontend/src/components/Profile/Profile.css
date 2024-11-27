@@ -18,7 +18,7 @@
 .profile-form input {
     display: block;
     max-width: 250px;
-    width: 100%;
+    width: 250px;
     padding: 0.75rem;
     border: 1px solid #333;
     border-radius: 4px;

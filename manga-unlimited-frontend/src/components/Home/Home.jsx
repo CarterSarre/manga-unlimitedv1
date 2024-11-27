@@ -23,7 +23,7 @@ const Home = () => {
         setFeaturedManga(featuredManga);
       } catch (error) {
         console.error("Error fetching data:", error);
-        setError(error.message || "Failed to fetch data.");
+        setError("Error loading featured manga. Please try again later.");
       }
     };
 
@@ -40,12 +40,13 @@ const Home = () => {
       <h1>Welcome to Manga Unlimited!</h1>
       <h2>Featured Manga</h2>
 
-      {error && <p className="error">{error}</p>}
       {user && user.isAdmin && (
         <Link to="/admin/manga/featured/edit" className="edit-featured-manga">
           Edit
         </Link>
       )}
+
+      {error && <p className="error">{error}</p>}
 
       <div className="featured-manga-grid">
         {featuredManga.map((manga) => (

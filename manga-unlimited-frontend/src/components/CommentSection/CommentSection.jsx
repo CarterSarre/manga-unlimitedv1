@@ -161,15 +161,15 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
           <textarea
             value={commentText}
             onChange={(e) => {
-              // if (e.target.value.length <= 255) {
-              //   setCommentText(e.target.value);
-              // }
+              if (e.target.value.length <= 255) {
+                setCommentText(e.target.value);
+              }
               setCommentText(e.target.value);
             }}
             placeholder="Write a comment..."
             rows="4"
             className="comment-input"
-            //maxLength={255} // disabled just for testing
+            maxLength={255}
           />
           <button type="submit" className="comment-submit-button">
             {user ? "Post Comment" : "Login to post comment"}
