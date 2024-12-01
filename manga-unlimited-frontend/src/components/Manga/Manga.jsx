@@ -12,6 +12,7 @@ import { useAuth } from "../../authContext";
 import "./Manga.css";
 import MangaDeleteModal from "../../modals/MangaDeleteModal";
 import CommentSection from "../CommentSection/CommentSection";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const Manga = () => {
   const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
@@ -28,6 +29,7 @@ const Manga = () => {
   const [buttonText, setButtonText] = useState("Login to add to collection"); // State for button text
   const [success, setSuccess] = useState(""); // State for success message
   const [error, setError] = useState(""); // State for error message
+  const [loading, setLoading] = useState(true); // State for loading
 
   // Fetch manga details and user rating
   useEffect(() => {
@@ -48,9 +50,12 @@ const Manga = () => {
               : "Add to Collection"
           );
         }
+        setLoading(false);
       } catch (error) {
         console.error("Error fetching manga details:", error);
         setError(error.message || "Failed to fetch manga details.");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -195,119 +200,124 @@ const Manga = () => {
       "https://mangaunlimitedimages.blob.core.windows.net/manga-covers/no-image-available.png";
   };
 
-  // if manga is not found, return loading message
-  if (!manga) return <div>Loading...</div>;
-
-  return (
+  return loading ? (
+    <CircularProgress />
+  ) : (
     <div className="manga-wrapper">
       {error && <div className="error">{error}</div>}
       {success && <div className="success">{success}</div>}
-      <div className="manga-header">
-        <img
-          className="manga-cover-image"
-          onError={onImageError}
-          src={manga.cover_image}
-          alt={manga.title}
-        />
-        <div className="manga-info">
-          <h1 className="manga-item-title">{manga.title}</h1>
-          <p className="manga-item-author">
-            <b>Author:</b> {manga.author}
-          </p>
-          <p className="manga-item-genres">
-            <b>Genre:</b> {manga.genre}
-          </p>
-          <p className="manga-item-publish-date">
-            <b>Published:</b> {formatDate(manga.publish_Date)}
-          </p>
-          <p className="manga-item-synopsis">
-            <b>Synopsis:</b> {manga.synopsis}
-          </p>
-          <div className="manga-actions">
-            <button
-              className={`collect-button ${
-                inCollection ? "collected" : "collect"
-              }`}
-              onClick={handleCollect}
-            >
-              {buttonText}
-            </button>
-            {user?.isAdmin && (
-              <>
-                <button
-                  className="add-new-volume"
-                  onClick={() =>
-                    navigate("/admin/volume/new", { state: { mangaId } })
-                  }
-                >
-                  Add New Volume
-                </button>
-                <button
-                  className="edit-manga"
-                  onClick={() => navigate(`/admin/manga/edit/${mangaId}`)}
-                >
-                  Edit Manga
-                </button>
-                <button
-                  className="delete-manga"
-                  onClick={() => handleOpenModal()}
-                >
-                  Delete Manga
-                </button>
-              </>
-            )}
-          </div>
-        </div>
-        <div className="manga-rating-wrapper">
-          <h2>Rating</h2>
-          <div className="manga-rating">
-            <Rating
-              value={userRating}
-              onChange={(event, newValue) => handleRatingChange(newValue)}
-              disabled={!user}
+      {manga && (
+        <>
+          <div className="manga-header">
+            <img
+              className="manga-cover-image"
+              onError={onImageError}
+              src={manga?.cover_image}
+              alt={manga?.title}
             />
-            <p>Average User Rating: {rating} / 5</p>
-          </div>
-        </div>
-      </div>
-      <div className="manga-volumes">
-        <h2>Volumes</h2>
-        <div className="volume-grid">
-          {volumeList.length === 0 ? (
-            <p>No volumes available for this manga.</p>
-          ) : (
-            <>
-              {volumeList.map((volume) => (
-                <div
-                  key={volume.volume_id}
-                  className="volume-item"
-                  onClick={() => handleVolumeClick(mangaId, volume.volume_id)}
+            <div className="manga-info">
+              <h1 className="manga-item-title">{manga.title}</h1>
+              <p className="manga-item-author">
+                <b>Author:</b> {manga.author}
+              </p>
+              <p className="manga-item-genres">
+                <b>Genre:</b> {manga.genre}
+              </p>
+              <p className="manga-item-publish-date">
+                <b>Published:</b> {formatDate(manga.publish_Date)}
+              </p>
+              <p className="manga-item-synopsis">
+                <b>Synopsis:</b> {manga.synopsis}
+              </p>
+              <div className="manga-actions">
+                <button
+                  className={`collect-button ${
+                    inCollection ? "collected" : "collect"
+                  }`}
+                  onClick={handleCollect}
                 >
-                  <img
-                    src={volume.cover_image}
-                    onError={onImageError}
-                    alt={volume.title}
-                    className={`volume-cover ${
-                      user
-                        ? volume.isCollected
-                          ? "in-collection"
-                          : "not-in-collection"
-                        : ""
-                    }`}
-                  />
-                  <p className="volume-title">{volume.title}</p>
-                </div>
-              ))}
-            </>
-          )}
-        </div>
-      </div>
-      <CommentSection
-        apiUrl={apiUrl}
-        entityId={mangaId}
-        entityType="manga"
-        user={user}
-      />
+                  {buttonText}
+                </button>
+                {user?.isAdmin && (
+                  <>
+                    <button
+                      className="add-new-volume"
+                      onClick={() =>
+                        navigate("/admin/volume/new", { state: { mangaId } })
+                      }
+                    >
+                      Add New Volume
+                    </button>
+                    <button
+                      className="edit-manga"
+                      onClick={() => navigate(`/admin/manga/edit/${mangaId}`)}
+                    >
+                      Edit Manga
+                    </button>
+                    <button
+                      className="delete-manga"
+                      onClick={() => handleOpenModal()}
+                    >
+                      Delete Manga
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+            <div className="manga-rating-wrapper">
+              <h2>Rating</h2>
+              <div className="manga-rating">
+                <Rating
+                  value={userRating}
+                  onChange={(event, newValue) => handleRatingChange(newValue)}
+                  disabled={!user}
+                />
+                <p>Average User Rating: {rating} / 5</p>
+              </div>
+            </div>
+          </div>
+          <div className="manga-volumes">
+            <h2>Volumes</h2>
+            <div className="volume-grid">
+              {volumeList.length === 0 ? (
+                <p>No volumes available for this manga.</p>
+              ) : (
+                <>
+                  {volumeList.map((volume) => (
+                    <div
+                      key={volume.volume_id}
+                      className="volume-item"
+                      onClick={() =>
+                        handleVolumeClick(mangaId, volume.volume_id)
+                      }
+                    >
+                      <img
+                        src={volume.cover_image}
+                        onError={onImageError}
+                        alt={volume.title}
+                        className={`volume-cover ${
+                          user
+                            ? volume.isCollected
+                              ? "in-collection"
+                              : "not-in-collection"
+                            : ""
+                        }`}
+                      />
+                      <p className="volume-title">{volume.title}</p>
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
+          </div>
+          <CommentSection
+            apiUrl={apiUrl}
+            entityId={mangaId}
+            entityType="manga"
+            user={user}
+          />
+        </>
+      )}
 
       <MangaDeleteModal
         isOpen={isModalOpen}

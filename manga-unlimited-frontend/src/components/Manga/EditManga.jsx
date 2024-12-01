@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { useParams, useNavigate } from "react-router-dom";
 import { validateCoverImageUrl } from "../../utils/validator";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const EditManga = () => {
   const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
@@ -18,6 +19,7 @@ const EditManga = () => {
   const [error, setError] = useState(""); // State for error message
   const { id } = useParams(); // Get manga ID from URL params
   const navigate = useNavigate(); // Use navigate hook from react-router-dom
+  const [loading, setLoading] = useState(true); // State for loading
 
   // Fetch manga data
   useEffect(() => {
@@ -35,7 +37,9 @@ const EditManga = () => {
         setMangaTitle(manga.title);
       } catch (error) {
         console.error("Error fetching manga data: ", error.message);
-        setError("Failed to load manga data.");
+        setError(error.message || "Failed to load manga data.");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -90,7 +94,9 @@ const EditManga = () => {
     }
   };
 
-  return (
+  return loading ? (
+    <CircularProgress />
+  ) : (
     <div className="edit-manga-wrapper">
       <form onSubmit={handleSubmit}>
         <h1>Edit {mangaTitle}</h1>

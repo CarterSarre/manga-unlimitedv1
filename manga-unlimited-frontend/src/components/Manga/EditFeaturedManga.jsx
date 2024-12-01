@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { useNavigate } from "react-router-dom";
 import "./FeaturedManga.css";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const EditFeaturedManga = () => {
   const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
@@ -28,10 +29,11 @@ const EditFeaturedManga = () => {
         setUpdatedFeaturedManga(
           featuredMangaResponse.map((manga) => manga.manga_id)
         );
-        setLoading(false);
       } catch (error) {
         console.error("Failed to fetch manga data:", error);
         setError(error.message || "Failed to load manga data.");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -68,7 +70,9 @@ const EditFeaturedManga = () => {
     }
   };
 
-  return (
+  return loading ? (
+    <CircularProgress />
+  ) : (
     <div className="edit-featured-wrapper">
       <form onSubmit={handleSubmit}>
         <h1>Edit Weekly Featured Manga</h1>
@@ -83,18 +87,21 @@ const EditFeaturedManga = () => {
                 value={mangaId}
                 onChange={(e) => handleMangaChange(index, e.target.value)}
               >
-                {allManga.map((manga) => (
-                  <option
-                    key={manga.manga_id}
-                    value={manga.manga_id}
-                    disabled={
-                      updatedFeaturedManga.includes(manga.manga_id) &&
-                      updatedFeaturedManga[index] !== manga.manga_id
-                    }
-                  >
-                    {manga.title}
-                  </option>
-                ))}
+                {allManga.map((manga, index) => {
+                  const isFeatured = updatedFeaturedManga.includes(
+                    manga.manga_id
+                  );
+                  return (
+                    <option
+                      key={manga.manga_id}
+                      value={manga.manga_id}
+                      disabled={isFeatured}
+                      selected={updatedFeaturedManga[index] === manga.manga_id}
+                    >
+                      {manga.title}
+                    </option>
+                  );
+                })}
               </select>
             </div>
           ))}

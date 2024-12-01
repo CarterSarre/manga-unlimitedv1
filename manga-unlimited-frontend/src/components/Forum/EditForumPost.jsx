@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { useParams, useNavigate } from "react-router-dom";
 import { useAuth } from "../../authContext";
+import CircularProgress from "@mui/material/CircularProgress";
 
 /**
  * Edit Forum Post Component
@@ -13,6 +14,7 @@ const EditForumPost = () => {
   const { id } = useParams(); // Get post ID from URL params
   const [success, setSuccess] = useState(""); // State for success message
   const [error, setError] = useState(""); // State for error message
+  const [loading, setLoading] = useState(true); // State for loading
   const navigate = useNavigate(); // Use navigate hook from react-router-dom
   const [formData, setFormData] = useState({
     user_id: user.user_id,
@@ -39,6 +41,8 @@ const EditForumPost = () => {
       } catch (error) {
         console.error("Failed to fetch post data:", error);
         setError("Failed to load post data.");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -78,7 +82,9 @@ const EditForumPost = () => {
     }
   };
 
-  return (
+  return loading ? (
+    <CircularProgress />
+  ) : (
     <div className="add-new-post-wrapper">
       <form onSubmit={handleSubmit}>
         <h1>Update Forum Post</h1>

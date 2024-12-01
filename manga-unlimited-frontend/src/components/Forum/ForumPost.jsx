@@ -6,6 +6,7 @@ import CommentSection from "../CommentSection/CommentSection";
 import ForumPostDeleteModal from "../../modals/ForumPostDeleteModal";
 import { formatDistanceToNow } from "date-fns";
 import { FaTrash, FaPencilAlt } from "react-icons/fa";
+import CircularProgress from "@mui/material/CircularProgress";
 
 /**
  * Forum Post Component
@@ -20,6 +21,7 @@ const ForumPost = () => {
   const [post, setPost] = useState(null); // State for post
   const [success, setSuccess] = useState(""); // State for success message
   const [error, setError] = useState(""); // State for error message
+  const [loading, setLoading] = useState(true); // State for loading
 
   // Fetch post data
   useEffect(() => {
@@ -30,6 +32,8 @@ const ForumPost = () => {
       } catch (error) {
         console.error("Error fetching data:", error);
         setError(error.message || "Failed to fetch data.");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -66,64 +70,66 @@ const ForumPost = () => {
     setIsModalOpen(false);
   };
 
-  // if post is not found, return loading message
-  if (!post) return <div>Loading...</div>;
-
-  return (
+  return loading ? (
+    <CircularProgress />
+  ) : (
     <div className="forum-post-wrapper">
       {error && <div className="error">{error}</div>}
       {success && <div className="success">{success}</div>}
 
       <div className="forum-post-item">
-        <div className="post-header">
-          <i>
-            {post.User.username}
-            {post.User.isAdmin && (
-              <span className="admin-label"> (Admin) </span>
-            )}
-            {" • "}
-            {formatDistanceToNow(new Date(post.date_posted), {
-              addSuffix: true,
-            })}
-          </i>
-          {(user && user.isAdmin) || (user && user.user_id == post.user_id) ? (
-            <>
-              <FaPencilAlt
-                className="pencil-icon"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  navigate(`/forums/edit/${post.post_id}`);
-                }}
-              />
-              <FaTrash
-                className="trash-icon"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleOpenModal(id);
-                }}
-              />
-            </>
-          ) : null}
-        </div>
+        {post && (
+          <>
+            <div className="post-header">
+              <i>
+                {post.User.username}
+                {post.User.isAdmin && (
+                  <span className="admin-label"> (Admin) </span>
+                )}
+                {" • "}
+                {formatDistanceToNow(new Date(post.date_posted), {
+                  addSuffix: true,
+                })}
+              </i>
+              {(user && user.isAdmin) ||
+              (user && user.user_id == post.user_id) ? (
+                <>
+                  <FaPencilAlt
+                    className="pencil-icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      navigate(`/forums/edit/${post.post_id}`);
+                    }}
+                  />
+                  <FaTrash
+                    className="trash-icon"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleOpenModal(id);
+                    }}
+                  />
+                </>
+              ) : null}
+            </div>
+            <div className="post-body">
+              <h1>{post.title}</h1>
+              <p>{post.description}</p>
+            </div>
+            <CommentSection
+              apiUrl={apiUrl}
+              entityId={id}
+              entityType="post"
+              user={user}
+            />
+          </>
+        )}
 
-        <div className="post-body">
-          <h1>{post.title}</h1>
-          <p>{post.description}</p>
-        </div>
+        <ForumPostDeleteModal
+          isOpen={isModalOpen}
+          onConfirm={handleDeleteForumPost}
+          onCancel={handleCloseModal}
+        />
       </div>
-
-      <CommentSection
-        apiUrl={apiUrl}
-        entityId={id}
-        entityType="post"
-        user={user}
-      />
-
-      <ForumPostDeleteModal
-        isOpen={isModalOpen}
-        onConfirm={handleDeleteForumPost}
-        onCancel={handleCloseModal}
-      />
     </div>
   );
 };

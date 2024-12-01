@@ -1,5 +1,4 @@
 const { Builder, By, until } = require("selenium-webdriver");
-const chrome = require("selenium-webdriver/chrome");
 const assert = require("assert");
 
 async function loginFailureTest(driver) {

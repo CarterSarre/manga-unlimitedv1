@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { useParams, useNavigate } from "react-router-dom";
 import { validateCoverImageUrl } from "../../utils/validator";
+import CircularProgress from "@mui/material/CircularProgress";
 
 /**
  * Edit Volume Component
@@ -21,6 +22,7 @@ const EditVolume = () => {
   const [success, setSuccess] = useState(""); // state for success message
   const [error, setError] = useState(""); // // State for error message
   const { id } = useParams(); // Get the id from the URL params
+  const [loading, setLoading] = useState(true); // State for loading
   const navigate = useNavigate(); // Use navigate hook to navigate to the volume page
 
   // Fetch volume data
@@ -41,6 +43,8 @@ const EditVolume = () => {
       } catch (error) {
         console.error("Failed to fetch volume data:", error);
         setError(error.message || "Failed to load volume data.");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -85,7 +89,9 @@ const EditVolume = () => {
     }
   };
 
-  return (
+  return loading ? (
+    <CircularProgress />
+  ) : (
     <div className="add-new-manga-wrapper">
       <form onSubmit={handleSubmit}>
         <h1>Edit {volumeTitle}</h1>

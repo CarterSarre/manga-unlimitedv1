@@ -4,6 +4,7 @@ import { useAuth } from "../../authContext";
 import { useNavigate } from "react-router-dom";
 import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
 import { fetchData } from "../../utils/apiUtils";
+import CircularProgress from "@mui/material/CircularProgress";
 
 /**
  * Collection component
@@ -25,6 +26,7 @@ const Collection = () => {
   const [totalPages, setTotalPages] = useState(1); // State for total pages
   const navigate = useNavigate(); // Navigate function from react-router-dom
   const { user } = useAuth(); // Use auth context from authContext.js
+  const [loading, setLoading] = useState(true); // State for loading
 
   // Fetch collection data
   const fetchCollection = async () => {
@@ -38,6 +40,8 @@ const Collection = () => {
     } catch (error) {
       console.error("Error fetching collection:", error);
       setError(error.message || "Error fetching collection");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -100,7 +104,9 @@ const Collection = () => {
       "https://mangaunlimitedimages.blob.core.windows.net/manga-covers/no-image-available.png";
   };
 
-  return (
+  return loading ? (
+    <CircularProgress />
+  ) : (
     <div className="collection-wrapper">
       <h1>Your Manga Collection</h1>
       {error && <p className="error">{error}</p>}

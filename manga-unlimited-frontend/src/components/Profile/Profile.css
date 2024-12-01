@@ -2,41 +2,47 @@
 .profile-wrapper {
     display: flex;
     justify-content: space-between;
-    padding: 20px 200px;
+    flex-wrap: wrap;
+    padding: 20px 10%;
+    gap: 20px;
 }
 
-.profile-form {
+.profile-form, .profile-stats {
     flex: 1;
     max-width: 400px;
+    width: 100%;
 }
-  
-.profile-stats {
-    flex: 1;
+
+.admin-tools {
     max-width: 400px;
 }
-  
+
+.profile-details {
+    display: flex;
+    flex-direction: column;
+}
+
 .profile-form input {
     display: block;
-    max-width: 250px;
-    width: 250px;
+    width: 90%;
     padding: 0.75rem;
     border: 1px solid #333;
     border-radius: 4px;
     background-color: #333;
     color: white;
+    max-width: 250px;
 }
-  
-.profile-form button,
-.admin-tools a {
+
+.profile-form button {
     display: block;
-    width: 100%;
+    width: 103%;
+    max-width: 300px;
     text-align: center;
-    justify-content: center;
     padding: 8px 10px;
-    font-size: 1rem; 
-    color: #ffffff; 
-    background-color: #18181b; 
-    text-decoration: none; 
+    font-size: 1rem;
+    color: #ffffff;
+    background-color: #18181b;
+    text-decoration: none;
     border-radius: 5px;
     margin-top: 5px;
     cursor: pointer;
@@ -44,12 +50,76 @@
     border: 1px solid #ffffff;
 }
 
+.admin-tools a {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    width: 100%;
+    max-width: 300px;
+    padding: 8px 10px;
+    font-size: 1rem;
+    color: #ffffff;
+    background-color: #18181b;
+    text-decoration: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    border: 1px solid #ffffff;
+}
+
 .profile-form button:hover, .admin-tools a:hover {
-    background-color: #FFFFFF;
+    background-color: #ffffff;
     color: #18181b;
 }
 
 .admin-badge {
     color: #0000FF;
     font-weight: bold;
+}
+
+@media (min-width: 991px) and (max-width: 1267px) {
+    .profile-wrapper {
+        padding: 20px 5%;
+    }
+}
+
+@media (min-width: 575px) and (max-width: 991px) {
+    .profile-wrapper {
+        padding: 5px;
+    }
+    .profile-stats {
+        align-items: center;
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 575px) {
+    .profile-wrapper {
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .profile-form, .profile-stats, .admin-tools {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    .profile-form input {
+        width: 87%;
+    }
+
+    .profile-form button, .admin-tools a {
+        width: 100%;
+        max-width: 250px;
+        margin: 0 auto;
+        margin-bottom: 5px;
+        margin-top: 5px;
+    }
+
+    .admin-tools {
+        margin-top: 20px;
+    }
 }

@@ -7,6 +7,7 @@ import "./Forum.css";
 import { useAuth } from "../../authContext";
 import { useNavigate } from "react-router-dom";
 import { FaTrash, FaPencilAlt } from "react-icons/fa";
+import CircularProgress from "@mui/material/CircularProgress";
 
 /**
  * Forum Component
@@ -22,6 +23,7 @@ const Forum = () => {
   const [totalPages, setTotalPages] = useState(1); // State for total number of pages
   const [currentPage, setCurrentPage] = useState(1); // State for current page
   const [error, setError] = useState(""); // State for error message
+  const [loading, setLoading] = useState(true); // State for loading
   const navigate = useNavigate(); // Use navigate hook from react-router-dom
 
   // Fetch forum posts
@@ -36,6 +38,8 @@ const Forum = () => {
       } catch (error) {
         console.error("Error fetching data:", error);
         setError(error.message || "Failed to fetch data.");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -103,7 +107,9 @@ const Forum = () => {
     }
   };
 
-  return (
+  return loading ? (
+    <CircularProgress />
+  ) : (
     <div className="forum-wrapper">
       <div className="forum-wrapper-header">
         <h1>Forums</h1>
@@ -113,46 +119,58 @@ const Forum = () => {
       </div>
 
       <div className="forum-posts">
-        {forumPosts.map((post, index) => (
-          <div
-            key={index}
-            className="forum-post"
-            onClick={() => navigate(`/forums/${post.post_id}`)}
-          >
-            <div className="post-header">
-              <i>
-                {post.User.username}
-                {post.User.isAdmin && (
-                  <span className="admin-label"> (Admin) </span>
-                )}
-                {" • "}
-                {formatDistanceToNow(new Date(post.date_posted), {
-                  addSuffix: true,
-                })}
-              </i>
-              {user?.isAdmin || user?.user_id == post.user_id ? (
-                <>
-                  <FaPencilAlt
-                    className="pencil-icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      navigate(`/forums/edit/${post.post_id}`);
-                    }}
-                  />
-                  <FaTrash
-                    className="trash-icon"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleOpenModal(post.post_id);
-                    }}
-                  />
-                </>
-              ) : null}
+        {forumPosts.length === 0 ? (
+          error ? (
+            <div className="error">{error}</div>
+          ) : (
+            <div className="no-posts-message">
+              <p>No posts found.</p>
             </div>
-            <h2>{post.title}</h2>
-            <p>{post.description.slice(0, 100)}</p>
-          </div>
-        ))}
+          )
+        ) : (
+          <>
+            {forumPosts.map((post, index) => (
+              <div
+                key={index}
+                className="forum-post"
+                onClick={() => navigate(`/forums/${post.post_id}`)}
+              >
+                <div className="post-header">
+                  <i>
+                    {post.User.username}
+                    {post.User.isAdmin && (
+                      <span className="admin-label"> (Admin) </span>
+                    )}
+                    {" • "}
+                    {formatDistanceToNow(new Date(post.date_posted), {
+                      addSuffix: true,
+                    })}
+                  </i>
+                  {user?.isAdmin || user?.user_id == post.user_id ? (
+                    <>
+                      <FaPencilAlt
+                        className="pencil-icon"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate(`/forums/edit/${post.post_id}`);
+                        }}
+                      />
+                      <FaTrash
+                        className="trash-icon"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleOpenModal(post.post_id);
+                        }}
+                      />
+                    </>
+                  ) : null}
+                </div>
+                <h2>{post.title}</h2>
+                <p>{post.description.slice(0, 100)}</p>
+              </div>
+            ))}
+          </>
+        )}
       </div>
       {totalPages > 1 && (
         <div className="pagination-container">

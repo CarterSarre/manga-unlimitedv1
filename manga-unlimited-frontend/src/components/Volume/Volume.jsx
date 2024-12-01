@@ -8,6 +8,7 @@ import { useAuth } from "../../authContext";
 import CommentSection from "../CommentSection/CommentSection";
 import "./Volume.css";
 import VolumeDeleteModal from "../../modals/VolumeDeleteModal";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const Volume = () => {
   const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
@@ -24,6 +25,7 @@ const Volume = () => {
   const [isDisabled, setIsDisabled] = useState(true); // State for disabled status
   const [error, setError] = useState(""); // State for error message
   const [success, setSuccess] = useState(""); // State for success message
+  const [loading, setLoading] = useState(true); // State for loading
 
   // Fetch volume data
   useEffect(() => {
@@ -48,6 +50,8 @@ const Volume = () => {
       } catch (error) {
         console.error("Error fetching data:", error);
         setError(error.message || "Failed to fetch data.");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -217,101 +221,104 @@ const Volume = () => {
       "https://mangaunlimitedimages.blob.core.windows.net/manga-covers/no-image-available.png";
   };
 
-  // if volume is not loaded, return loading message
-  if (!volume) return <div>Loading...</div>;
-
-  return (
+  return loading ? (
+    <CircularProgress />
+  ) : (
     <div className="volume-wrapper">
       {error && <div className="error">{error}</div>}
       {success && <div className="success">{success}</div>}
 
-      <div className="volume-header">
-        <img
-          className="volume-cover"
-          src={volume.cover_image}
-          onError={onImageError}
-          alt={volume.title}
-        />
-        <div className="volume-info">
-          <h1 className="volume-item-title">{volume.title}</h1>
-          <p className="volume-item-author">
-            <b>Author:</b> {volume.author}
-          </p>
-          <p className="volume-item-genres">
-            <b>Genre:</b> {volume.genre}
-          </p>
-          <p className="volume-item-publish-date">
-            <b>Published:</b> {formatDate(volume.publish_Date)}
-          </p>
-          <p className="volume-item-synopsis">
-            <b>Synopsis:</b> {volume.synopsis}
-          </p>
-          <div className="volume-actions">
-            <button
-              className={`collect-button ${
-                inCollection ? "collected" : "collect"
-              }`}
-              onClick={handleCollect}
-            >
-              {buttonText}
-            </button>
-            <select
-              value={status}
-              onChange={handleStatusChange}
-              disabled={isDisabled}
-              className={`status-dropdown ${isDisabled ? "disabled" : ""}`}
-            >
-              <option value="" disabled>
-                Select Status
-              </option>
-              <option value="reading">Reading</option>
-              <option value="read">Read</option>
-              <option value="plan to read">Plan to Read</option>
-            </select>
-            {user?.isAdmin && (
-              <>
-                <button
-                  className="edit-manga"
-                  onClick={() => navigate(`/admin/volume/edit/${volumeId}`)}
-                >
-                  Edit Volume
-                </button>
-                <button
-                  className="delete-volume"
-                  onClick={() => handleOpenModal()}
-                >
-                  Delete Volume
-                </button>
-              </>
-            )}
-            <button
-              className="add-new-volume"
-              onClick={() => navigate(`/manga/${volume.manga_id}`)}
-            >
-              Back to Manga
-            </button>
-          </div>
-        </div>
-
-        <div className="volume-rating-wrapper">
-          <h2>Rating</h2>
-          <div className="volume-rating">
-            <Rating
-              value={userRating}
-              onChange={(event, newValue) => handleRatingChange(newValue)}
-              disabled={!user}
+      {volume && (
+        <>
+          <div className="volume-header">
+            <img
+              className="volume-cover"
+              src={volume.cover_image}
+              onError={onImageError}
+              alt={volume.title}
             />
-            <p>Average User Rating: {rating} / 5</p>
-          </div>
-        </div>
-      </div>
+            <div className="volume-info">
+              <h1 className="volume-item-title">{volume.title}</h1>
+              <p className="volume-item-author">
+                <b>Author:</b> {volume.author}
+              </p>
+              <p className="volume-item-genres">
+                <b>Genre:</b> {volume.genre}
+              </p>
+              <p className="volume-item-publish-date">
+                <b>Published:</b> {formatDate(volume.publish_Date)}
+              </p>
+              <p className="volume-item-synopsis">
+                <b>Synopsis:</b> {volume.synopsis}
+              </p>
+              <div className="volume-actions">
+                <button
+                  className={`collect-button ${
+                    inCollection ? "collected" : "collect"
+                  }`}
+                  onClick={handleCollect}
+                >
+                  {buttonText}
+                </button>
+                <select
+                  value={status}
+                  onChange={handleStatusChange}
+                  disabled={isDisabled}
+                  className={`status-dropdown ${isDisabled ? "disabled" : ""}`}
+                >
+                  <option value="" disabled>
+                    Select Status
+                  </option>
+                  <option value="reading">Reading</option>
+                  <option value="read">Read</option>
+                  <option value="plan to read">Plan to Read</option>
+                </select>
+                {user?.isAdmin && (
+                  <>
+                    <button
+                      className="edit-manga"
+                      onClick={() => navigate(`/admin/volume/edit/${volumeId}`)}
+                    >
+                      Edit Volume
+                    </button>
+                    <button
+                      className="delete-volume"
+                      onClick={() => handleOpenModal()}
+                    >
+                      Delete Volume
+                    </button>
+                  </>
+                )}
+                <button
+                  className="add-new-volume"
+                  onClick={() => navigate(`/manga/${volume.manga_id}`)}
+                >
+                  Back to Manga
+                </button>
+              </div>
+            </div>
 
-      <CommentSection
-        apiUrl={apiUrl}
-        entityId={volumeId}
-        entityType="volume"
-        user={user}
-      />
+            <div className="volume-rating-wrapper">
+              <h2>Rating</h2>
+              <div className="volume-rating">
+                <Rating
+                  value={userRating}
+                  onChange={(event, newValue) => handleRatingChange(newValue)}
+                  disabled={!user}
+                />
+                <p>Average User Rating: {rating} / 5</p>
+              </div>
+            </div>
+          </div>
+
+          <CommentSection
+            apiUrl={apiUrl}
+            entityId={volumeId}
+            entityType="volume"
+            user={user}
+          />
+        </>
+      )}
       <VolumeDeleteModal
         isOpen={isModalOpen}
         onConfirm={handleDeleteVolume}

@@ -5,6 +5,7 @@ import { formatDate } from "../../utils/formatDate";
 import { useAuth } from "../../authContext";
 import "./Browse.css";
 import { fetchData } from "../../utils/apiUtils";
+import CircularProgress from "@mui/material/CircularProgress";
 
 /**
  * Browse component
@@ -37,7 +38,9 @@ const Browse = () => {
       setTotalPages(mangaData.totalPages);
     } catch (error) {
       console.error("Error fetching manga:", error);
-      setError("Failed to fetch manga. Please try again later.");
+      setError(
+        error.message || "Failed to fetch manga. Please try again later."
+      );
     } finally {
       setLoading(false);
     }
@@ -102,7 +105,9 @@ const Browse = () => {
       "https://mangaunlimitedimages.blob.core.windows.net/manga-covers/no-image-available.png";
   };
 
-  return (
+  return loading ? (
+    <CircularProgress />
+  ) : (
     <div className="browse-wrapper">
       <div className="browse-wrapper-header">
         <h1>Browse Manga</h1>

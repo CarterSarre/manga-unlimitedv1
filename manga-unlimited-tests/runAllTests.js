@@ -82,7 +82,20 @@ const {
   createForumPostOverCharacterLimit,
 } = require("./test-to-fail/createForumPostOverCharacterLimit.js");
 const { commentsForumPost } = require("./test-to-pass/commentsForumPost.js");
-
+const {
+  editFeaturedMangaTest,
+} = require("./test-to-pass/editFeaturedManga.js");
+const {
+  adminToolsProfileTest,
+} = require("./test-to-pass/adminToolsProfile.js");
+const { updateProfileTest } = require("./test-to-pass/updateProfile.js");
+const {
+  updateProfileFailureTest,
+} = require("./test-to-fail/updateProfileFailure.js");
+const { loadProfilePageTest } = require("./test-to-pass/loadProfilePage.js");
+const {
+  loadEditFeaturedMangaTest,
+} = require("./test-to-pass/loadEditFeaturedManga.js");
 const tests = [
   // loginTest,
   // registerTest,
@@ -116,17 +129,24 @@ const tests = [
   // unauthenticatedUserAddingNewMangaVolumeTest,
   // unathorizedUserAddingNewMangaVolumeTest,
   // Milestone 3 Tests
-  loadForumPageTest,
-  loadCreateForumPostTest,
-  loadForumPostTest,
-  createNewForumPostTest,
-  editForumPostTest,
-  deleteForumPostTest,
-  unauthenticatedUserCreatingPost,
-  unauthenticatedUserCreatingComment,
-  createCommentOverCharacterLimit,
-  createForumPostOverCharacterLimit,
-  commentsForumPost,
+  // loadForumPageTest,
+  // loadCreateForumPostTest,
+  // loadForumPostTest,
+  // createNewForumPostTest,
+  // editForumPostTest,
+  // deleteForumPostTest,
+  // unauthenticatedUserCreatingPost,
+  // unauthenticatedUserCreatingComment,
+  // createCommentOverCharacterLimit,
+  // createForumPostOverCharacterLimit,
+  // commentsForumPost,
+  // Milestone 4 Tests
+  editFeaturedMangaTest,
+  adminToolsProfileTest,
+  updateProfileTest,
+  updateProfileFailureTest,
+  loadProfilePageTest,
+  loadEditFeaturedMangaTest,
 ];
 
 (async function runAllTests() {
@@ -139,6 +159,7 @@ const tests = [
       .build();
 
     for (const test of tests) {
+      await driver.manage().window().maximize();
       await test(driver);
       driver.quit();
       driver = await new Builder()

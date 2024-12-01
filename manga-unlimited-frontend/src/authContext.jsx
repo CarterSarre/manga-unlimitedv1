@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import CircularProgress from "@mui/material/CircularProgress";
 
 const AuthContext = createContext();
 
@@ -62,7 +63,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   if (loading) {
-    return <p>Loading...</p>;
+    return <CircularProgress />;
   }
 
   return (

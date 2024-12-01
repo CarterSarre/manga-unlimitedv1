@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { fetchData } from "../../utils/apiUtils";
 import "./Home.css";
 import { useAuth } from "../../authContext";
+import CircularProgress from "@mui/material/CircularProgress";
 
 /**
  * Home Component
@@ -13,6 +14,7 @@ const Home = () => {
   const [featuredManga, setFeaturedManga] = useState([]); // State for featured manga
   const [error, setError] = useState(null); // State for error message
   const { user } = useAuth(); // Get user from auth context
+  const [loading, setLoading] = useState(true); // State for loading
   const navigate = useNavigate(); // Use navigate hook from react-router-dom
 
   // Fetch featured manga
@@ -24,6 +26,8 @@ const Home = () => {
       } catch (error) {
         console.error("Error fetching data:", error);
         setError("Error loading featured manga. Please try again later.");
+      } finally {
+        setLoading(false);
       }
     };
 
@@ -35,7 +39,9 @@ const Home = () => {
     navigate(`/manga/${manga_id}`);
   };
 
-  return (
+  return loading ? (
+    <CircularProgress />
+  ) : (
     <div className="home">
       <h1>Welcome to Manga Unlimited!</h1>
       <h2>Featured Manga</h2>
@@ -46,12 +52,16 @@ const Home = () => {
         </Link>
       )}
 
-      {error && <p className="error">{error}</p>}
-
+      {!loading && featuredManga.length === 0 && (
+        <div className="no-manga-message">
+          <p className="error">{error}</p>
+        </div>
+      )}
       <div className="featured-manga-grid">
         {featuredManga.map((manga) => (
           <div
             key={manga.Manga.manga_id}
+            data-manga-id={manga.Manga.manga_id}
             className="featured-manga-item"
             onClick={() => handleMangaClick(manga.Manga.manga_id)}
           >
