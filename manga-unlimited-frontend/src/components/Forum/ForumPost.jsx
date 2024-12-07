@@ -32,6 +32,9 @@ const ForumPost = () => {
       } catch (error) {
         console.error("Error fetching data:", error);
         setError(error.message || "Failed to fetch data.");
+        if (error.message && error.message.includes("not found")) {
+          navigate("/404");
+        }
       } finally {
         setLoading(false);
       }

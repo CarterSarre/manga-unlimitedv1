@@ -107,6 +107,10 @@ async function updateProfileFailureTest(driver) {
       "New password and confirmation do not match.",
       "Expected error message not found! Expected Error Message: New password and confirmation do not match."
     );
+
+    console.log(
+      "Update Profile Failure Test Passed: Correect error message displayed as expected."
+    );
   } catch (error) {
     console.error("Update Profile failure test failed:", error.message);
     throw error;

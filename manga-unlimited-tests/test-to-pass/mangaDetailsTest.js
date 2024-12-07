@@ -68,6 +68,14 @@ async function mangaDetailsTest(driver) {
 
     await volumeItems[0].click();
     await driver.wait(until.urlContains("/volume/"), 5000);
+
+    const volumeTitleElement = await driver.wait(
+      until.elementLocated(By.css(".volume-item-title")),
+      10000
+    );
+
+    await driver.wait(until.elementIsVisible(volumeTitleElement), 10000);
+
     let volumeTitle = await driver
       .findElement(By.css(".volume-item-title"))
       .getText();

@@ -11,7 +11,7 @@ const NotAuthorized = () => {
     <div className="not-authorized-wrapper">
       <h1>401 - Unauthorized</h1>
       <p>Sorry, you do not have permission to access this page.</p>
-      <Link to="/home">Go to Homepage</Link>
+      <Link to="/">Go to Homepage</Link>
     </div>
   );
 };

@@ -75,7 +75,7 @@ const EditFeaturedManga = () => {
   ) : (
     <div className="edit-featured-wrapper">
       <form onSubmit={handleSubmit}>
-        <h1>Edit Weekly Featured Manga</h1>
+        <h1>Edit Featured Manga</h1>
         <div className="edit-featured-grid">
           {updatedFeaturedManga.map((mangaId, index) => (
             <div key={index} className="manga-input-box">

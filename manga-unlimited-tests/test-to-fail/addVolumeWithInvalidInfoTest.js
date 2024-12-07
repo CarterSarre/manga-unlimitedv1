@@ -18,7 +18,7 @@ async function addVolumeWithInvalidInfoTest(driver) {
 
     await driver.wait(until.urlIs("http://localhost:5173/"), 10000);
 
-    await driver.get("http://localhost:5173/manga/165");
+    await driver.get("http://localhost:5173/manga/171");
 
     await driver.wait(until.elementLocated(By.css(".add-new-volume")), 10000);
 

@@ -20,6 +20,8 @@ async function volumeDetailsTest(driver) {
 
     await driver.get("http://localhost:5173/manga/100/volume/100");
 
+    await driver.sleep(1000);
+
     let title = await driver
       .findElement(By.css(".volume-item-title"))
       .getText();

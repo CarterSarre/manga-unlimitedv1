@@ -54,6 +54,9 @@ const Manga = () => {
       } catch (error) {
         console.error("Error fetching manga details:", error);
         setError(error.message || "Failed to fetch manga details.");
+        if (error.message && error.message.includes("not found")) {
+          navigate("/404");
+        }
       } finally {
         setLoading(false);
       }

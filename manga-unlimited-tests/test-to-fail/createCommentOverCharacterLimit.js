@@ -17,7 +17,7 @@ async function createCommentOverCharacterLimit(driver) {
 
     await driver.wait(until.urlIs("http://localhost:5173/"), 10000);
 
-    await driver.get("http://localhost:5173/forums/189");
+    await driver.get("http://localhost:5173/forums/200");
 
     await driver
       .findElement(By.className("comment-input"))

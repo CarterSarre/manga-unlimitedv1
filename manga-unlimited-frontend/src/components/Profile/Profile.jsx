@@ -161,9 +161,7 @@ const Profile = () => {
           {user?.isAdmin && (
             <div className="admin-tools">
               <h3>Admin Tools</h3>
-              <Link to={"/admin/manga/featured/edit"}>
-                Edit Weekly Featured Manga
-              </Link>
+              <Link to={"/admin/manga/featured/edit"}>Edit Featured Manga</Link>
               <Link to={"/admin/manga/new"}>Add Manga</Link>
               <Link to={"/admin/volume/new"}>Add Volume</Link>
             </div>

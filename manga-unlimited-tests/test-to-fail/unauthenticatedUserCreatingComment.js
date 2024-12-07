@@ -3,18 +3,18 @@ const assert = require("assert");
 
 async function unauthenticatedUserCreatingComment(driver) {
   try {
-    await driver.get("http://localhost:5173/forums/189");
+    await driver.get("http://localhost:5173/forums/200");
 
     await driver.wait(
-      until.elementLocated(By.className("comment-input")),
+      until.elementLocated(By.css(".enitity-comments-wrapper")),
       10000
     );
 
-    await driver
-      .findElement(By.className("comment-input"))
-      .sendKeys("This is a test comment");
-
-    await driver.findElement(By.css('button[type="submit"]')).click();
+    let commentInput = await driver.findElement(
+      By.css("textarea.comment-input")
+    );
+    await commentInput.sendKeys("This is a test comment");
+    await driver.findElement(By.css("button.comment-submit-button")).click();
 
     await driver.wait(until.urlIs("http://localhost:5173/login"), 10000);
 

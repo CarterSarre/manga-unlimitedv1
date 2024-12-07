@@ -17,7 +17,7 @@ async function editForumPostTest(driver) {
 
     await driver.wait(until.urlIs("http://localhost:5173/"), 10000);
 
-    await driver.get("http://localhost:5173/forums/edit/186");
+    await driver.get("http://localhost:5173/forums/edit/200");
 
     await driver.findElement(By.css('input[name="title"]')).sendKeys(" Edited");
 

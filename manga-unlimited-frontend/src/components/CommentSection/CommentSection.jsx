@@ -164,7 +164,6 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
               if (e.target.value.length <= 255) {
                 setCommentText(e.target.value);
               }
-              setCommentText(e.target.value);
             }}
             placeholder="Write a comment..."
             rows="4"
