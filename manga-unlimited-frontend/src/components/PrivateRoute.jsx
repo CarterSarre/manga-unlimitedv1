@@ -1,6 +1,7 @@
-import React, { useContext } from "react";
+import PropTypes from "prop-types";
+import { } from "react";
 import { Navigate } from "react-router-dom";
-import { useAuth } from "../authContext";
+import { useAuth } from "../authState";
 
 /**
  * Private Route Component
@@ -13,3 +14,7 @@ const PrivateRoute = ({ children }) => {
 };
 
 export default PrivateRoute;
+
+PrivateRoute.propTypes = {
+  children: PropTypes.node,
+};

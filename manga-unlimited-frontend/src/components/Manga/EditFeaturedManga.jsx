@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { useNavigate } from "react-router-dom";
 import "./FeaturedManga.css";
@@ -6,7 +6,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 
 const EditFeaturedManga = () => {
   const apiUrl = import.meta.env.VITE_API_KEY; // Get API URL from environment variable
-  const [featuredManga, setFeaturedManga] = useState([]); // State for featured manga
+  const [, setFeaturedManga] = useState([]); // State for featured manga
   const [allManga, setAllManga] = useState([]); // State for all manga
   const [updatedFeaturedManga, setUpdatedFeaturedManga] = useState([]); // State for updated featured manga
   const navigate = useNavigate(); // Use navigate hook from react-router-dom

@@ -1,10 +1,10 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { FaSearch, FaBars, FaUserCircle } from "react-icons/fa";
 import BurgerMenu from "./BurgerMenu";
 import ProfileMenu from "./ProfileMenu";
 import { formatDate } from "../../utils/formatDate";
-import { useAuth } from "../../authContext";
+import { useAuth } from "../../authState";
 import "./Navbar.css";
 
 /**

@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../../authContext";
+import { useAuth } from "../../authState";
 
 /**
  * Create Forum Post Component

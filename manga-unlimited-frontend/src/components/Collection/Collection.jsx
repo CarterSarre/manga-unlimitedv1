@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { formatDate } from "../../utils/formatDate";
-import { useAuth } from "../../authContext";
+import { useAuth } from "../../authState";
 import { useNavigate } from "react-router-dom";
 import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
 import { fetchData } from "../../utils/apiUtils";
@@ -29,7 +29,7 @@ const Collection = () => {
   const [loading, setLoading] = useState(true); // State for loading
 
   // Fetch collection data
-  const fetchCollection = async () => {
+  const fetchCollection = useCallback(async () => {
     try {
       const query = new URLSearchParams(filters).toString();
       const collectionData = await fetchData(
@@ -43,7 +43,7 @@ const Collection = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [apiUrl, filters, user]);
 
   // Update filters based on URL parameters
   useEffect(() => {
@@ -68,7 +68,7 @@ const Collection = () => {
   // Fetch collection data when filters change
   useEffect(() => {
     fetchCollection();
-  }, [filters]);
+  }, [fetchCollection]);
 
   // Handle filter change
   const handleFilterChange = (e) => {

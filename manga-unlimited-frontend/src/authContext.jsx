@@ -1,8 +1,9 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import PropTypes from "prop-types";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import CircularProgress from "@mui/material/CircularProgress";
 
-const AuthContext = createContext();
+import { AuthContext } from "./authState";
 
 /**
  * Auth Context Provider
@@ -73,4 +74,8 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-export const useAuth = () => useContext(AuthContext);
+
+
+AuthProvider.propTypes = {
+  children: PropTypes.node,
+};

@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, } from "react";
 import { fetchData } from "../../utils/apiUtils";
-import { useAuth } from "../../authContext";
+import { useAuth } from "../../authState";
 import { Link } from "react-router-dom";
 import "./Profile.css";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -36,7 +36,7 @@ const Profile = () => {
     };
 
     fetchUserStats();
-  }, [user.user_id]);
+  }, [user.user_id, apiUrl]);
 
   // Handle form submission
   const handleFormSubmit = async (e) => {

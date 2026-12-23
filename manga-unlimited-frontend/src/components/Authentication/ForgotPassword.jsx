@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { FaUser } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { validateEmail } from "../../utils/validator";
@@ -57,7 +57,7 @@ const ForgotPassword = () => {
         <h1>Forgot Password</h1>
 
         <p>
-          Please enter your email address below and we'll send you a link to
+          Please enter your email address below and we&apos;ll send you a link to
           reset your password.
         </p>
 

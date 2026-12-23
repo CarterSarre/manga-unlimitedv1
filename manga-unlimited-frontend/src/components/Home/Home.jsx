@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { fetchData } from "../../utils/apiUtils";
 import "./Home.css";
-import { useAuth } from "../../authContext";
+import { useAuth } from "../../authState";
 import CircularProgress from "@mui/material/CircularProgress";
 
 /**
@@ -32,7 +32,7 @@ const Home = () => {
     };
 
     fetchFeaturedManga();
-  }, []);
+  }, [apiUrl]);
 
   // Handle manga click
   const handleMangaClick = (manga_id) => {

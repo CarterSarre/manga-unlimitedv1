@@ -1,4 +1,4 @@
-import React from "react";
+import PropTypes from "prop-types";
 import "./Modal.css";
 
 /**
@@ -28,3 +28,9 @@ const VolumeDeleteModal = ({ isOpen, onConfirm, onCancel }) => {
 };
 
 export default VolumeDeleteModal;
+
+VolumeDeleteModal.propTypes = {
+  isOpen: PropTypes.bool.isRequired,
+  onConfirm: PropTypes.func.isRequired,
+  onCancel: PropTypes.func.isRequired,
+};

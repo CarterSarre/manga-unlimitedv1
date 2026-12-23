@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { useNavigate } from "react-router-dom";
 import { validateCoverImageUrl } from "../../utils/validator";

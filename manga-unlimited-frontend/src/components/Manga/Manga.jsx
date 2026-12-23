@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, } from "react";
 import { updateRating } from "../../utils/ratingUtils";
 import { fetchData } from "../../utils/apiUtils";
 import {
@@ -8,7 +8,7 @@ import {
 import { Rating } from "@mui/material";
 import { useParams, useNavigate } from "react-router-dom";
 import { formatDate } from "../../utils/formatDate";
-import { useAuth } from "../../authContext";
+import { useAuth } from "../../authState";
 import "./Manga.css";
 import MangaDeleteModal from "../../modals/MangaDeleteModal";
 import CommentSection from "../CommentSection/CommentSection";
@@ -63,7 +63,7 @@ const Manga = () => {
     };
 
     fetchMangaDetails();
-  }, [mangaId, user]);
+  }, [mangaId, user, apiUrl, navigate]);
 
   // Fetch volumes and in collection status
   useEffect(() => {
@@ -87,7 +87,7 @@ const Manga = () => {
     };
 
     fetchVolumes();
-  }, [mangaId, user]);
+  }, [mangaId, user, apiUrl]);
 
   // Fetch user rating
   useEffect(() => {
@@ -107,7 +107,7 @@ const Manga = () => {
     };
 
     fetchUserRating();
-  }, [mangaId, user]);
+  }, [mangaId, user, apiUrl]);
 
   // Handle collection click
   const handleCollect = async () => {

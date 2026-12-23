@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Rating } from "@mui/material";
 import { fetchData } from "../../utils/apiUtils";
 import { updateRating } from "../../utils/ratingUtils";
 import { useParams, useNavigate } from "react-router-dom";
 import { formatDate } from "../../utils/formatDate";
-import { useAuth } from "../../authContext";
+import { useAuth } from "../../authState";
 import CommentSection from "../CommentSection/CommentSection";
 import "./Volume.css";
 import VolumeDeleteModal from "../../modals/VolumeDeleteModal";
@@ -59,7 +59,7 @@ const Volume = () => {
     };
 
     fetchVolumeDetails();
-  }, [volumeId, user]);
+  }, [volumeId, user, apiUrl, navigate]);
 
   // Fetch status
   useEffect(() => {
@@ -79,7 +79,7 @@ const Volume = () => {
     };
 
     fetchStatus();
-  }, [user, volume]);
+  }, [user, volume, apiUrl, volumeId]);
 
   // Fetch user rating
   useEffect(() => {
@@ -98,7 +98,7 @@ const Volume = () => {
     };
 
     fetchUserRating();
-  }, [volumeId, user]);
+  }, [volumeId, user, apiUrl]);
 
   // Handle collect button click
   const handleCollect = async () => {
