@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from "react";
+import PropTypes from "prop-types";
+import { } from "react";
 import { Link } from "react-router-dom";
 import "./Navbar.css";
 
@@ -42,3 +43,9 @@ export default function ProfileMenu({
     </div>
   );
 }
+
+ProfileMenu.propTypes = {
+  isLoggedIn: PropTypes.bool,
+  handleCollectionClick: PropTypes.func.isRequired,
+  logout: PropTypes.func.isRequired,
+};

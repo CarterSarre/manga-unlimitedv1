@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { useParams, useNavigate } from "react-router-dom";
-import { useAuth } from "../../authContext";
+import { useAuth } from "../../authState";
 import CommentSection from "../CommentSection/CommentSection";
 import ForumPostDeleteModal from "../../modals/ForumPostDeleteModal";
 import { formatDistanceToNow } from "date-fns";
@@ -41,7 +41,7 @@ const ForumPost = () => {
     };
 
     fetchForumPostDetails();
-  }, [id]);
+  }, [id, apiUrl, navigate]);
 
   // Handle forum post delete
   const handleDeleteForumPost = async () => {

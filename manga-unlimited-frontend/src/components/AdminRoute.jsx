@@ -1,6 +1,6 @@
-import React from "react";
+import PropTypes from "prop-types";
 import { Navigate } from "react-router-dom";
-import { useAuth } from "../authContext";
+import { useAuth } from "../authState";
 
 /**
  * Admin Route Component
@@ -21,3 +21,7 @@ const AdminRoute = ({ children }) => {
 };
 
 export default AdminRoute;
+
+AdminRoute.propTypes = {
+  children: PropTypes.node,
+};

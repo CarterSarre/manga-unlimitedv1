@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
 import { formatDate } from "../../utils/formatDate";
-import { useAuth } from "../../authContext";
+import { useAuth } from "../../authState";
 import "./Browse.css";
 import { fetchData } from "../../utils/apiUtils";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -30,7 +30,7 @@ const Browse = () => {
   const { user } = useAuth(); // Use auth context from authContext.js
 
   // Fetch manga data
-  const fetchManga = async () => {
+  const fetchManga = useCallback(async () => {
     try {
       const query = new URLSearchParams(filters).toString();
       const mangaData = await fetchData(`${apiUrl}/browse?${query}`);
@@ -44,7 +44,7 @@ const Browse = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [apiUrl, filters]);
 
   // Update filters based on URL parameters
   useEffect(() => {
@@ -69,7 +69,7 @@ const Browse = () => {
   // Fetch manga data when filters change
   useEffect(() => {
     fetchManga();
-  }, [filters]);
+  }, [fetchManga]);
 
   // Handle filter change
   const handleFilterChange = (e) => {

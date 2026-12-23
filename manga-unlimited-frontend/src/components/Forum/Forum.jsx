@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { SlArrowLeft, SlArrowRight } from "react-icons/sl";
 import ForumPostDeleteModal from "../../modals/ForumPostDeleteModal";
-import { formatDistanceToNow, set } from "date-fns";
+import { formatDistanceToNow } from "date-fns";
 import "./Forum.css";
-import { useAuth } from "../../authContext";
+import { useAuth } from "../../authState";
 import { useNavigate } from "react-router-dom";
 import { FaTrash, FaPencilAlt } from "react-icons/fa";
 import CircularProgress from "@mui/material/CircularProgress";
@@ -44,7 +44,7 @@ const Forum = () => {
     };
 
     fetchForumPosts();
-  }, [currentPage]);
+  }, [currentPage, apiUrl]);
 
   // Handle forum post delete
   const handleDeleteForumPost = async () => {

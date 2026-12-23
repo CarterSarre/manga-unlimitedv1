@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import PropTypes from "prop-types";
+import { useState, useEffect, useRef } from "react";
 import {
   postComment,
   updateComment,
@@ -257,3 +258,10 @@ const CommentSection = ({ apiUrl, entityId, entityType, user }) => {
 };
 
 export default CommentSection;
+
+CommentSection.propTypes = {
+  apiUrl: PropTypes.string.isRequired,
+  entityId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+  entityType: PropTypes.string.isRequired,
+  user: PropTypes.shape({ user_id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]), isAdmin: PropTypes.bool }),
+};

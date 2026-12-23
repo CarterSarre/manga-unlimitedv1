@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { useLocation, useNavigate } from "react-router-dom";
 import { validateCoverImageUrl } from "../../utils/validator";
@@ -38,13 +38,12 @@ const AddNewVolume = () => {
     };
 
     fetchMangaList();
-  }, []);
+  }, [apiUrl]);
 
   // Set form data based on if there is a mangaId in the URL state
   useEffect(() => {
     if (location.state && location.state.mangaId) {
       setFormData({
-        ...formData,
         mangaId: location.state.mangaId,
         title: "",
         author: "",

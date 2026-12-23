@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { fetchData } from "../../utils/apiUtils";
 import { useParams, useNavigate } from "react-router-dom";
 import { validateCoverImageUrl } from "../../utils/validator";
@@ -44,7 +44,7 @@ const EditManga = () => {
     };
 
     fetchMangaData();
-  }, [id]);
+  }, [id, apiUrl]);
 
   // Handle form change
   const handleChange = (e) => {
